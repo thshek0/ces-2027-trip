@@ -8,6 +8,8 @@
   --cream: #fcfaf5;
   --axis: 89px;
   --line: #d8ddd9;
+  --dock-gap: max(14px, env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: calc(80px + var(--dock-gap));
 }
 body {
   margin: 0;
@@ -17,7 +19,7 @@ body {
     15px/1.4 system-ui,
     sans-serif;
   font-variant-numeric: tabular-nums;
-  padding-bottom: calc(86px + env(safe-area-inset-bottom));
+  padding-bottom: calc(80px + var(--dock-gap));
 }
 .wrap {
   width: min(100% - 32px, 760px);
@@ -94,31 +96,48 @@ a:hover {
 }
 .tabs {
   position: fixed;
-  bottom: 0;
+  bottom: var(--dock-gap);
   left: 0;
   right: 0;
+  width: min(390px, calc(100% - 32px));
+  margin-inline: auto;
+  padding: 5px;
+  gap: 3px;
   justify-content: center;
   z-index: 6;
-  background: #fff;
-  box-shadow: 0 -2px 16px #19354c14;
-  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 40px;
+  background: rgb(16 46 65 / 96%);
+  border: 1px solid #ffffff38;
+  box-shadow:
+    0 8px 24px #0d2b4033,
+    0 2px 5px #0d2b4024;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 .tabs a {
   flex: 1;
-  max-width: 240px;
   flex-direction: column;
-  padding: 8px 0;
-  color: var(--muted);
-  border-top: 3px solid transparent;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 30px;
+  color: #edf5f7;
+  font-size: 12px;
+  gap: 2px;
+}
+.tabs a:hover {
+  background: #ffffff16;
+  text-decoration: none;
 }
 .tabs a[aria-current] {
-  border-color: var(--teal);
-  color: var(--teal);
-  background: #eff8f4;
+  color: #0c3c40;
+  background: #9be8d1;
 }
-.tabs a {
-  font-size: 13px;
-  gap: 2px;
+@media (prefers-reduced-motion: no-preference) {
+  .tabs a {
+    transition:
+      background-color 160ms,
+      color 160ms;
+  }
 }
 nav {
   padding: 7px 0;

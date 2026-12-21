@@ -648,14 +648,12 @@ function buildAtlas(root) {
     panel.append(offline);
     if (area === areas.ces || title.includes("Hall"))
       panel.append(link("Floor plans ↗", campus));
-    if (
-      !box.classList.contains("expanded") &&
-      panel.getBoundingClientRect().bottom > innerHeight - 82
-    )
-      window.scrollBy(
-        0,
-        panel.getBoundingClientRect().bottom - innerHeight + 82,
-      );
+    const overlap =
+      panel.getBoundingClientRect().bottom -
+      document.querySelector(".tabs").getBoundingClientRect().top +
+      8;
+    if (!box.classList.contains("expanded") && overlap > 0)
+      window.scrollBy(0, overlap);
   }
   function loadArea(key) {
     area = areas[key];
