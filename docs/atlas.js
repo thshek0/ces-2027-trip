@@ -173,7 +173,7 @@ const areas = {
         472,
         "LAS · T3",
         "flight",
-        "AS740 arrives · AS634 departs.",
+        "T3 Level 0 · AS740 on screens → CES West by United. Garage valet level for Uber.",
         "Harry Reid Airport Terminal 3",
       ],
     ],
@@ -317,7 +317,7 @@ const areas = {
         49,
         "Pier 39",
         "pier",
-        "One photo stop · Request return by 18:45.",
+        "Longer layovers only.",
         "Pier 39 San Francisco",
       ],
       [
@@ -327,7 +327,7 @@ const areas = {
         134,
         "Ferry Building",
         "city",
-        "Embarcadero · Allow for BART waits.",
+        "Embarcadero · Longer layovers only.",
         "Ferry Building San Francisco",
       ],
       [
@@ -347,7 +347,7 @@ const areas = {
         456,
         "International",
         "flight",
-        "Return by 19:55 for CX873.",
+        "CX873 · 18:55 target · Islands 7–11.",
         "SFO International Terminal",
       ],
     ],
@@ -374,17 +374,13 @@ const anchors = {
   Central: [36.13131, -115.1527],
 };
 const travelTimes = {
-  "Golden Nugget": "LAS → hotel · ~22 min by car",
-  "LAS · T3": "LAS → hotel · ~22 min by car",
-  "The LINQ": "LVCC → LINQ · 4 min by rail",
-  Monorail: "LVCC → LINQ · 4 min by rail",
-  "Santa Monica": "LAX → Santa Monica · ~29 min by car",
-  "Terminal B": "LAX → Santa Monica · ~29 min by car",
-  "Terminal 6": "Santa Monica → LAX · ~33 min by car",
-  "Pier 39": "SFO → Wharf · ~38 min by car",
-  "Ferry Building": "SFO → downtown · ~30 min by BART",
-  "SFO · T1": "SFO → Wharf · ~38 min by car",
-  International: "Downtown → SFO · ~30 min by BART",
+  "Santa Monica": "LAX ↔ Santa Monica",
+  "Terminal B": "LAX ↔ Santa Monica",
+  "Terminal 6": "LAX ↔ Santa Monica",
+  "Pier 39": "From SFO",
+  "Ferry Building": "From SFO",
+  "SFO · T1": "From SFO",
+  International: "From SFO",
 };
 function directDistance(from, to) {
   const [a, b] = anchors[from],
@@ -398,6 +394,101 @@ function directDistance(from, to) {
     ? Math.round(m / 10) * 10 + " m"
     : (m / 1000).toFixed(1) + " km";
 }
+// Offline estimates. Keep the selected route separate from network service intervals.
+function travelOptions(from, to) {
+  const normalize = (s) => (s === "West Hall" ? "LVCC West" : s);
+  const a = normalize(from),
+    b = normalize(to);
+  const pair = [a, b],
+    has = (t) => pair.includes(t);
+  const i = localRoutes.names.indexOf(a),
+    j = localRoutes.names.indexOf(b);
+  const campus = [
+    "LVCC West",
+    "South Hall 3",
+    "North Hall",
+    "Monorail",
+    "Central",
+  ];
+  const inside = campus.includes(a) && campus.includes(b);
+  const modes = [];
+  if (!has("LAS · T3")) modes.push(["Walk", localRoutes.walk[i][j]]);
+  if (!inside && !(has("Golden Nugget") && has("Fremont St"))) {
+    const car =
+      a === "LAS · T3" && b === "Golden Nugget" ? 22 : localRoutes.drive[i][j];
+    modes.push(["Car", car]);
+  }
+  const trains = { "The LINQ": 4, "MGM Grand": 9, Monorail: 0 };
+  if (a in trains && b in trains)
+    modes.push(["Rail", Math.abs(trains[a] - trains[b])]);
+  if (inside && has("LVCC West") && has("South Hall 3"))
+    modes.push(["Loop", 2]);
+  const notes = [];
+  if (inside && !modes.some((m) => m[0] === "Loop"))
+    notes.push("Loop · West ↔ South ~2 min via Central");
+  if (
+    has("Golden Nugget") &&
+    pair.some((s) => campus.includes(s) || s === "Venetian")
+  )
+    notes.push("Route 5 · Every 20 min peak / 30 min midday · Ride varies");
+  if (has("Venetian") && pair.some((s) => campus.includes(s)))
+    notes.push("Tech Express · Every 10 min from Central Plaza");
+  if (
+    !inside &&
+    pair.some((s) => campus.includes(s)) &&
+    (has("The LINQ") || has("MGM Grand")) &&
+    !has("Monorail")
+  )
+    notes.push(
+      "LVCC station → " +
+        (has("The LINQ") ? "LINQ · 4 min" : "MGM · ~9 min") +
+        " by rail",
+    );
+  if (has("MGM Grand") || has("The LINQ") || has("Monorail"))
+    notes.push("Monorail · Every 4–8 min");
+  return { modes, notes };
+}
+function travelPanel(from, title) {
+  const block = element("div", undefined, "metric");
+  const modes = element("div", undefined, "modeList");
+  function add(mode, time) {
+    const entry = element("span", mode + " ");
+    entry.append(element("b", time));
+    modes.append(entry);
+  }
+  if (from) {
+    const { modes: times, notes } = travelOptions(from, title);
+    block.append(
+      element("small", "From " + from + " · Estimates without waits"),
+    );
+    for (const [label, t] of times) add(label, "~" + t + " min");
+    block.append(modes);
+    for (const item of notes) block.append(element("p", item));
+  } else {
+    block.append(element("small", travelTimes[title]));
+    if (areas.lax.points.some((p) => p[4] === title)) {
+      add("Car out", "~29 min");
+      add("Back", "~33 min");
+      block.append(
+        modes,
+        element(
+          "p",
+          "Santa Monica → Metro Center · 55–60 min rail + free terminal shuttle",
+        ),
+        element("p", "K ↔ E at Expo/Crenshaw · Shuttle every ~10 min"),
+      );
+    } else {
+      add("Wharf by car", "~38 min");
+      add("BART downtown", "~30 min");
+      block.append(
+        modes,
+        element("p", "One way · Stay at SFO for the 18:55 target"),
+      );
+    }
+  }
+  return block;
+}
+
 function buildAtlas(root) {
   const box = element("div", undefined, "atlas"),
     switcher = element("div", undefined, "areaSwitch"),
@@ -406,6 +497,12 @@ function buildAtlas(root) {
     panel = element("div", undefined, "place");
   root.append(box);
   box.append(switcher, canvas, legend, panel);
+  const credit = link(
+    "Routes © OpenStreetMap contributors · OSRM",
+    "https://www.openstreetmap.org/copyright",
+  );
+  credit.className = "credit";
+  box.append(credit);
   const ns = "http://www.w3.org/2000/svg";
   function svg(tag, props = {}, parent) {
     const node = document.createElementNS(ns, tag);
@@ -463,7 +560,7 @@ function buildAtlas(root) {
       element(
         "p",
         origin
-          ? "Tap a pin for distance from " + origin + ". Schematic routes."
+          ? "Tap a pin for travel times from " + origin + ". Schematic routes."
           : "Tap a pin for travel times · Schematic routes",
       ),
     );
@@ -511,13 +608,7 @@ function buildAtlas(root) {
               ? "LAS · T3"
               : "Golden Nugget"
           : origin;
-      const metric = element(
-        "div",
-        "~" + directDistance(from, title) + " straight line from " + from,
-        "metric",
-      );
-      metric.prepend(symbol("range"));
-      route.before(metric);
+      route.before(travelPanel(from, title));
       const source = area.points.find((p) => p[4] === from);
       planned = link(
         "Route ↗",
@@ -534,17 +625,27 @@ function buildAtlas(root) {
           panel,
         );
     }
-    if (travelTimes[title]) {
-      const travel = element(
-        "div",
-        travelTimes[title],
-        origin ? "metric reference" : "metric",
-      );
-      travel.prepend(symbol("clock"));
-      route.before(travel);
-    }
+    if (!origin) route.before(travelPanel(null, title));
     route.before(element("p", note));
     if (planned) route.before(planned);
+    const offline = element("a", "Offline guide");
+    const guide =
+      area === areas.lax
+        ? "LAX"
+        : area === areas.sfo
+          ? "SFO"
+          : title === "LAS · T3"
+            ? "LAS"
+            : area === areas.ces ||
+                title.includes("Hall") ||
+                title.startsWith("LVCC") ||
+                title === "Golden Nugget"
+              ? "CES"
+              : ["Treasure Is.", "Plaza"].includes(title)
+                ? "9"
+                : "Strip";
+    offline.href = "#info-" + guide;
+    panel.append(offline);
     if (area === areas.ces || title.includes("Hall"))
       panel.append(link("Floor plans ↗", campus));
     if (

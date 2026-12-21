@@ -29,7 +29,15 @@ for (const [i,d] of days.entries()) {
   }
 }
 assert(days[4].events.some(e=>e.link?.url?.includes("t173577")));
-assert(days[5].events.some(e=>e.time==="19:55"));
+assert.equal(days[0].events[0].time,"09:40");
+assert(days[5].events.some(e=>e.time==="18:55"));
+assert(!JSON.stringify(days).match(/19:55|18:45/));
+const {localRoutes,travelOptions}=runInNewContext(read("times.js")+"\n"+read("atlas.js")+"\n;({localRoutes,travelOptions})");
+for(const a of localRoutes.names)for(const b of localRoutes.names){
+  if(a===b)continue;
+  const {modes}=travelOptions(a,b);
+  assert(modes.length>0 && modes.every(([,min])=>min>0),a+' → '+b);
+}
 const {areas,layers}=runInNewContext(read("atlas.js")+"\n;({areas,layers})");
 const {anchors,travelTimes,directDistance}=runInNewContext(read("atlas.js")+"\n;({anchors,travelTimes,directDistance})");
 for(const area of [areas.vegas,areas.ces]){

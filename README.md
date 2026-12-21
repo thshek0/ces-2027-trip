@@ -6,6 +6,8 @@ GitHub Pages serves `main/docs` at the project URL. All repository history is pu
 
 ## Maintenance
 
+Airport guides open offline via `#info-HKG`, `#info-LAX`, `#info-LAS` and `#info-SFO`. Check both the guides and day entries when a connection changes. The public site stores no travel documents. The walking and car estimates in `docs/times.js` come from routing.openstreetmap.de OSRM tables for public landmark coordinates, rounded up to minutes. Data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. These estimates exclude waits and live congestion. Transit times and frequencies are separate in `docs/atlas.js`.
+
 Schedule opens the current trip day or a numbered hash. Explore uses `#map`. Info uses `#info` and accepts legacy `#quick` links. Stars use local storage under `ces-2027-trip:v1`. Keep event IDs stable and never reuse retired IDs. Illustrations live in `docs/art.js`. Map anchors, callouts and layer paths in `docs/atlas.js` use a 400 × 520 drawing grid. These simplified maps support orientation. Directions links open external services for routing. Ride cutoffs are planning suggestions, with no automatic ride requests or live traffic feeds.
 
 1. Edit dates, activities, source links and the revision date in `docs/itinerary.js`. Times use local 24-hour notation. PT is the default for January 2027. Set zone to HKT for Hong Kong. Keep unconfirmed choices labelled. Recheck travel details with the provider.

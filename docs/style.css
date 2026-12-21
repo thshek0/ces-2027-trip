@@ -803,3 +803,116 @@ body:has(.expanded) {
     letter-spacing: -1px;
   }
 }
+
+/* Keep schedule times in lockstep with stop headings. */
+.stop {
+  --title-size: 16px;
+}
+.stop aside b,
+.stop .name {
+  font-size: var(--title-size);
+  letter-spacing: normal;
+  line-height: 1.25;
+}
+.stop aside b.soft {
+  font-size: 14px;
+}
+.stop aside span {
+  margin-bottom: 5px;
+}
+@media (max-width: 380px) {
+  .stop {
+    --title-size: 15px;
+  }
+}
+@media (min-width: 700px) {
+  .stop {
+    --title-size: 19px;
+  }
+}
+.pieces,
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.strip > div:last-child {
+  text-align: right;
+}
+.strip small {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.pieces {
+  grid-column: 1/-1;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.pieces b {
+  color: var(--teal);
+}
+.pass summary {
+  column-gap: 4px;
+}
+.pass summary > span {
+  white-space: nowrap;
+}
+.pass .fact {
+  padding: 5px 0;
+}
+#transport details,
+main > details {
+  scroll-margin-top: 60px;
+  border-bottom: 1px solid var(--line);
+}
+#transport summary,
+main > details summary {
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--teal);
+}
+main > details > summary:after {
+  content: " ⌄";
+}
+.info .fact b {
+  font-weight: 500;
+}
+.metric {
+  display: block;
+  margin: 2px 0 4px;
+}
+.metric small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.metric p {
+  font-size: 12px;
+  font-weight: 500;
+}
+.modeList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0;
+}
+.modeList span {
+  background: #edf7f1;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-weight: 500;
+  font-size: 13px;
+}
+.credit {
+  font-size: 11px;
+  align-self: center;
+  min-height: 24px;
+  color: var(--muted);
+}
+.expanded .credit {
+  min-height: 20px;
+}

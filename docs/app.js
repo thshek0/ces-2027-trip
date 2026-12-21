@@ -155,7 +155,8 @@ function scheduleRow(e) {
   if (!f && shortTitle !== e.title && e.icon !== "robot")
     more.append(element("b", e.title.slice(shortTitle.length + 3)));
   if (e.status?.includes(" · ")) more.append(element("div", e.status));
-  if (!f && line !== e.action) more.append(element("div", e.action));
+  if (!f && line !== e.action && e.action !== e.note)
+    more.append(element("div", e.action));
   if (f)
     more.append(
       element(
@@ -164,7 +165,7 @@ function scheduleRow(e) {
       ),
       link("Check flight ↗", statusUrl(f)),
     );
-  if (e.note !== e.action) {
+  if (e.note !== line) {
     const actions = e.note.split(/(?<=\.) (?=[A-Z])/);
     if (actions.length > 1) {
       const list = element("ul");
@@ -175,6 +176,35 @@ function scheduleRow(e) {
   if (e.link) more.append(link(e.link.label + " ↗", e.link.url));
   if (e.icon === "robot" && e.link?.url !== booths)
     more.append(link("Booth guide ↗", booths));
+  const guideKey =
+    {
+      "hkg-checkin": "HKG",
+      "stop-0": "HKG",
+      "stop-1": "LAX",
+      "stop-2": "LAX",
+      "stop-3": "LAX",
+      "stop-4": "LAX",
+      "stop-5": "LAS",
+      "stop-6": "LAS",
+      "stop-26": "Strip",
+      "stop-33": "Strip",
+      "stop-34": "Strip",
+      "stop-46": "HKG",
+    }[e.id] ||
+    (["06", "07", "08"].includes(e.date.slice(-2))
+      ? "CES"
+      : e.date.endsWith("09")
+        ? "9"
+        : e.id === "stop-37" || e.id === "stop-36" || e.id === "stop-35"
+          ? "LAS"
+          : e.date.endsWith("10")
+            ? "SFO"
+            : "");
+  if (guideKey) {
+    const shortcut = element("a", "Offline guide →");
+    shortcut.href = "#info-" + guideKey;
+    more.append(shortcut);
+  }
   detail.append(head, more);
   const bar = element("div", undefined, "bar");
   const rooms = e.icon === "robot";
@@ -263,128 +293,262 @@ function info(root) {
     }
   }
   const air = section("flights", "Flights · 航班");
-  air.append(element("p", "Local times · Tap for terminals and bags"));
-  flights.forEach((e) => {
+  air.append(
+    element("p", "Local times · Checked bags · Tap for airport steps"),
+  );
+  const steps = {
+    CX884: [
+      ["HKG · T1", "Arrive 09:40 · Gate by 12:10 or earlier on boarding pass"],
+      ["Economy", "Aisle A or C · Counters close 11:40"],
+      ["Bags", "Check tag for LAS · Collect at LAX"],
+      ["LAX · TB", "Immigration → bags → customs → connecting bag drop"],
+      ["Next", "AS740 · T6 security by 13:41"],
+    ],
+    AS740: [
+      ["LAX · T6", "15:41 departure · Check gate screens"],
+      ["LAS · T3", "Baggage claim · Level 0 · Find AS740 on screens"],
+      ["D gates", "Red tram → T3 if arriving at D"],
+      [
+        "CES badge",
+        "T3 West (United) or International baggage claim · Until midnight",
+      ],
+      ["Pickup", "Garage valet level · Taxi at door 52, Level 0"],
+    ],
+    AS634: [
+      ["LAS · T3", "Arrive 14:12 · Alaska departures"],
+      ["Bags", "Confirm HKG tag + CX873 boarding pass"],
+      ["SFO · T1", "Follow international signs · A gates via airside walkway"],
+      ["If tagged SFO", "Claim at T1 → Cathay bag drop"],
+    ],
+    CX873: [
+      ["SFO · Intl", "18:55 arrival target · 4h before departure"],
+      ["Check-in", "Islands 7–11 if needed · Check gate screens"],
+      ["HKG · T1", "12 Jan 06:20 · Immigration → bags → customs"],
+    ],
+  };
+  for (const e of flights) {
     const f = e.flight;
-    const pass = element("details", undefined, "pass");
     const ticket = element("summary");
     ticket.append(
-      element("b", e.date.slice(-2) + " Jan · " + f.code),
+      element("b", e.date.slice(-2) + " Jan · " + f.code + " · " + e.action),
       element("span", f.duration + " ⌄"),
     );
     const strip = element("div", undefined, "strip");
-    strip.append(
-      element("strong", f.from + " " + e.time),
-      symbol("flight"),
-      element(
-        "strong",
-        f.to + " " + f.arrival + (e.date !== f.end ? " +2" : ""),
-      ),
-    );
-    ticket.append(strip);
-    pass.append(ticket, element("b", e.action));
-    const route = element("div", undefined, "route");
-    for (const [code, term, time, date, place] of [
-      [f.from, f.fromTerminal, e.time, e.date, e.map],
-      [f.to, f.toTerminal, f.arrival, f.end, f.destination],
+    for (const [code, t, term, date] of [
+      [f.from, e.time, f.fromTerminal, e.date],
+      [f.to, f.arrival, f.toTerminal, f.end],
     ]) {
       const side = element("div");
       side.append(
-        element("strong", code + " " + time),
-        element("div", date.slice(-2) + " Jan · " + terminal(term)),
+        element("strong", code + " " + t),
+        element("small", terminal(term) + (date !== e.date ? " · 12 Jan" : "")),
       );
-      if (code !== "HKG")
-        side.append(element("small", local(at(date, time), asia) + " HK"));
-      side.append(link("Map ↗", map(place)));
-      if (route.children.length) route.append(element("span", "→"));
-      route.append(side);
+      if (strip.children.length) strip.append(symbol("flight"));
+      strip.append(side);
     }
+    ticket.append(strip);
+    const pieces = element(
+      "div",
+      f.bags + " checked bag" + (f.bags === 1 ? "" : "s") + " · Economy",
+      "pieces",
+    );
+    const target = {
+      CX884: "HKG by 09:40",
+      AS740: "LAX by 13:41",
+      AS634: "LAS by 14:12",
+      CX873: "SFO by 18:55",
+    };
+    pieces.append(element("b", target[f.code]));
+    ticket.append(pieces);
+    const pass = element("details", undefined, "pass");
+    pass.append(ticket);
+    const hkTimes = [
+      [f.from, e.date, e.time],
+      [f.to, f.end, f.arrival],
+    ]
+      .filter(([code]) => code !== "HKG")
+      .map(([code, d, t]) => code + " · " + local(at(d, t), asia))
+      .join(" / ");
+    facts(pass, [...steps[f.code], ["HK time", hkTimes]]);
     pass.append(
-      route,
-      element("span", f.bags + " checked bag" + (f.bags === 1 ? "" : "s")),
+      link(f.from + " map ↗", map(e.map)),
+      link(f.to + " map ↗", map(f.destination)),
       link("Status ↗", statusUrl(f)),
     );
     air.append(pass);
-    if (f.to === "LAX" || f.to === "SFO")
+    if (["LAX", "SFO"].includes(f.to))
       air.append(
         element(
           "div",
           f.to === "LAX"
-            ? "6h 21m · LAX · TB → T6"
-            : "5h 02m · SFO · T1 → International",
+            ? "LAX · 6h 21m · TB → T6"
+            : "SFO · 5h 02m · T1 → Intl",
           "transfer",
         ),
       );
-  });
+  }
   const stay = section("hotel", "Golden Nugget · 酒店");
-  stay.append(element("p", "129 Fremont Street, Las Vegas, NV 89101"));
+  stay.append(element("p", "129 Fremont St, Las Vegas, NV 89101"));
   facts(stay, [
-    ["Stay", "5–10 Jan · 5 nights"],
-    ["Check-in", "5 Jan from 16:00"],
-    ["Check-out", "10 Jan by 11:00"],
-    ["Shuttle", "Route 5 · Carson Tower entrance"],
-    ["Luggage", "Ask the bell desk about Sunday storage"],
-    ["Nearby", "Fremont Street · Plaza Hotel"],
+    ["5–10 Jan", "5 nights · Check-in 16:00"],
+    ["Check-out", "Sun by 11:00 · Ask bell desk about bags"],
+    ["Route 5", "Carson Tower entrance"],
+    ["Nearby", "Fremont Street · Plaza"],
   ]);
   stay.append(
-    link("Call +1 702 385 7111", "tel:+17023857111"),
+    link("+1 702 385 7111", "tel:+17023857111"),
     link("Map ↗", map(hotel)),
     link("Hotel ↗", "https://www.goldennugget.com/las-vegas/contact-us/"),
   );
-  const venue = section("venue", "CES · 展會");
+  const venue = section("venue", "CES · Standard Pass");
   venue.append(
     element("b", "Las Vegas Convention Center"),
-    element("p", "3150 Paradise Road · Standard Pass"),
+    element("p", "3150 Paradise Road"),
   );
   facts(venue, [
-    [
-      "Badge",
-      "5 Jan · LAS T3 baggage claim until midnight · Bring ID and confirmation",
-    ],
-    ["6 Jan", "10:00–18:00 · South Hall 3, upper level"],
+    ["Badge", "LAS T3 West · 5 Jan until midnight"],
+    ["Bring", "Photo ID + registration confirmation"],
+    ["Backup", "6 Jan · Westgate Ballroom Foyer 07:30–18:00"],
+    ["6 Jan", "10:00–18:00 · South Hall 3 upstairs"],
     ["7–8 Jan", "09:00–18:00 · North Hall"],
-    ["9 Jan", "09:00–16:00 · Personal tour day"],
+    ["9 Jan", "09:00–16:00 · Tour day"],
   ]);
-  venue.append(
-    link("Floor plans ↗", campus),
-    link("CES.LIVE ↗", booths),
-    link("Badge ↗", "https://www.ces.tech/badge"),
-    link(
-      "Show hours ↗",
-      "https://www.ces.tech/plan-your-visit/dates-and-hours/",
-    ),
-  );
   const list = element("div");
   for (const e of all.filter((e) => e.icon === "robot"))
     list.append(element("p", e.date.slice(-2) + " Jan · " + e.title));
-  venue.append(details("10 booths · 7 Dec snapshot", list));
-  const transit = section("transport", "Getting around · 交通");
-  facts(transit, [
-    [
-      "CES shuttle",
-      "Route 5 · Show badge · 6–8 Jan outbound 07:30–10:30, return 16:00–18:30",
-    ],
-    ["LVCC", "South and West Hall bus areas · Loop between halls"],
-    ["Monorail", "LVCC to Harrah’s / The LINQ · 4 min · Trains every 4–8 min"],
-    ["Single ride", "US$5.75 online · $6.25 full fare"],
-    ["Tour", "9 Jan · Pickup pending · Arizona is 1h ahead of Vegas"],
-    ["SFO", "BART to downtown · ~30 min each way"],
-  ]);
-  transit.append(
-    link("Shuttle guide ↗", all[7].link.url),
-    link("Rail map ↗", "https://www.lvmonorail.com/route-map/"),
-    link("Fares ↗", "https://www.lvmonorail.com/ticket-information/"),
-    link("Tour ↗", all.find((e) => e.id === "stop-28").link.url),
-    link("BART ↗", "https://www.bart.gov/guide/airport/sfo"),
+  venue.append(
+    details("10 booths · 7 Dec snapshot", list),
+    link("Floor plans ↗", campus),
+    link("CES.LIVE ↗", booths),
+    link("Badge ↗", "https://www.ces.tech/badge"),
+    link("Hours ↗", "https://www.ces.tech/plan-your-visit/dates-and-hours/"),
   );
-  const essentials = section("help", "Essentials · 實用資料");
-  facts(essentials, [
-    ["US emergency", "911 · Police, fire, ambulance"],
-    ["Time", "Hong Kong is 16h ahead of Las Vegas, LAX and SFO in January"],
+  const transit = section("transport", "Travel · 離線指南");
+  function guide(label, rows, urls) {
+    const block = element("div");
+    facts(block, rows);
+    for (const [name, url] of urls) block.append(link(name + " ↗", url));
+    const item = details(label, block);
+    item.id = "guide-" + label.split(" ")[0];
+    transit.append(item);
+  }
+  guide(
+    "HKG · Airport Express",
     [
-      "Offline",
-      "Schedules and illustrated maps stay on this phone. Live directions need internet.",
+      ["5 Jan", "T1 by 09:40 · CX884 at 12:40"],
+      ["Economy", "A or C · Counter closes 11:40"],
+      ["Boarding", "Gate by 12:10 · Follow earlier boarding time"],
+      ["Train", "Hong Kong 24 min · Kowloon 22 min"],
+      ["12 Jan", "T1 → Airport Express · City trains"],
     ],
+    [
+      [
+        "MTR",
+        "https://www.mtr.com.hk/en/customer/services/timetable_index.html",
+      ],
+      [
+        "Cathay",
+        "https://www.cathaypacific.com/cx/en_HK/destinations/airports/hong-kong-international-airport.html",
+      ],
+    ],
+  );
+  guide(
+    "LAX · Metro & Santa Monica",
+    [
+      ["Car", "~29 min out / ~33 min back · Green LAX-it shuttle"],
+      ["Return", "Uber by 12:30 · T6 by 13:41"],
+      ["To rail", "Arrivals · Pink Metro Connector → LAX/Metro Transit Center"],
+      [
+        "To pier",
+        "K north → Expo/Crenshaw → E west → Downtown Santa Monica → walk",
+      ],
+      [
+        "Return rail",
+        "E east → Expo/Crenshaw → K south → Metro Center · 55–60 min",
+      ],
+      ["To T6", "Bays 1–2 · Free shuttle every ~10 min"],
+      [
+        "Extra time",
+        "Pier walk + transfers + terminal shuttle · Uber cutoff only applies by car",
+      ],
+    ],
+    [
+      ["LA Metro", "https://www.metro.net/destinations/lax/"],
+      [
+        "Rail guide",
+        "https://thesource.metro.net/how-to-use-the-lax-metro-transit-center-with-new-bus-and-rail-connections/",
+      ],
+    ],
+  );
+  guide("LAS · Bags, badge & hotel", steps.AS740.slice(1), [
+    ["LAS", "https://www.harryreidairport.com/taxi-and-ride-share"],
+    ["CES badge", "https://www.ces.tech/badge"],
+  ]);
+  guide(
+    "CES · Shuttle & Loop",
+    [
+      ["6–8 Jan", "Route 5 · Badge · Carson Tower"],
+      ["To show", "07:30–10:30 · Every 20 min"],
+      ["Midday", "10:30–16:00 · Every 30 min"],
+      ["Return", "16:00–18:30 · Every 20 min"],
+      ["Bus stops", "LVCC South / West · West for North Hall"],
+      ["Loop", "West ↔ Central ↔ South · ~2 min across campus + queue"],
+      ["Tech Express", "Central Plaza ↔ Venetian Expo · Every 10 min"],
+      ["10 Jan", "No CES shuttle"],
+    ],
+    [
+      ["Shuttle", all.find((e) => e.id === "stop-7").link.url],
+      [
+        "Loop",
+        "https://www.boringcompany.com/projects/las-vegas-convention-center-loop",
+      ],
+    ],
+  );
+  guide(
+    "Strip · Monorail & food",
+    [
+      ["Southbound", "LVCC → Harrah’s / LINQ · 4 min"],
+      ["Next", "Flamingo → Horseshoe → MGM Grand · ~5 min from LINQ"],
+      ["Wait", "4–8 min · $5.75 online / $6.25 full"],
+      ["Lunch", "In-N-Out · 3545 S Las Vegas Blvd · Sun 10:30"],
+      ["10 Jan", "Collect bags downtown before 13:00 ride"],
+    ],
+    [
+      ["Rail map", "https://www.lvmonorail.com/route-map/"],
+      ["Fares", "https://www.lvmonorail.com/ticket-information/"],
+    ],
+  );
+  guide(
+    "9 Jan · Tour pending",
+    [
+      ["15h option", "Antelope Canyon + Horseshoe Bend"],
+      ["Pickup", "Treasure Island default · Ask for Plaza"],
+      ["Prior night", "Save voucher, pickup time and meeting point · Pack"],
+      ["Arizona", "Vegas +1h · Follow tour meeting times"],
+    ],
+    [["Tour", all.find((e) => e.id === "stop-28").link.url]],
+  );
+  guide(
+    "SFO · Transfer to Cathay",
+    [
+      ["17:53", "T1 → International · Check boarding pass"],
+      ["18:55", "Cathay 4h target · 62 min after landing"],
+      ["Bags to HKG", "Stay airside with boarding pass · Follow gate signs"],
+      ["Recheck", "T1 baggage claim → Intl islands 7–11"],
+      ["Dinner", "Near departure gate · CX873 22:55"],
+      ["Longer stay", "BART ~30 min downtown / car ~38 min to Wharf · One way"],
+    ],
+    [
+      ["Cathay", all.find((e) => e.id === "stop-43").link.url],
+      ["SFO", "https://www.flysfo.com/flight-info/international"],
+      ["BART", "https://www.bart.gov/guide/airport/sfo"],
+    ],
+  );
+  const essentials = section("help", "Essentials");
+  facts(essentials, [
+    ["Emergency", "USA 911 · Police / fire / ambulance"],
+    ["Time", "HK = Pacific +16h in January"],
+    ["Offline", "Saved guides + maps · Live status and directions need data"],
   ]);
   section("saved", "");
   drawSaved();
@@ -394,7 +558,7 @@ function display() {
   const key = location.hash.slice(1);
   const view = ["map", "explore"].includes(key)
     ? "map"
-    : ["info", "quick"].includes(key)
+    : ["info", "quick"].includes(key) || key.startsWith("info-")
       ? "info"
       : "schedule";
   const home = todayIn(asia),
@@ -455,6 +619,18 @@ function display() {
       root.append(element("p", "Estimated rides · Check traffic", "context"));
     const rows = all.filter((e) => e.date === day.date);
     for (const e of rows) {
+      if (e.id === "stop-40") {
+        const alternatives = element("div");
+        for (const option of rows.filter((r) =>
+          ["stop-40", "stop-41", "stop-42"].includes(r.id),
+        ))
+          alternatives.append(scheduleRow(option));
+        root.append(
+          details("Longer layover · 3 sightseeing options", alternatives),
+        );
+        continue;
+      }
+      if (["stop-41", "stop-42"].includes(e.id)) continue;
       root.append(scheduleRow(e));
       if (e.leg || e.flight) {
         const leg = element("div", e.leg || e.flight.duration, "leg");
@@ -482,6 +658,13 @@ function display() {
     root.append(b);
   }
   window.scrollTo(0, 0);
+  if (key.startsWith("info-")) {
+    const item = document.getElementById("guide-" + key.slice(5));
+    if (item) {
+      item.open = true;
+      item.scrollIntoView();
+    }
+  }
 }
 get("main").before(
   element("div", saved ? "" : "Storage unavailable · Session only"),

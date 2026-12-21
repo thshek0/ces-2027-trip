@@ -7,6 +7,21 @@ const itinerary = {
       intro: "LAX connection 6h 21m · TB → T6",
       events: [
         {
+          id: "hkg-checkin",
+          time: "09:40",
+          zone: "HKT",
+          icon: "clock",
+          map: "Hong Kong International Airport Terminal 1 Departures",
+          title: "Arrive at HKG · 香港機場",
+          action: "T1 · Aisle A or C · 3h early",
+          brief: "T1 · Economy A or C",
+          note: "Airport Express · Hong Kong 24 min / Kowloon 22 min. Bring passport, visa and CES confirmation. Check bag tag for LAS. Counters close 11:40. Reach the gate by 12:10 or earlier if shown on your boarding pass.",
+          link: {
+            label: "Cathay guidance",
+            url: "https://www.cathaypacific.com/cx/en_US/latest-news/security-and-operational-changes/holiday-travel.html",
+          },
+        },
+        {
           time: "12:40",
           zone: "HKT",
           title: "CX884 · HKG → LAX",
@@ -31,7 +46,7 @@ const itinerary = {
         {
           time: "09:20",
           title: "LAX arrival · 入境",
-          note: "Clear US immigration, collect checked bags, clear customs and confirm the Alaska baggage handoff. Allow time to go through security again.",
+          note: "Clear US immigration. Collect bags even if tagged LAS. Clear customs, then follow Connecting Flights for bag drop. Confirm the Alaska handoff before leaving. Return via T6 security.",
           link: {
             label: "US arrivals",
             url: "https://www.cbp.gov/sites/default/files/documents/WelcomeToTheUS.pdf",
@@ -46,11 +61,11 @@ const itinerary = {
         {
           time: "After bags",
           title: "Santa Monica Pier · 聖莫尼卡碼頭",
-          note: "Suggested cutoff. The 71 min allowance includes a 33 min average drive plus 38 min for pickup and delays. Leave earlier if the live ETA is longer.",
+          note: "Car · Follow green LAX-it signs for standard rideshare. Request by 12:30 for a 13:41 return to T6. Rail · Pink Metro Connector → K north to Expo/Crenshaw → E west to Downtown Santa Monica. Return by E east → K south → LAX/Metro Transit Center → free shuttle bays 1–2. Allow 55–60 min for return rail alone, plus walking and airport shuttle. Use the car deadline only for Uber.",
           status: "Optional · 視乎時間",
           icon: "pier",
           map: "Santa Monica Pier California",
-          action: "Ferris wheel photo · Request return ride by 12:30",
+          action: "Photo · Return Uber by 12:30",
           id: "stop-2",
           uber: true,
           leg: "T6 · ~33 min",
@@ -94,23 +109,23 @@ const itinerary = {
         },
         {
           time: "17:03",
-          title: "LAS · Collect CES badge",
-          note: "T1 and T3 badge desks open until midnight. Bring your confirmation and ID.",
+          title: "LAS · 行李及入場證",
+          note: "Follow Baggage Claim to T3 Level 0. From D gates take the red tram to T3. CES pickup · T3 West by United or T3 International baggage claim, 07:00–midnight. Show your registration confirmation and photo ID. Uber · Garage valet level. Taxi · Level 0, door 52.",
           link: {
             label: "CES badge pickup",
             url: "https://www.ces.tech/badge",
           },
           icon: "badge",
           map: "Harry Reid International Airport",
-          action: "T3 baggage claim · 領取入場證",
+          action: "AS740 · Check screens for the carousel",
           id: "stop-5",
           leg: "Hotel · ~22 min",
-          brief: "T3 baggage claim · Until midnight",
+          brief: "T3 · Level 0 → bags → CES badge",
         },
         {
           time: "Evening",
           title: "Golden Nugget · 酒店入住",
-          note: "Golden Nugget Las Vegas Hotel & Casino · 129 E Fremont St. Five nights through Jan 10. Ask about Sunday bag storage and the Carson Tower shuttle stop.",
+          note: "Golden Nugget · 129 Fremont Street, Las Vegas, NV 89101. Call +1 702 385 7111. Find the Carson Tower shuttle entrance. Ask the bell desk about Sunday storage.",
           icon: "hotel",
           map: "Golden Nugget Las Vegas",
           action: "5 nights · Ask about bag storage",
@@ -128,7 +143,7 @@ const itinerary = {
         {
           time: "07:30",
           title: "CES shuttle · 展會穿梭巴士",
-          note: "Route 5 at Golden Nugget, Carson Tower entrance. Bring your badge. Outbound service 07:30–10:30, return 16:00–18:30. These are service windows.",
+          note: "Golden Nugget → LVCC South or West bus area. Morning 07:30–10:30 every 20 min. Midday 10:30–16:00 every 30 min. Return 16:00–18:30 every 20 min. For North Hall, walk from West.",
           link: {
             label: "Shuttle guide",
             url: "https://www.ces.tech/media/ujcpm5xz/final-ces-2027-transportation-flyer_1022.pdf?v=639288840999700000",
@@ -138,7 +153,7 @@ const itinerary = {
           action: "Route 5 · Carson Tower · Bring badge",
           id: "stop-7",
           leg: "Route 5 · LVCC South Hall",
-          brief: "Route 5 · Carson Tower",
+          brief: "Route 5 · Carson Tower · Badge",
         },
         {
           time: "10:00",
@@ -184,7 +199,7 @@ const itinerary = {
         {
           time: "Flexible",
           title: "LVCC Loop · 地下交通",
-          note: "Try a Loop ride between open convention stations. Check the return shuttle stop before boarding.",
+          note: "Follow Loop signs for West, Central or South. Allow extra time for queues. Return buses use the South and West Hall bus areas.",
           status: "Optional",
           link: {
             label: "CES transport",
@@ -194,7 +209,7 @@ const itinerary = {
           map: "LVCC Loop South Station",
           action: "Try the LVCC Loop between halls",
           id: "stop-12",
-          brief: "Transfer between halls",
+          brief: "West ↔ South · ~2 min ride",
         },
         {
           time: "18:00",
@@ -220,7 +235,7 @@ const itinerary = {
         {
           time: "07:30",
           title: "CES shuttle · 展會穿梭巴士",
-          note: "Route 5 at Golden Nugget, Carson Tower entrance. Bring your badge. Outbound service 07:30–10:30, return 16:00–18:30. These are service windows.",
+          note: "Golden Nugget → LVCC South or West bus area. Morning 07:30–10:30 every 20 min. Midday 10:30–16:00 every 30 min. Return 16:00–18:30 every 20 min. For North Hall, walk from West.",
           link: {
             label: "Shuttle guide",
             url: "https://www.ces.tech/media/ujcpm5xz/final-ces-2027-transportation-flyer_1022.pdf?v=639288840999700000",
@@ -230,7 +245,7 @@ const itinerary = {
           action: "Route 5 · Carson Tower · Bring badge",
           id: "stop-14",
           leg: "Route 5 · West Hall → walk to North",
-          brief: "Route 5 · Carson Tower",
+          brief: "Route 5 · Carson Tower · Badge",
         },
         {
           time: "09:00",
@@ -302,7 +317,7 @@ const itinerary = {
         {
           time: "07:30",
           title: "CES shuttle · 展會穿梭巴士",
-          note: "Route 5 at Golden Nugget, Carson Tower entrance. Bring your badge. Outbound service 07:30–10:30, return 16:00–18:30. These are service windows.",
+          note: "Golden Nugget → LVCC South or West bus area. Morning 07:30–10:30 every 20 min. Midday 10:30–16:00 every 30 min. Return 16:00–18:30 every 20 min. For North Hall, walk from West.",
           link: {
             label: "Shuttle guide",
             url: "https://www.ces.tech/media/ujcpm5xz/final-ces-2027-transportation-flyer_1022.pdf?v=639288840999700000",
@@ -312,7 +327,7 @@ const itinerary = {
           action: "Route 5 · Carson Tower · Bring badge",
           id: "stop-21",
           leg: "Route 5 · West Hall → walk to North",
-          brief: "Route 5 · Carson Tower",
+          brief: "Route 5 · Carson Tower · Badge",
         },
         {
           time: "09:00",
@@ -359,7 +374,7 @@ const itinerary = {
         {
           time: "18:00",
           title: "Monorail → Sphere · 單軌列車",
-          note: "Try one ride from the Convention Center to Harrah’s & The LINQ. Photograph Sphere from a public walkway. Arrange your own return downtown if you skip the shuttle.",
+          note: "LVCC station → southbound toward MGM Grand → Harrah’s / The LINQ. Single ride $5.75 online or $6.25 full fare. Trains every 4–8 min. Walk to a public Sphere viewpoint. Return downtown independently after the 18:30 shuttle.",
           status: "Optional evening",
           link: {
             label: "Monorail tickets",
@@ -382,7 +397,7 @@ const itinerary = {
         {
           time: "Before",
           title: "Check pickup · 確認集合點",
-          note: "Treasure Island is the default. Ask about Plaza for downtown pickup. Confirm the meeting point and times.",
+          note: "Default pickup · Treasure Island. Ask for Plaza near Golden Nugget. Confirm your stop, pickup and return times. Save the voucher offline, set an alarm and pack before the tour.",
           icon: "bus",
           map: "Treasure Island Las Vegas",
           action: "Request Plaza pickup · Default is Treasure Island",
@@ -496,19 +511,19 @@ const itinerary = {
         {
           time: "13:00",
           title: "Uber to LAS · 建議出發",
-          note: "Suggested pickup request. Allow 72 min for pickup, traffic and travel to Terminal 3. Check the live ETA before leaving the Strip.",
+          note: "Collect bags at Golden Nugget first. Allow 72 min for pickup, traffic and the drive. Leave earlier if the live ETA requires it.",
           icon: "bags",
-          map: "Golden Nugget Las Vegas",
+          map: "Harry Reid International Airport Terminal 3 departures",
           action: "Have bags ready · Request a ride to T3",
           id: "stop-35",
           uber: true,
           leg: "Hotel → LAS · 1h 12m allowance",
-          brief: "Suggested pickup · T3",
+          brief: "Bags ready · Uber to LAS T3",
         },
         {
           time: "14:12",
           title: "Airport target · 抵達機場",
-          note: "Two hours before the domestic flight. Follow earlier airline instructions if applicable. Confirm onward bags and boarding pass.",
+          note: "T3 departures · Alaska AS634. Check baggage tag for HKG and get both boarding passes. If bags end at SFO, collect them at T1 and recheck with Cathay.",
           link: {
             label: "LAS guidance",
             url: "https://www.harryreidairport.com/security-wait-times",
@@ -544,22 +559,22 @@ const itinerary = {
         {
           time: "17:53",
           title: "SFO arrival · 三藩市轉機",
-          note: "Check bags and boarding pass. Choose airport dinner or one outing. Return by 19:55 PT.",
+          note: "Through bags and boarding pass · Follow airside signs for A gates if assigned there. Bags tagged only to SFO · Collect at T1, then recheck at International, islands 7–11. Cathay recommends arriving 4h early. Only 62 min from touchdown to that target.",
           link: {
-            label: "Airport guidance",
-            url: "https://www.flysfo.com/passengers/travel-tips",
+            label: "SFO connections",
+            url: "https://www.flysfo.com/flight-info/international",
           },
           icon: "bags",
           map: "San Francisco International Airport",
-          action: "Check onward bags · Back by 19:55",
+          action: "Check bags · Follow International signs",
           id: "stop-38",
-          leg: "2h 02m total · Choose one option",
-          brief: "Back by 19:55",
+          leg: "1h 02m to Cathay target",
+          brief: "T1 → International by 18:55",
         },
         {
           time: "Plan A",
           title: "Airport dinner · 留在機場",
-          note: "Stay at SFO and eat near the departure gate. Use this plan if delayed, bags need handling or the return journey is uncertain.",
+          note: "Confirm your CX873 gate and boarding time on the screens. Pick dinner nearby.",
           status: "Recommended · 首選",
           link: {
             label: "SFO dining",
@@ -567,15 +582,15 @@ const itinerary = {
           },
           icon: "food",
           map: "San Francisco International Airport",
-          action: "Eat near the departure gate",
+          action: "Dinner near CX873 after transfer",
           id: "stop-39",
-          brief: "Near the gate",
+          brief: "Stay at SFO · Eat after transfer",
         },
         {
           time: "Plan B",
           title: "Waterfront photo · 海旁快拍",
-          note: "Allow about 30 minutes each way to downtown plus train waits and walking. For BART, check return departures.",
-          status: "Conditional · 時間許可",
+          note: "International Terminal → BART to Embarcadero → Ferry Building. The train alone uses almost all 62 min. Keep for a longer connection.",
+          status: "Longer layover only",
           link: {
             label: "BART planner",
             url: "https://www.bart.gov/guide/airport/sfo",
@@ -589,23 +604,23 @@ const itinerary = {
         {
           time: "Or",
           title: "Pier 39 · Fisherman’s Wharf 漁人碼頭",
-          note: "Suggested request time leaves 70 min for the return. Only 52 min from landing to 18:45, including deplaning and the outbound ride. Stay at SFO if that window closes.",
-          status: "One stop only",
+          note: "Allow for pickup, traffic and security. Keep Pier 39 for a longer connection.",
+          status: "Longer layover only",
           icon: "pier",
           map: "Pier 39 San Francisco",
-          action: "~38 min outbound · Return ride by 18:45",
+          action: "A round trip exceeds this window",
           id: "stop-41",
           link: {
             label: "Uber route average",
             url: "https://www.uber.com/global/en/r/routes/sfo-to-fishermans-wharf/",
           },
-          brief: "~38 min out · Return by 18:45",
+          brief: "Wharf · ~38 min outbound",
         },
         {
           time: "Or",
           title: "Silicon Valley · 矽谷",
           note: "The map shows the region. Check a specific destination and both rides before deciding.",
-          status: "Low priority",
+          status: "Longer layover only",
           icon: "city",
           map: "Silicon Valley California",
           action: "No stop selected · Check round trip first",
@@ -613,15 +628,19 @@ const itinerary = {
           brief: "Check round trip first",
         },
         {
-          time: "19:55",
-          title: "Back at SFO · 返回機場",
-          note: "Three hours before departure. Allow for security and the walk to the gate. Follow Cathay’s boarding instructions.",
+          time: "18:55",
+          title: "SFO International · 國際航站樓",
+          note: "Cathay recommends four hours for screening and queues. If already airside with through bags and a boarding pass, follow gate signs. Check screens for boarding time.",
           icon: "clock",
           map: "San Francisco International Airport",
-          action: "Allow 3h before CX873",
+          action: "Cathay arrival target · 4h early",
           id: "stop-43",
-          leg: "3h airport buffer",
-          brief: "CX873 · International",
+          leg: "4h before departure",
+          brief: "CX873 · Islands 7–11 if checking in",
+          link: {
+            label: "Cathay at SFO",
+            url: "https://www.cathaypacific.com/cx/en_CA/destinations/airports/san-francisco-international-airport.html",
+          },
         },
         {
           time: "22:55",
@@ -672,7 +691,7 @@ const itinerary = {
           time: "06:20",
           zone: "HKT",
           title: "CX873 · Arrive at HKG",
-          note: "Hong Kong International Airport 香港國際機場. Collect checked bags.",
+          note: "T1 · Immigration → baggage claim → customs. Airport Express to Kowloon ~22 min or Hong Kong ~24 min.",
           icon: "bags",
           map: "Hong Kong International Airport",
           action: "Collect checked luggage",
