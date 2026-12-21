@@ -31,6 +31,19 @@ for (const [i,d] of days.entries()) {
 assert(days[4].events.some(e=>e.link?.url?.includes("t173577")));
 assert(days[5].events.some(e=>e.time==="19:55"));
 const {areas,layers}=runInNewContext(read("atlas.js")+"\n;({areas,layers})");
+const {anchors,travelTimes,directDistance}=runInNewContext(read("atlas.js")+"\n;({anchors,travelTimes,directDistance})");
+for(const area of [areas.vegas,areas.ces]){
+  for(const [,,,,name] of area.points)assert(anchors[name]?.every(Number.isFinite),name);
+}
+for(const area of [areas.lax,areas.sfo]){
+  for(const [,,,,name] of area.points)assert(travelTimes[name],name);
+}
+assert.equal(directDistance("Golden Nugget","Sphere"),"5.7 km");
+const clockSource=read("app.js").split("function tick()")[0];
+const {localParts}=runInNewContext(clockSource+"\n;({localParts})");
+const hk=localParts(new Date('2027-01-05T09:20:00-08:00'),'Asia/Hong_Kong');
+assert.equal(hk.time,'01:20');
+assert.equal(hk.date,'6 Jan');
 for(const area of Object.values(areas)){
   for(const [kind,path] of area.paths)assert(layers[kind]&&path.startsWith("M"));
   for(const [x,y,lx,ly,title,icon,description,destination] of area.points){

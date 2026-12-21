@@ -1,15 +1,26 @@
 const get = (s) => document.querySelector(s);
 const pac = "America/Los_Angeles",
   asia = "Asia/Hong_Kong";
-function local(d, zone) {
-  return new Intl.DateTimeFormat("en-GB", {
+function localParts(d, zone) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: zone,
     day: "numeric",
     month: "short",
     hour: "2-digit",
     minute: "2-digit",
     hourCycle: "h23",
-  }).format(d);
+  }).formatToParts(d);
+  const fields = Object.fromEntries(
+    parts.map(({ type, value }) => [type, value]),
+  );
+  return {
+    date: fields.day + " " + fields.month,
+    time: fields.hour + ":" + fields.minute,
+  };
+}
+function local(d, zone) {
+  const { date, time } = localParts(d, zone);
+  return date + ", " + time;
 }
 function tick() {
   get("#pt").textContent = local(new Date(), pac) + " PT";
@@ -105,8 +116,9 @@ function scheduleRow(e) {
   if (timed) {
     const hk = e.zone === "HKT";
     time.append(element("span", hk ? "HKT" : "PT"));
-    const [date, t] = local(at(e.date, e.time, e.zone), hk ? pac : asia).split(
-      ", ",
+    const { date, time: t } = localParts(
+      at(e.date, e.time, e.zone),
+      hk ? pac : asia,
     );
     time.append(
       element("small", t + (hk ? " PT" : " HK")),
@@ -117,22 +129,33 @@ function scheduleRow(e) {
     detail = element("details"),
     head = element("summary");
   const name = element("div", undefined, "name");
-  name.append(element("strong", f ? f.from + " → " + f.to : e.title));
-  if (f) name.append(element("div", f.code + " · " + e.action, "flightCode"));
-  if (e.status) name.append(element("small", e.status, "tag"));
+  const shortTitle = e.title.split(" · ")[0];
+  name.append(
+    element(
+      "strong",
+      f ? f.from + " → " + f.to : e.icon === "robot" ? e.title : shortTitle,
+    ),
+  );
+  if (e.status) name.append(element("small", e.status.split(" · ")[0], "tag"));
   const titleLine = element("div", undefined, "titleLine");
   titleLine.append(name, stamp(e.icon));
   head.append(titleLine);
   const line = f
-    ? terminal(f.fromTerminal) +
+    ? f.code +
+      " · " +
+      terminal(f.fromTerminal) +
       " → " +
       terminal(f.toTerminal) +
-      " · Land " +
+      " · " +
       f.arrival +
       (f.to === "HKG" ? " HKT · 12 Jan" : " PT")
-    : e.action;
-  head.append(element("div", line, "action"));
+    : (e.brief ?? e.action);
+  if (line) head.append(element("div", line, "action"));
   const more = element("div", undefined, "more");
+  if (!f && shortTitle !== e.title && e.icon !== "robot")
+    more.append(element("b", e.title.slice(shortTitle.length + 3)));
+  if (e.status?.includes(" · ")) more.append(element("div", e.status));
+  if (!f && line !== e.action) more.append(element("div", e.action));
   if (f)
     more.append(
       element(
@@ -141,15 +164,25 @@ function scheduleRow(e) {
       ),
       link("Check flight ↗", statusUrl(f)),
     );
-  if (e.note !== e.action) more.append(element("p", e.note));
+  if (e.note !== e.action) {
+    const actions = e.note.split(/(?<=\.) (?=[A-Z])/);
+    if (actions.length > 1) {
+      const list = element("ul");
+      actions.forEach((action) => list.append(element("li", action)));
+      more.append(list);
+    } else more.append(element("p", e.note));
+  }
   if (e.link) more.append(link(e.link.label + " ↗", e.link.url));
-  if (e.icon === "robot") more.append(link("Booth guide ↗", booths));
+  if (e.icon === "robot" && e.link?.url !== booths)
+    more.append(link("Booth guide ↗", booths));
   detail.append(head, more);
   const bar = element("div", undefined, "bar");
   const rooms = e.icon === "robot";
-  bar.append(
-    link(rooms ? "Floor plan ↗" : "Map ↗", rooms ? campus : map(e.map)),
-  );
+  const pin = link("", rooms ? campus : map(e.map));
+  pin.title = rooms ? "Floor plan" : "Map";
+  pin.setAttribute("aria-label", pin.title + " · " + e.title);
+  pin.append(symbol(rooms ? "map" : "pin"));
+  bar.append(pin);
   if (e.uber)
     bar.append(
       link(
@@ -230,13 +263,26 @@ function info(root) {
     }
   }
   const air = section("flights", "Flights · 航班");
-  air.append(element("p", "Local times · Ticketed terminals and checked bags"));
+  air.append(element("p", "Local times · Tap for terminals and bags"));
   flights.forEach((e) => {
     const f = e.flight;
-    const pass = element("div", undefined, "pass");
-    pass.append(
-      element("b", e.date.slice(-2) + " Jan · " + f.code + " · " + e.action),
+    const pass = element("details", undefined, "pass");
+    const ticket = element("summary");
+    ticket.append(
+      element("b", e.date.slice(-2) + " Jan · " + f.code),
+      element("span", f.duration + " ⌄"),
     );
+    const strip = element("div", undefined, "strip");
+    strip.append(
+      element("strong", f.from + " " + e.time),
+      symbol("flight"),
+      element(
+        "strong",
+        f.to + " " + f.arrival + (e.date !== f.end ? " +2" : ""),
+      ),
+    );
+    ticket.append(strip);
+    pass.append(ticket, element("b", e.action));
     const route = element("div", undefined, "route");
     for (const [code, term, time, date, place] of [
       [f.from, f.fromTerminal, e.time, e.date, e.map],
@@ -255,14 +301,7 @@ function info(root) {
     }
     pass.append(
       route,
-      element(
-        "span",
-        f.duration +
-          " · " +
-          f.bags +
-          " checked bag" +
-          (f.bags === 1 ? "" : "s"),
-      ),
+      element("span", f.bags + " checked bag" + (f.bags === 1 ? "" : "s")),
       link("Status ↗", statusUrl(f)),
     );
     air.append(pass);
@@ -377,12 +416,12 @@ function display() {
   nav.hidden = view !== "schedule";
   get(".tabs").replaceChildren(
     ...[
-      ["schedule", "Schedule", "行程"],
-      ["map", "Explore", "地圖"],
-      ["info", "Info", "資訊"],
-    ].map(([id, label, zh]) => {
+      ["schedule", "Schedule"],
+      ["map", "Explore"],
+      ["info", "Info"],
+    ].map(([id, label]) => {
       const a = element("a", label);
-      a.append(element("small", zh));
+      a.prepend(symbol(id));
       a.href = "#" + (id === "schedule" ? lastDay || number(day) : id);
       if (view === id) a.setAttribute("aria-current", "page");
       return a;
@@ -413,20 +452,25 @@ function display() {
         ),
       );
     if ([5, 10].includes(number(day)))
-      root.append(
-        element(
-          "p",
-          "Ride times are planning estimates · Check live traffic",
-          "context",
-        ),
-      );
+      root.append(element("p", "Estimated rides · Check traffic", "context"));
     const rows = all.filter((e) => e.date === day.date);
     for (const e of rows) {
       root.append(scheduleRow(e));
-      if (e.leg || e.flight)
-        root.append(
-          element("div", e.leg || "Flight · " + e.flight.duration, "leg"),
+      if (e.leg || e.flight) {
+        const leg = element("div", e.leg || e.flight.duration, "leg");
+        leg.prepend(
+          symbol(
+            e.flight
+              ? "flight"
+              : /Uber|LAS|Santa Monica|T6|Hotel|Downtown/.test(e.leg)
+                ? "car"
+                : /Route 5|rail/.test(e.leg)
+                  ? "bus"
+                  : "clock",
+          ),
         );
+        root.append(leg);
+      }
     }
     const next = days[(days.indexOf(day) + 1) % days.length];
     const b = element(

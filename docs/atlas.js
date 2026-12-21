@@ -143,7 +143,7 @@ const areas = {
         375,
         "The LINQ",
         "food",
-        "4 min by monorail from LVCC · In-N-Out opens 10:30.",
+        "In-N-Out opens 10:30.",
         "In-N-Out Burger 3545 S Las Vegas Blvd",
       ],
       [
@@ -222,7 +222,7 @@ const areas = {
         329,
         "Monorail",
         "train",
-        "4 min to Harrah’s / The LINQ.",
+        "Harrah’s / The LINQ station.",
         "Las Vegas Convention Center Monorail Station",
       ],
       [
@@ -317,7 +317,7 @@ const areas = {
         49,
         "Pier 39",
         "pier",
-        "One photo stop · About 38 min from SFO by car.",
+        "One photo stop · Request return by 18:45.",
         "Pier 39 San Francisco",
       ],
       [
@@ -353,6 +353,51 @@ const areas = {
     ],
   },
 };
+// Approximate representative locations, independent of the illustrated grid.
+// Hall anchors use nearby Loop stops; straight-line distances exclude walking detours.
+const anchors = {
+  "Golden Nugget": [36.17078, -115.14456],
+  Plaza: [36.17189, -115.14694],
+  "Fremont St": [36.17072, -115.14393],
+  "LVCC West": [36.13307, -115.15977],
+  "West Hall": [36.13307, -115.15977],
+  "North Hall": [36.13293, -115.15273],
+  "South Hall 3": [36.12819, -115.14659],
+  "Treasure Is.": [36.12462, -115.17198],
+  Venetian: [36.12214, -115.16527],
+  Sphere: [36.12111, -115.16194],
+  "The LINQ": [36.11881, -115.1685],
+  "F1 streets": [36.11514, -115.16414],
+  "MGM Grand": [36.10252, -115.16787],
+  "LAS · T3": [36.08534, -115.13678],
+  Monorail: [36.1295, -115.1544],
+  Central: [36.13131, -115.1527],
+};
+const travelTimes = {
+  "Golden Nugget": "LAS → hotel · ~22 min by car",
+  "LAS · T3": "LAS → hotel · ~22 min by car",
+  "The LINQ": "LVCC → LINQ · 4 min by rail",
+  Monorail: "LVCC → LINQ · 4 min by rail",
+  "Santa Monica": "LAX → Santa Monica · ~29 min by car",
+  "Terminal B": "LAX → Santa Monica · ~29 min by car",
+  "Terminal 6": "Santa Monica → LAX · ~33 min by car",
+  "Pier 39": "SFO → Wharf · ~38 min by car",
+  "Ferry Building": "SFO → downtown · ~30 min by BART",
+  "SFO · T1": "SFO → Wharf · ~38 min by car",
+  International: "Downtown → SFO · ~30 min by BART",
+};
+function directDistance(from, to) {
+  const [a, b] = anchors[from],
+    [c, d] = anchors[to],
+    rad = Math.PI / 180;
+  const h =
+    Math.sin(((c - a) * rad) / 2) ** 2 +
+    Math.cos(a * rad) * Math.cos(c * rad) * Math.sin(((d - b) * rad) / 2) ** 2;
+  const m = 12742000 * Math.asin(Math.sqrt(h));
+  return m < 1000
+    ? Math.round(m / 10) * 10 + " m"
+    : (m / 1000).toFixed(1) + " km";
+}
 function buildAtlas(root) {
   const box = element("div", undefined, "atlas"),
     switcher = element("div", undefined, "areaSwitch"),
@@ -383,6 +428,7 @@ function buildAtlas(root) {
     },
     canvas,
   );
+  let origin;
   let x = 200,
     y = 260,
     z = 1,
@@ -408,12 +454,17 @@ function buildAtlas(root) {
     y = 260;
     z = 1;
     render();
-    points.forEach((el) => el.classList.remove("selected"));
+    points.forEach((el, i) => {
+      el.classList.remove("selected");
+      el.classList.toggle("origin", area.points[i][4] === origin);
+    });
     panel.replaceChildren(
       element("b", area.caption),
       element(
         "p",
-        "Tap a landmark · Pinch or drag to explore. Routes are schematic.",
+        origin
+          ? "Tap a pin for distance from " + origin + ". Schematic routes."
+          : "Tap a pin for travel times · Schematic routes",
       ),
     );
   }
@@ -441,13 +492,59 @@ function buildAtlas(root) {
     render();
     panel.replaceChildren(
       element("b", title),
-      element("p", note),
       link(
         "Directions ↗",
         "https://www.google.com/maps/dir/?api=1&destination=" +
           encodeURIComponent(place),
       ),
     );
+    const route = panel.querySelector("a");
+    let planned;
+    if (origin) {
+      const from =
+        origin === title
+          ? area === areas.ces
+            ? title === "Central"
+              ? "West Hall"
+              : "Central"
+            : title === "Golden Nugget"
+              ? "LAS · T3"
+              : "Golden Nugget"
+          : origin;
+      const metric = element(
+        "div",
+        "~" + directDistance(from, title) + " straight line from " + from,
+        "metric",
+      );
+      metric.prepend(symbol("range"));
+      route.before(metric);
+      const source = area.points.find((p) => p[4] === from);
+      planned = link(
+        "Route ↗",
+        route.href + "&origin=" + encodeURIComponent(source[7]),
+      );
+      route.textContent = "From me ↗";
+      if (title !== origin)
+        button(
+          "Start here",
+          () => {
+            origin = title;
+            reset();
+          },
+          panel,
+        );
+    }
+    if (travelTimes[title]) {
+      const travel = element(
+        "div",
+        travelTimes[title],
+        origin ? "metric reference" : "metric",
+      );
+      travel.prepend(symbol("clock"));
+      route.before(travel);
+    }
+    route.before(element("p", note));
+    if (planned) route.before(planned);
     if (area === areas.ces || title.includes("Hall"))
       panel.append(link("Floor plans ↗", campus));
     if (
@@ -461,6 +558,12 @@ function buildAtlas(root) {
   }
   function loadArea(key) {
     area = areas[key];
+    origin =
+      area === areas.vegas
+        ? "Golden Nugget"
+        : area === areas.ces
+          ? "Central"
+          : null;
     points = [];
     for (const b of switcher.children)
       b.setAttribute("aria-pressed", b.dataset.key === key);

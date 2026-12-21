@@ -1,5 +1,5 @@
 const prefix = "vegas27-" + self.registration.scope;
-const revision = "9832b0739eac5f82";
+const revision = "e73d9245381916af";
 const version = prefix + "-" + revision;
 const files = [
   "index.html",

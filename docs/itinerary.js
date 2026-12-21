@@ -40,7 +40,8 @@ const itinerary = {
           map: "Los Angeles International Airport",
           action: "Immigration → collect bags → customs → recheck at LAX",
           id: "stop-1",
-          leg: "Uber to Santa Monica · ~29 min average",
+          leg: "Santa Monica · ~29 min",
+          brief: "Immigration → bags → customs → recheck",
         },
         {
           time: "After bags",
@@ -52,11 +53,12 @@ const itinerary = {
           action: "Ferris wheel photo · Request return ride by 12:30",
           id: "stop-2",
           uber: true,
-          leg: "Uber to T6 · ~33 min average",
+          leg: "T6 · ~33 min",
           link: {
             label: "Uber route average",
             url: "https://www.uber.com/global/en/r/routes/santa-monica-ca-to-lax/",
           },
+          brief: "Photo · Return Uber by 12:30",
         },
         {
           time: "13:41",
@@ -67,6 +69,7 @@ const itinerary = {
           action: "Allow 2h for security and boarding",
           id: "stop-3",
           leg: "2h airport buffer",
+          brief: "Security & boarding",
         },
         {
           time: "15:41",
@@ -101,7 +104,8 @@ const itinerary = {
           map: "Harry Reid International Airport",
           action: "T3 baggage claim · 領取入場證",
           id: "stop-5",
-          leg: "Uber to hotel · ~22 min average",
+          leg: "Hotel · ~22 min",
+          brief: "T3 baggage claim · Until midnight",
         },
         {
           time: "Evening",
@@ -112,6 +116,7 @@ const itinerary = {
           action: "5 nights · Ask about bag storage",
           id: "stop-6",
           uber: true,
+          brief: "5 nights · Check bag storage",
         },
       ],
     },
@@ -133,6 +138,7 @@ const itinerary = {
           action: "Route 5 · Carson Tower · Bring badge",
           id: "stop-7",
           leg: "Route 5 · LVCC South Hall",
+          brief: "Route 5 · Carson Tower",
         },
         {
           time: "10:00",
@@ -164,6 +170,7 @@ const itinerary = {
           map: "Las Vegas Convention Center South Hall",
           action: "Save demo notes · Flag open questions",
           id: "stop-10",
+          brief: "Save demo notes",
         },
         {
           time: "Afternoon",
@@ -187,6 +194,7 @@ const itinerary = {
           map: "LVCC Loop South Station",
           action: "Try the LVCC Loop between halls",
           id: "stop-12",
+          brief: "Transfer between halls",
         },
         {
           time: "18:00",
@@ -200,6 +208,7 @@ const itinerary = {
           map: "Las Vegas Convention Center South Hall",
           action: "Return shuttle ends at 18:30",
           id: "stop-13",
+          brief: "Last shuttle 18:30",
         },
       ],
     },
@@ -221,6 +230,7 @@ const itinerary = {
           action: "Route 5 · Carson Tower · Bring badge",
           id: "stop-14",
           leg: "Route 5 · West Hall → walk to North",
+          brief: "Route 5 · Carson Tower",
         },
         {
           time: "09:00",
@@ -252,6 +262,7 @@ const itinerary = {
           map: "Las Vegas Convention Center North Hall",
           action: "Save demo notes · Flag open questions",
           id: "stop-17",
+          brief: "Save demo notes",
         },
         {
           time: "Afternoon",
@@ -279,6 +290,7 @@ const itinerary = {
           map: "Las Vegas Convention Center North Hall",
           action: "Return shuttle ends at 18:30",
           id: "stop-20",
+          brief: "Last shuttle 18:30",
         },
       ],
     },
@@ -300,6 +312,7 @@ const itinerary = {
           action: "Route 5 · Carson Tower · Bring badge",
           id: "stop-21",
           leg: "Route 5 · West Hall → walk to North",
+          brief: "Route 5 · Carson Tower",
         },
         {
           time: "09:00",
@@ -341,6 +354,7 @@ const itinerary = {
           action: "Save demo notes · Flag open questions",
           id: "stop-25",
           leg: "LVCC → Harrah’s / LINQ · 4 min by rail",
+          brief: "Revisit demos",
         },
         {
           time: "18:00",
@@ -356,6 +370,7 @@ const itinerary = {
           action: "Ride to The LINQ · Walk to a Sphere viewpoint",
           id: "stop-26",
           uber: true,
+          brief: "LINQ → Sphere on foot",
         },
       ],
     },
@@ -373,6 +388,7 @@ const itinerary = {
           action: "Request Plaza pickup · Default is Treasure Island",
           id: "stop-27",
           uber: true,
+          brief: "Default pickup · Treasure Island",
         },
         {
           time: "15 hours",
@@ -388,6 +404,7 @@ const itinerary = {
           action: "羚羊峽谷及馬蹄灣 · Check Jan 9 seats",
           id: "stop-28",
           leg: "15h tour · Choose one option",
+          brief: "Unbooked · Check Jan 9",
         },
         {
           time: "Or",
@@ -402,6 +419,7 @@ const itinerary = {
           map: "Valley of Fire State Park Nevada",
           action: "Compare the guided photo tour",
           id: "stop-29",
+          brief: "Guided photo tour",
         },
         {
           time: "Or",
@@ -416,6 +434,7 @@ const itinerary = {
           map: "Red Rock Canyon Scenic Drive Nevada",
           action: "Check timed entry and admission",
           id: "stop-30",
+          brief: "Timed entry",
         },
         {
           time: "Evening",
@@ -425,6 +444,7 @@ const itinerary = {
           map: "Golden Nugget Las Vegas",
           action: "Confirm storage · Pack for Sunday",
           id: "stop-31",
+          brief: "Confirm storage · Pack",
         },
       ],
     },
@@ -442,6 +462,7 @@ const itinerary = {
           action: "Check out by 11:00 · Store luggage",
           id: "stop-32",
           uber: true,
+          brief: "By 11:00 · Store bags",
         },
         {
           time: "Morning",
@@ -453,6 +474,7 @@ const itinerary = {
           action: "See Sphere and the F1 street circuit",
           id: "stop-33",
           uber: true,
+          brief: "Exterior photos",
         },
         {
           time: "10:30",
@@ -468,7 +490,8 @@ const itinerary = {
           action: "LINQ · Opens 10:30",
           id: "stop-34",
           uber: true,
-          leg: "Return downtown · Collect luggage",
+          leg: "Downtown · Pick up bags",
+          brief: "The LINQ",
         },
         {
           time: "13:00",
@@ -480,6 +503,7 @@ const itinerary = {
           id: "stop-35",
           uber: true,
           leg: "Hotel → LAS · 1h 12m allowance",
+          brief: "Suggested pickup · T3",
         },
         {
           time: "14:12",
@@ -494,6 +518,7 @@ const itinerary = {
           action: "Allow 2h before AS634",
           id: "stop-36",
           leg: "2h airport buffer",
+          brief: "AS634 · T3",
         },
         {
           time: "16:12",
@@ -529,6 +554,7 @@ const itinerary = {
           action: "Check onward bags · Back by 19:55",
           id: "stop-38",
           leg: "2h 02m total · Choose one option",
+          brief: "Back by 19:55",
         },
         {
           time: "Plan A",
@@ -543,6 +569,7 @@ const itinerary = {
           map: "San Francisco International Airport",
           action: "Eat near the departure gate",
           id: "stop-39",
+          brief: "Near the gate",
         },
         {
           time: "Plan B",
@@ -557,6 +584,7 @@ const itinerary = {
           map: "Ferry Building San Francisco",
           action: "BART · ~30 min each way plus waits",
           id: "stop-40",
+          brief: "BART · ~30 min each way",
         },
         {
           time: "Or",
@@ -571,6 +599,7 @@ const itinerary = {
             label: "Uber route average",
             url: "https://www.uber.com/global/en/r/routes/sfo-to-fishermans-wharf/",
           },
+          brief: "~38 min out · Return by 18:45",
         },
         {
           time: "Or",
@@ -581,6 +610,7 @@ const itinerary = {
           map: "Silicon Valley California",
           action: "No stop selected · Check round trip first",
           id: "stop-42",
+          brief: "Check round trip first",
         },
         {
           time: "19:55",
@@ -591,6 +621,7 @@ const itinerary = {
           action: "Allow 3h before CX873",
           id: "stop-43",
           leg: "3h airport buffer",
+          brief: "CX873 · International",
         },
         {
           time: "22:55",
@@ -628,6 +659,7 @@ const itinerary = {
           map: "Hong Kong International Airport",
           action: "Arrive Tuesday morning",
           id: "stop-45",
+          brief: "Arrive Tuesday",
         },
       ],
     },
@@ -645,6 +677,7 @@ const itinerary = {
           map: "Hong Kong International Airport",
           action: "Collect checked luggage",
           id: "stop-46",
+          brief: "Collect bags",
         },
       ],
     },

@@ -6,7 +6,7 @@
   --teal: #006d63;
   --muted: #526979;
   --cream: #fcfaf5;
-  --axis: 98px;
+  --axis: 89px;
   --line: #d8ddd9;
 }
 body {
@@ -14,7 +14,7 @@ body {
   background: var(--cream);
   color: var(--ink);
   font:
-    16px/1.42 system-ui,
+    15px/1.4 system-ui,
     sans-serif;
   font-variant-numeric: tabular-nums;
   padding-bottom: calc(86px + env(safe-area-inset-bottom));
@@ -52,7 +52,7 @@ nav,
 }
 .clocks b {
   display: block;
-  font-size: 14px;
+  font-size: 13px;
   color: white;
 }
 .clocks div:last-child {
@@ -89,7 +89,7 @@ a:hover {
   text-decoration: underline;
 }
 #share {
-  font-size: 14px;
+  font-size: 13px;
   color: #ace3d6;
 }
 .tabs {
@@ -116,8 +116,9 @@ a:hover {
   color: var(--teal);
   background: #eff8f4;
 }
-.tabs small {
-  font-weight: 500;
+.tabs a {
+  font-size: 13px;
+  gap: 2px;
 }
 nav {
   padding: 7px 0;
@@ -137,7 +138,7 @@ nav button {
 }
 nav b {
   display: block;
-  font-size: 19px;
+  font-size: 17px;
 }
 nav [aria-current] {
   background: var(--teal);
@@ -149,15 +150,15 @@ p {
   margin: 0;
 }
 h2 {
-  font-size: 25px;
+  font-size: 23px;
   line-height: 1.15;
   letter-spacing: -0.035em;
 }
 h3 {
-  font-size: 21px;
+  font-size: 19px;
 }
 main {
-  padding: 18px 0;
+  padding: 13px 0;
 }
 .dayTitle {
   flex-direction: column;
@@ -165,7 +166,7 @@ main {
   gap: 3px;
 }
 .dayTitle b {
-  font-size: 20px;
+  font-size: 18px;
   color: var(--teal);
 }
 .intro {
@@ -175,7 +176,7 @@ main {
 .context,
 footer {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 .context {
   margin-bottom: 5px;
@@ -185,16 +186,16 @@ footer {
   grid-template-columns: var(--axis) 1fr;
 }
 .stop aside {
-  padding: 17px 12px 4px 0;
+  padding: 12px 7px 4px 0;
   line-height: 1.2;
 }
 .stop aside b {
   display: block;
-  font-size: 27px;
+  font-size: 25px;
   letter-spacing: -1.2px;
 }
 .stop .soft {
-  font-size: 16px;
+  font-size: 15px;
   letter-spacing: 0;
 }
 .stop aside span,
@@ -209,13 +210,13 @@ footer {
 }
 .body {
   position: relative;
-  padding: 16px 0 4px 17px;
+  padding: 12px 0 0 14px;
   border-left: 2px solid #bdd6cd;
   min-width: 0;
 }
 .body:before {
   position: absolute;
-  top: 25px;
+  top: 20px;
   left: -9px;
   background: var(--teal);
   height: 10px;
@@ -240,7 +241,7 @@ summary::-webkit-details-marker {
 }
 .name {
   gap: 7px;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.25;
   align-items: start;
 }
@@ -261,7 +262,7 @@ details[open] .name strong:after {
   display: block;
 }
 .titleLine .stamp {
-  width: 47px;
+  width: 39px;
   flex: none;
   background: #f4e6c9;
   border-radius: 14px;
@@ -277,7 +278,7 @@ details[open] .name strong:after {
 .flightCode,
 .action,
 .more {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 450;
   color: var(--muted);
   margin-top: 4px;
@@ -310,11 +311,11 @@ details[open] .name strong:after {
 .more a,
 .info a,
 .place a {
-  font-size: 14px;
+  font-size: 13px;
 }
 .star {
   margin-left: auto;
-  font-size: 23px;
+  font-size: 21px;
   width: 40px;
   line-height: 1;
 }
@@ -324,15 +325,12 @@ details[open] .name strong:after {
 .leg {
   margin-left: var(--axis);
   border-left: 2px dashed #76a695;
-  padding: 9px 0 9px 16px;
-  font-size: 14px;
+  padding: 5px 0 5px 14px;
+  font-size: 13px;
   font-weight: 650;
   color: #236a64;
 }
-.leg:before {
-  content: "↓ ";
-  font-size: 16px;
-}
+
 .next {
   width: 100%;
   background: var(--ink);
@@ -369,7 +367,7 @@ main:focus {
 .shortcuts button {
   color: var(--teal);
   font-weight: 650;
-  font-size: 14px;
+  font-size: 13px;
 }
 .info {
   background: #fff;
@@ -386,7 +384,7 @@ main:focus {
 .pass small,
 .fact span,
 .route div div {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--muted);
 }
 .fact {
@@ -399,7 +397,7 @@ main:focus {
   flex: 0 0 30%;
 }
 .fact b {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 550;
 }
 .info a,
@@ -407,16 +405,16 @@ main:focus {
 .more a {
   margin-right: 12px;
 }
-.info > details summary {
+.info > details:not(.pass) summary {
   color: var(--teal);
   padding: 8px 0;
 }
-.info > details summary:after {
+.info > details:not(.pass) summary:after {
   content: " ⌄";
 }
 .pass {
   margin: 14px 0 7px;
-  font-size: 14px;
+  font-size: 13px;
 }
 .pass > a {
   margin: 0 0 0 12px;
@@ -435,12 +433,12 @@ main:focus {
   display: block;
 }
 .route strong {
-  font-size: 20px;
+  font-size: 18px;
 }
 .transfer {
   padding: 9px 3px;
   text-align: center;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--teal);
   background: #edf7f1;
 }
@@ -462,7 +460,7 @@ body[data-view="map"] .wrap:is(main) {
 }
 .areaSwitch button {
   flex: 1;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -528,7 +526,7 @@ body[data-view="map"] .wrap:is(main) {
   min-height: 36px;
 }
 .controls button:nth-child(-n + 2) {
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
 }
 .legend {
@@ -564,7 +562,7 @@ body[data-view="map"] .wrap:is(main) {
   min-height: 90px;
 }
 .place p {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--muted);
 }
 .expanded {
@@ -591,16 +589,16 @@ body:has(.expanded) {
 }
 @media (max-width: 380px) {
   :root {
-    --axis: 83px;
+    --axis: 77px;
   }
   .wrap {
     width: calc(100% - 22px);
   }
   .stop aside b {
-    font-size: 24px;
+    font-size: 22px;
   }
   .name {
-    font-size: 16px;
+    font-size: 15px;
   }
   .titleLine .stamp {
     width: 39px;
@@ -618,7 +616,7 @@ body:has(.expanded) {
     padding: 12px;
   }
   .route strong {
-    font-size: 17px;
+    font-size: 16px;
   }
   .shortcuts button {
     font-size: 13px;
@@ -638,10 +636,10 @@ body:has(.expanded) {
     --axis: 140px;
   }
   .stop aside b {
-    font-size: 31px;
+    font-size: 29px;
   }
   .name {
-    font-size: 21px;
+    font-size: 19px;
   }
   .body {
     padding-left: 30px;
@@ -657,5 +655,151 @@ body:has(.expanded) {
   }
   .info {
     padding: 24px;
+  }
+}
+
+.leg,
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.leg svg,
+.metric svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.metric {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--teal);
+  margin: 4px 0;
+}
+.place button {
+  font-weight: 650;
+  font-size: 13px;
+  color: var(--teal);
+  background: #edf7f1;
+  padding: 6px 12px;
+}
+.place p {
+  margin-top: 4px;
+}
+.more ul {
+  margin: 5px 0;
+  padding-left: 17px;
+}
+.more li + li {
+  margin-top: 5px;
+}
+.bar a:first-child {
+  justify-content: center;
+  width: 40px;
+  margin-left: -10px;
+}
+.bar {
+  gap: 0 8px;
+}
+.titleLine {
+  position: relative;
+  min-height: 22px;
+}
+.titleLine .stamp {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 36px;
+  border-radius: 11px;
+}
+.name {
+  padding-right: 42px;
+}
+.action {
+  padding-right: 39px;
+}
+.stop summary {
+  min-height: 41px;
+}
+.tag {
+  display: inline-block;
+  margin-left: 4px;
+  background: #fcf0d9;
+  border-radius: 5px;
+  padding: 1px 5px;
+  margin-top: 3px;
+}
+.pin.origin .plate {
+  fill: #975019;
+}
+.place .reference {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+.pass[open] summary {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.stop aside span {
+  margin: 2px 0 4px;
+}
+.pass {
+  margin: 6px 0 0;
+}
+.pass summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 9px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.pass summary > span {
+  color: var(--teal);
+}
+.strip {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(15px, 4.4vw, 19px);
+  color: var(--ink);
+  margin-top: 5px;
+}
+.strip svg {
+  color: var(--teal);
+  transform: rotate(45deg);
+  width: 17px;
+}
+.pass + .pass {
+  border-top: 1px solid var(--line);
+}
+.transfer {
+  padding: 5px;
+}
+@media (max-width: 355px) {
+  .bar {
+    gap: 0 4px;
+  }
+  .bar a {
+    font-size: 12px;
+  }
+  .bar a:first-child {
+    width: 34px;
+  }
+  .star {
+    width: 34px;
+  }
+  .action {
+    padding-right: 28px;
+  }
+  .titleLine .stamp {
+    width: 30px;
+  }
+  .name {
+    padding-right: 32px;
+  }
+  .stop aside b {
+    letter-spacing: -1px;
   }
 }

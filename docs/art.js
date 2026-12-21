@@ -1,3 +1,35 @@
+// Shared outline symbols for navigation and connections.
+function symbol(name) {
+  const drawings = {
+    schedule:
+      '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 15l2.5 2.5L15 13"/>',
+    map: '<path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/>',
+    info: '<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m0-10v.5"/>',
+    pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
+    flight:
+      '<path d="m3 13 7 1 9-10q4-2 2 2L12 16l1 6-2-1-3-5-5-1zM14 9 4 6l2-2 11 2"/>',
+    car: '<path d="M3 17v-6l3-6h12l3 6v6H3Zm0-6h18M6 14h2m8 0h2M5 17v2m14-2v2"/>',
+    bus: '<rect x="5" y="3" width="14" height="16" rx="3"/><path d="M5 12h14M8 16h1m6 0h1M8 19v2m8-2v2"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+    range:
+      '<circle cx="4" cy="12" r="2"/><circle cx="20" cy="12" r="2"/><path d="M6 12h12"/>',
+  };
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  for (const [k, v] of Object.entries({
+    viewBox: "0 0 24 24",
+    width: 20,
+    height: 20,
+    fill: "none",
+    stroke: "currentColor",
+    "stroke-width": 1.8,
+    "stroke-linejoin": "round",
+    "stroke-linecap": "round",
+    "aria-hidden": "true",
+  }))
+    s.setAttribute(k, v);
+  s.innerHTML = drawings[name];
+  return s;
+}
 // Local illustrated stamps, rendered without network requests.
 function stamp(type) {
   const shapes = {
