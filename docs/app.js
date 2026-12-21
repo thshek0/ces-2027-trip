@@ -140,23 +140,31 @@ function scheduleRow(e) {
   const titleLine = element("div", undefined, "titleLine");
   titleLine.append(name, stamp(e.icon));
   head.append(titleLine);
-  const line = f
-    ? f.code +
-      " · " +
-      terminal(f.fromTerminal) +
-      " → " +
-      terminal(f.toTerminal) +
-      " · " +
-      f.arrival +
-      (f.to === "HKG" ? " HKT · 12 Jan" : " PT")
-    : (e.brief ?? e.action);
-  if (line) head.append(element("div", line, "action"));
+  const lines = [...e.points];
+  if (f)
+    lines.unshift(
+      f.code +
+        " · " +
+        terminal(f.fromTerminal) +
+        " → " +
+        terminal(f.toTerminal) +
+        " · " +
+        f.arrival +
+        (f.to === "HKG" ? " HKT · 12 Jan" : " PT"),
+    );
+  const bullets = element("ul", undefined, "action");
+  for (const text of lines) bullets.append(element("li", text));
+  head.append(bullets);
   const more = element("div", undefined, "more");
   if (!f && shortTitle !== e.title && e.icon !== "robot")
     more.append(element("b", e.title.slice(shortTitle.length + 3)));
   if (e.status?.includes(" · ")) more.append(element("div", e.status));
-  if (!f && line !== e.action && e.action !== e.note)
-    more.append(element("div", e.action));
+  if (e.photoTips) {
+    more.append(element("b", "GTA V · Del Perro Pier"));
+    const sequence = element("ol");
+    for (const tip of e.photoTips) sequence.append(element("li", tip));
+    more.append(sequence);
+  }
   if (f)
     more.append(
       element(
@@ -165,7 +173,7 @@ function scheduleRow(e) {
       ),
       link("Check flight ↗", statusUrl(f)),
     );
-  if (e.note !== line) {
+  if (!lines.includes(e.note)) {
     const actions = e.note.split(/(?<=\.) (?=[A-Z])/);
     if (actions.length > 1) {
       const list = element("ul");
@@ -453,8 +461,29 @@ function info(root) {
     ],
   );
   guide(
-    "LAX · Metro & Santa Monica",
+    "LAX · GTA V photos & transport",
     [
+      ["Before flying", "Save a Del Perro Pier screenshot to match the angle."],
+      [
+        "At LAX",
+        "Los Santos International · Look for the Theme Building on your way out.",
+      ],
+      [
+        "Pier access",
+        "Temporary footbridge from Ocean Ave · Entrance sign under restoration.",
+      ],
+      [
+        "Photo 1",
+        "From the beach, frame the wheel, coaster and shoreline together.",
+      ],
+      [
+        "Photo 2",
+        "On the pier, line up the West Coaster track with the Pacific Wheel.",
+      ],
+      [
+        "One stop",
+        "Head back to the pickup point before 12:30. Eat at T6 if short on time.",
+      ],
       ["Car", "~29 min out / ~33 min back · Green LAX-it shuttle"],
       ["Return", "Uber by 12:30 · T6 by 13:41"],
       ["To rail", "Arrivals · Pink Metro Connector → LAX/Metro Transit Center"],
@@ -471,8 +500,28 @@ function info(root) {
         "Extra time",
         "Pier walk + transfers + terminal shuttle · Uber cutoff only applies by car",
       ],
+      [
+        "Another day",
+        "Venice Beach → Vespucci Beach · Skatepark and Muscle Beach.",
+      ],
+      [
+        "More LA",
+        "Griffith → Galileo Observatory · Hollywood Sign → Vinewood Sign. Save for a longer visit.",
+      ],
     ],
     [
+      [
+        "GTA V photos",
+        "https://pacpark.com/from-los-santos-to-santa-monica-recreating-gta-5-at-pacific-park/",
+      ],
+      [
+        "洛聖都朝聖行",
+        "https://www.off60.com/2014/06/gta5-los-santos-los-angeles.html",
+      ],
+      [
+        "Pier access",
+        "https://pacpark.com/santa-monica-pier-open-during-bridge-construction/",
+      ],
       ["LA Metro", "https://www.metro.net/destinations/lax/"],
       [
         "Rail guide",

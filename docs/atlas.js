@@ -272,7 +272,7 @@ const areas = {
         69,
         "Santa Monica",
         "pier",
-        "Pier photo · Suggested return request by 12:30.",
+        "GTA V · Del Perro Pier. Frame the wheel and coaster from the beach. Return Uber by 12:30.",
         "Santa Monica Pier",
       ],
       [

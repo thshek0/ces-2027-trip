@@ -309,6 +309,32 @@ details[open] .name strong:after {
 .action {
   color: #354f60;
 }
+.stop ul.action {
+  margin: 4px 0 0;
+  padding: 0 0 0 15px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.stop ul.action li:first-child {
+  padding-right: 34px;
+}
+.stop ul.action li::marker {
+  color: var(--teal);
+}
+.stop ul.action li + li {
+  margin-top: 3px;
+}
+.more ol {
+  padding-left: 20px;
+  margin: 6px 0;
+}
+.more ol + ul {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.more > b {
+  display: block;
+}
 .more {
   padding: 10px 12px;
   background: #f0f1eb;

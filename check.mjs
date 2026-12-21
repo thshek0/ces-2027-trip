@@ -10,6 +10,8 @@ const events=days.flatMap(day=>day.events);
 assert.equal(new Set(events.map(e=>e.id)).size,events.length);
 for(const e of events)assert(e.id&&e.icon&&e.map&&e.action);
 for(const day of days)for(const event of day.events){
+  assert.equal(event.points.length,event.flight?1:2,event.id);
+  assert(event.points.every(text=>text.trim().length>0),event.id);
   assert(!event.ride);
   if(!event.flight)continue;
   const {from,to,arrival,end,duration}=event.flight;
