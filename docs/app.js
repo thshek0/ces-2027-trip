@@ -670,7 +670,7 @@ function display() {
     );
     root.append(title, element("p", day.intro, "intro"));
     if ([6, 7, 8].includes(number(day))) {
-      const plan = element("p", "Planned · 未確認", "context");
+      const plan = element("p", undefined, "context");
       plan.append(link("CES.LIVE · Embodied AI booths ↗", booths));
       root.append(plan);
     }
