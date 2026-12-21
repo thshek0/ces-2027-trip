@@ -432,14 +432,14 @@ function info(root) {
   for (const e of all.filter((e) => e.icon === "robot"))
     list.append(element("p", e.date.slice(-2) + " Jan · " + e.title));
   venue.append(
-    details("10 booths · 7 Dec snapshot", list),
+    details("10 planned booths · 7 Dec snapshot", list),
     ...["ces", "venetian", "cspace"].map((key) => {
       const a = element("a", areas[key].name + " map");
       a.href = "#map-" + key;
       return a;
     }),
     link("Floor plans ↗", campus),
-    link("CES.LIVE ↗", booths),
+    link("CES.LIVE · Embodied AI booths ↗", booths),
     link("Badge ↗", "https://www.ces.tech/badge"),
     link("Hours ↗", "https://www.ces.tech/plan-your-visit/dates-and-hours/"),
   );
@@ -669,14 +669,11 @@ function display() {
       element("h2", day.title),
     );
     root.append(title, element("p", day.intro, "intro"));
-    if ([6, 7, 8].includes(number(day)))
-      root.append(
-        element(
-          "p",
-          "Suggested visits · Booths from CES.LIVE, 7 Dec",
-          "context",
-        ),
-      );
+    if ([6, 7, 8].includes(number(day))) {
+      const plan = element("p", "Planned · 未確認", "context");
+      plan.append(link("CES.LIVE · Embodied AI booths ↗", booths));
+      root.append(plan);
+    }
     if ([5, 10].includes(number(day)))
       root.append(element("p", "Estimated rides · Check traffic", "context"));
     const rows = all.filter((e) => e.date === day.date);
