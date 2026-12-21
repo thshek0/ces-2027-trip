@@ -389,7 +389,7 @@ const areas = {
   },
   ces: {
     name: "LVCC",
-    caption: "Convention centre · Campus overview",
+    caption: "LVCC · Robotics demos · 6–8 Jan",
     roads: [
       "M85 0 V520",
       "M0 285 H400",
@@ -471,7 +471,7 @@ const areas = {
   },
   venetian: {
     name: "Venetian",
-    caption: "Venetian · Expo & resort",
+    caption: "Venetian · Eureka Park · 8 Jan if time allows",
     hint: "Expo floors shown side by side · Tap for hall details.",
     diagram: true,
     official: "https://www.ces.tech/media/nc4b3iqn/venetian-map-ces2027.pdf",
@@ -540,7 +540,7 @@ const areas = {
   },
   cspace: {
     name: "C Space",
-    caption: "C Space · ARIA & neighbours",
+    caption: "C Space · Optional · Media & advertising",
     hint: "Tap a venue for connections · Schematic walking links.",
     official: "https://www.ces.tech/media/brxhbspe/c-space-map-ces2027.pdf",
     roads: ["M370 0V520", "M0 154H370", "M165 276H370"],

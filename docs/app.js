@@ -208,6 +208,11 @@ function scheduleRow(e) {
           : e.date.endsWith("10")
             ? "SFO"
             : "");
+  if (e.campusMap) {
+    const map = element("a", areas[e.campusMap].name + " map →");
+    map.href = "#map-" + e.campusMap;
+    more.append(map);
+  }
   if (guideKey) {
     const shortcut = element("a", "Offline guide →");
     shortcut.href = "#info-" + guideKey;
@@ -418,7 +423,9 @@ function info(root) {
     ["Bring", "Photo ID + registration confirmation"],
     ["Backup", "6 Jan · Westgate Ballroom Foyer 07:30–18:00"],
     ["6 Jan", "10:00–18:00 · South Hall 3 upstairs"],
-    ["7–8 Jan", "09:00–18:00 · North Hall"],
+    ["7–8 Jan", "09:00–18:00 · LVCC North Hall"],
+    ["8 Jan PM", "Venetian · Eureka Park after follow-ups"],
+    ["Optional", "C Space · Media & advertising"],
     ["9 Jan", "09:00–16:00 · Tour day"],
   ]);
   const list = element("div");

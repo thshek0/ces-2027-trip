@@ -154,7 +154,7 @@ const itinerary = {
     {
       date: "2027-01-06",
       title: "CES · South Hall 3",
-      intro: "South Hall 3 · 10:00–18:00",
+      intro: "LVCC South Hall 3 · 10:00–18:00",
       events: [
         {
           time: "07:30",
@@ -267,7 +267,7 @@ const itinerary = {
     {
       date: "2027-01-07",
       title: "CES · North Hall",
-      intro: "North Hall · 09:00–18:00",
+      intro: "LVCC North Hall · 09:00–18:00",
       events: [
         {
           time: "07:30",
@@ -371,7 +371,7 @@ const itinerary = {
     {
       date: "2027-01-08",
       title: "CES · Robots in motion",
-      intro: "North Hall · 09:00–18:00",
+      intro: "LVCC North Hall · 09:00–18:00",
       events: [
         {
           time: "07:30",
@@ -433,16 +433,17 @@ const itinerary = {
         },
         {
           time: "Afternoon",
-          title: "Lunch and follow-ups · 回訪",
-          note: "Revisit the strongest demos. Record what failed, integration needs and who will follow up. Finish today as Saturday is a personal day.",
+          title: "Follow-ups & Eureka Park · 回訪",
+          note: "Over lunch, save demo issues, integration needs and contacts. After follow-ups, take Tech Express from LVCC Central Plaza to Venetian Expo. Look for robotics startups in Hall G, Level 1. If you stay at LVCC, use the Monorail route below.",
+          campusMap: "venetian",
           icon: "food",
           map: "Las Vegas Convention Center North Hall",
           action: "Save demo notes · Flag open questions",
           id: "stop-25",
-          leg: "LVCC → Harrah’s / LINQ · 4 min by rail",
+          leg: "From LVCC only → Harrah’s / LINQ · 4 min by rail",
           points: [
-            "Revisit the strongest demos",
-            "Save contacts and next steps",
+            "Lunch · Revisit top LVCC demos",
+            "If time allows → Venetian Expo",
           ],
         },
         {
