@@ -1,0 +1,32 @@
+// Local illustrated stamps, rendered without network requests.
+function stamp(type) {
+  const shapes = {
+    flight:
+      '<path fill="#fff" d="m6 33 20-7 5-19q3-5 6 0l3 19 19 7v5l-20-2-1 12 6 5v3l-11-2-11 2v-3l6-5-1-12-21 2Z" transform="rotate(35 32 32)"/>',
+    bags: '<path d="M26 19V9h12v10M21 50v6m22-6v6"/><rect x="12" y="18" width="40" height="33" rx="6" fill="#ffc569"/><path d="M21 19v31m22-31v31"/>',
+    pier: '<circle cx="29" cy="27" r="20" fill="#fff3d1"/><path d="M9 27h40M29 7v40M15 13l28 28m0-28L15 41m4 10 10-24 10 24M4 51h56"/><path stroke="#dc583c" stroke-width="6" d="M9 27h1m38 0h1M29 7h1M15 13h1m27 0h1"/>',
+    robot:
+      '<path d="M32 8v9M7 27v12m50-12v12"/><rect x="11" y="16" width="42" height="34" rx="9" fill="white"/><rect x="17" y="23" width="30" height="16" rx="6" fill="#183c53"/><path stroke="#83f6ca" d="M25 29v4m14-4v4"/><path d="M27 44h10"/><circle fill="#ff8565" cx="32" cy="8" r="4"/>',
+    sphere:
+      '<circle cx="32" cy="32" r="24" fill="#ffca61"/><ellipse cx="32" cy="32" rx="11" ry="24"/><path d="M8 32h48M13 17q19 9 38 0M13 47q19-9 38 0"/>',
+    canyon:
+      '<circle fill="#ffd476" stroke="none" cx="40" cy="19" r="13"/><path fill="#f68c61" d="M0 22h16l5 12h9l6 14 8-17h13l7-13v46H0Z"/><path fill="#bd5337" d="m0 35 12 2 5 12h9l10 15H0Zm64 1-10 5-9 23h19Z"/><path stroke="#acedea" d="m33 49 10 5-9 4 8 6"/>',
+    clock:
+      '<circle fill="#fff" cx="32" cy="32" r="24"/><path d="M32 15v17l13 7"/><circle cx="32" cy="32" r="3" fill="#fb795f"/>',
+    hotel:
+      '<path fill="#ffce71" d="M13 55V16h12V8h14v8h12v39Z"/><path d="M8 55h48M22 24h3m6 0h3m6 0h3m-21 9h3m6 0h3m6 0h3M27 55V43h10v12"/>',
+    bus: '<rect x="12" y="10" width="40" height="40" rx="8" fill="#87dfc4"/><rect x="17" y="17" width="30" height="18" rx="4" fill="white"/><path d="M20 42h3m18 0h3M19 50v5m26-5v5M32 17v18"/>',
+    badge:
+      '<path d="m18 2 14 21L46 2"/><rect x="14" y="18" width="36" height="39" rx="4" fill="white"/><path d="M24 26h16"/><circle fill="#81d8d7" cx="32" cy="37" r="6"/><path d="M23 49h18"/>',
+    food: '<path fill="#ffcc77" d="M9 28q2-18 23-18t23 18Zm0 14h46q0 11-11 11H20Q9 53 9 42Z"/><rect x="8" y="31" width="48" height="9" rx="4" fill="#d37755"/><path stroke="#4b9661" d="m9 30 13 4 12-5 13 5 8-4"/>',
+  };
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 64 64");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("class", "stamp " + type);
+  svg.innerHTML =
+    '<g stroke="#18384c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none">' +
+    (shapes[type] || shapes[type === "train" ? "bus" : "hotel"]) +
+    "</g>";
+  return svg;
+}

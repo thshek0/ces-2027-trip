@@ -6,6 +6,17 @@ process.chdir(new URL(".",import.meta.url).pathname.replace(/^\/(\w:)/,"$1").rep
 const read = file => readFileSync("docs/"+file,"utf8").replace(/^\uFEFF/,"").replaceAll("\r\n","\n");
 const {days} = runInNewContext(read("itinerary.js")+"\nitinerary");
 assert.equal(days.length,8);
+const events=days.flatMap(day=>day.events);
+assert.equal(new Set(events.map(e=>e.id)).size,events.length);
+for(const e of events)assert(e.id&&e.icon&&e.map&&e.action);
+for(const day of days)for(const event of day.events){
+  if(event.ride)assert(day.events.some(x=>x.time===event.ride.target));
+  if(!event.flight)continue;
+  const {from,to,arrival,end,duration}=event.flight;
+  const instant=(date,t,airport)=>Date.parse(date+'T'+t+':00'+(airport==='HKG'?'+08:00':'-08:00'));
+  const mins=(instant(end,arrival,to)-instant(day.date,event.time,from))/60000;
+  assert.equal(duration,Math.floor(mins/60)+'h '+mins%60+'m');
+}
 for (const [i,d] of days.entries()) {
   assert.equal(d.date, new Date(Date.UTC(2027,0,i+5)).toISOString().slice(0,10));
   assert(d.title && d.intro && d.events.length);
