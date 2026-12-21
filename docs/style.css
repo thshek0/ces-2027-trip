@@ -499,7 +499,23 @@ body[data-view="map"] .wrap:is(main) {
   align-items: stretch;
   background: var(--cream);
 }
+.boundary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #12625c;
+}
+.boundary:before {
+  content: "";
+  width: 16px;
+  height: 10px;
+  border: 2px dashed;
+  background: #b4ded2;
+}
 .areaSwitch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   padding: 6px 10px;
   gap: 4px;
 }

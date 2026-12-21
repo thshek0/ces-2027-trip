@@ -426,6 +426,11 @@ function info(root) {
     list.append(element("p", e.date.slice(-2) + " Jan · " + e.title));
   venue.append(
     details("10 booths · 7 Dec snapshot", list),
+    ...["ces", "venetian", "cspace"].map((key) => {
+      const a = element("a", areas[key].name + " map");
+      a.href = "#map-" + key;
+      return a;
+    }),
     link("Floor plans ↗", campus),
     link("CES.LIVE ↗", booths),
     link("Badge ↗", "https://www.ces.tech/badge"),
@@ -605,11 +610,12 @@ function info(root) {
 let lastDay;
 function display() {
   const key = location.hash.slice(1);
-  const view = ["map", "explore"].includes(key)
-    ? "map"
-    : ["info", "quick"].includes(key) || key.startsWith("info-")
-      ? "info"
-      : "schedule";
+  const view =
+    ["map", "explore"].includes(key) || key.startsWith("map-")
+      ? "map"
+      : ["info", "quick"].includes(key) || key.startsWith("info-")
+        ? "info"
+        : "schedule";
   const home = todayIn(asia),
     away = todayIn(pac);
   const day =

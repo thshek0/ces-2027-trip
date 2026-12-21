@@ -139,8 +139,8 @@ const areas = {
       [
         139,
         338,
-        60,
-        375,
+        197,
+        358,
         "The LINQ",
         "food",
         "In-N-Out opens 10:30.",
@@ -159,8 +159,8 @@ const areas = {
       [
         116,
         412,
-        86,
-        454,
+        113,
+        475,
         "MGM Grand",
         "train",
         "Southern monorail terminus.",
@@ -176,126 +176,161 @@ const areas = {
         "T3 Level 0 · AS740 on screens → CES West by United. Garage valet level for Uber.",
         "Harry Reid Airport Terminal 3",
       ],
-    ],
-  },
-  ces: {
-    name: "LVCC",
-    caption: "Convention centre · Campus overview",
-    roads: [
-      "M85 0 V520",
-      "M0 285 H400",
-      "M105 0 L105 254 L200 520",
-      "M0 148 H400",
-    ],
-    labels: [[78, 281, "PARADISE RD", -90]],
-    paths: [
-      ["rail", "M125 0 V218 L105 257 L90 520"],
-      ["loop", "M58 92 L55 203 L215 270 L285 369"],
-      ["walk", "M55 203 L164 193 L215 270 L285 369"],
-      ["shuttle", "M15 0 V220 L77 289 L255 404"],
-    ],
-    points: [
       [
-        55,
-        203,
-        73,
-        127,
-        "West Hall",
-        "bus",
-        "Route 5 · Transfer to North on foot.",
-        "Las Vegas Convention Center West Hall",
-      ],
-      [
-        191,
-        194,
-        264,
-        124,
-        "North Hall",
-        "robot",
-        "Franka 10118 · NEURA 11522 · Zengo 13715.",
-        "Las Vegas Convention Center North Hall",
-      ],
-      [
-        105,
-        257,
-        83,
-        329,
-        "Monorail",
-        "train",
-        "Harrah’s / The LINQ station.",
-        "Las Vegas Convention Center Monorail Station",
-      ],
-      [
-        215,
-        270,
-        302,
-        245,
-        "Central",
-        "train",
-        "Loop access at Central Plaza.",
-        "LVCC Central Plaza",
-      ],
-      [
-        285,
-        369,
-        283,
-        444,
-        "South Hall 3",
-        "robot",
-        "Upper level · Robbyant 40749 · Dyna 40714 · Novus 40779.",
-        "Las Vegas Convention Center South Hall",
+        75,
+        392,
+        41,
+        428,
+        "C Space",
+        "hotel",
+        "ARIA · Bus 7 to the Tour Bus Area. Follow convention signs for ARIA East or West.",
+        "ARIA Convention Center Las Vegas",
       ],
     ],
+    outlines: [
+      "M136 231H171V238H215V265H228V293H186V275H136Z",
+      "M108 298H148V327H108Z",
+      "M53 363H89V408H48V384H53Z",
+    ],
+    targets: {
+      "C Space": "cspace",
+      Venetian: "venetian",
+      "LVCC West": "ces",
+      "North Hall": "ces",
+      "South Hall 3": "ces",
+    },
+    extras: { "C Space": "CES · Media & advertising" },
   },
   lax: {
     name: "LAX",
-    caption: "Los Angeles · 6h 21m connection",
-    coast: "M0 0 L61 0 Q99 160 176 238 L218 520 H0Z",
+    caption: "LAX · Santa Monica photo stop",
+    coast: "M0 166Q77 204 102 290L148 520H0Z",
     roads: [
-      "M80 87 L354 51",
-      "M80 87 L191 217 L208 289 L247 391 H400",
-      "M290 0 L326 178 L316 520",
-      "M65 0 L180 163 L207 232",
+      "M45 196L312 238H400",
+      "M100 287L333 234",
+      "M122 392L326 238L235 132L220 0",
+      "M156 0L147 238L198 414H400",
+      "M61 0L181 134H386",
     ],
-    labels: [[120, 339, "PACIFIC", 0]],
+    labels: [
+      [42, 357, "PACIFIC", 0],
+      [253, 486, "LAX · LSIA", 0],
+    ],
     paths: [
-      [
-        "car",
-        "M252 396 Q283 347 264 275 L183 211 L94 97 L105 104 L199 207 L282 270 L302 402",
-      ],
+      ["car", "M140 415L157 351L126 266L62 214L82 219L160 265L191 345L232 427"],
     ],
     points: [
       [
-        94,
-        97,
-        171,
+        62,
+        214,
         69,
+        161,
         "Santa Monica",
         "pier",
         "GTA V · Del Perro Pier. Frame the wheel and coaster from the beach. Return Uber by 12:30.",
         "Santa Monica Pier",
       ],
       [
-        252,
-        396,
-        181,
-        446,
+        140,
+        415,
+        83,
+        451,
         "Terminal B",
         "flight",
         "CX884 · Immigration and bags.",
         "LAX Tom Bradley International Terminal",
       ],
       [
-        302,
-        402,
-        323,
-        331,
+        232,
+        427,
+        319,
+        422,
         "Terminal 6",
         "flight",
         "AS740 · Back by 13:41.",
         "LAX Terminal 6",
       ],
+      [
+        102,
+        290,
+        66,
+        276,
+        "Venice Beach",
+        "waves",
+        "Vespucci Beach · Photograph the outdoor gym and boardwalk at Muscle Beach.",
+        "Muscle Beach Venice California",
+      ],
+      [
+        218,
+        79,
+        146,
+        51,
+        "Hollywood Sign",
+        "vista",
+        "Vinewood Sign · Frame the hillside letters from Lake Hollywood Park.",
+        "Lake Hollywood Park Los Angeles",
+      ],
+      [
+        288,
+        99,
+        329,
+        88,
+        "Griffith",
+        "dome",
+        "Galileo Observatory · Frame the domes with the LA skyline behind them.",
+        "Griffith Observatory Los Angeles",
+      ],
+      [
+        211,
+        137,
+        186,
+        159,
+        "TCL Chinese",
+        "city",
+        "The Oriental · Match the theatre façade and handprints on Hollywood Boulevard.",
+        "TCL Chinese Theatre Hollywood",
+      ],
+      [
+        235,
+        141,
+        304,
+        182,
+        "Walk of Fame",
+        "star",
+        "Vinewood · Photograph the pavement stars along Hollywood Boulevard.",
+        "Hollywood Walk of Fame",
+      ],
+      [
+        326,
+        238,
+        320,
+        284,
+        "Downtown LA",
+        "city",
+        "Downtown Los Santos · Look up at the towers around the US Bank Tower.",
+        "US Bank Tower Los Angeles",
+      ],
+      [
+        187,
+        409,
+        209,
+        357,
+        "Theme Building",
+        "dome",
+        "Los Santos International · Look for the white arches from the terminal area.",
+        "LAX Theme Building",
+      ],
     ],
+    hint: "Request Uber by 12:30 PT · Other GTA V pins are for a longer visit.",
+    extras: {
+      "Venice Beach": "GTA V · Longer visit only",
+      "Hollywood Sign": "GTA V · Longer visit only",
+      Griffith: "GTA V · Longer visit only",
+      "TCL Chinese": "GTA V · Longer visit only",
+      "Walk of Fame": "GTA V · Longer visit only",
+      "Downtown LA": "GTA V · Longer visit only",
+      "Theme Building": "LAX · Airport landmark",
+    },
   },
   sfo: {
     name: "SFO",
@@ -351,6 +386,247 @@ const areas = {
         "SFO International Terminal",
       ],
     ],
+  },
+  ces: {
+    name: "LVCC",
+    caption: "Convention centre · Campus overview",
+    roads: [
+      "M85 0 V520",
+      "M0 285 H400",
+      "M105 0 L105 254 L200 520",
+      "M0 148 H400",
+    ],
+    labels: [
+      [78, 281, "PARADISE RD", -90],
+      [306, 288, "CENTRAL HALL", 0],
+      [204, 66, "LVCC · 拉斯維加斯會展中心", 0],
+    ],
+    paths: [
+      ["rail", "M125 0 V218 L105 257 L90 520"],
+      ["loop", "M58 92 L55 203 L215 270 L285 369"],
+      ["walk", "M55 203 L164 193 L215 270 L285 369"],
+      ["shuttle", "M15 0 V220 L77 289 L255 404"],
+    ],
+    points: [
+      [
+        55,
+        203,
+        73,
+        127,
+        "West Hall",
+        "bus",
+        "Route 5 · Transfer to North on foot.",
+        "Las Vegas Convention Center West Hall",
+      ],
+      [
+        191,
+        194,
+        264,
+        124,
+        "North Hall",
+        "robot",
+        "Franka 10118 · NEURA 11522 · Zengo 13715.",
+        "Las Vegas Convention Center North Hall",
+      ],
+      [
+        105,
+        257,
+        83,
+        329,
+        "Monorail",
+        "train",
+        "LVCC Station · Ride south to Harrah’s / The LINQ.",
+        "Las Vegas Convention Center Monorail Station",
+      ],
+      [
+        215,
+        270,
+        302,
+        245,
+        "Central",
+        "train",
+        "Central Plaza · Loop station. For Venetian Expo, take Tech Express near the Monorail.",
+        "LVCC Central Plaza",
+      ],
+      [
+        285,
+        369,
+        283,
+        444,
+        "South Hall 3",
+        "robot",
+        "Upper level · Robbyant 40749 · Dyna 40714 · Novus 40779.",
+        "Las Vegas Convention Center South Hall",
+      ],
+    ],
+    outlines: [
+      "M9 78H81V148H137V112H298V166H388V312H376V412H223V323H130V245H9Z",
+    ],
+    blocks: [
+      "M17 88H74V232H17Z",
+      "M149 125H285V205H149Z",
+      "M231 213H378V300H231Z",
+      "M233 332H366V400H233Z",
+    ],
+  },
+  venetian: {
+    name: "Venetian",
+    caption: "Venetian · Expo & resort",
+    hint: "Expo floors shown side by side · Tap for hall details.",
+    diagram: true,
+    official: "https://www.ces.tech/media/nc4b3iqn/venetian-map-ces2027.pdf",
+    outlines: ["M14 91H386V468H14Z"],
+    blocks: [
+      "M26 113H190V266H26Z",
+      "M210 113H374V266H210Z",
+      "M26 311H374V453H26Z",
+    ],
+    roads: ["M0 70H400"],
+    labels: [
+      [49, 61, "SANDS AVE", 0],
+      [108, 141, "EXPO · LEVEL 1", 0],
+      [292, 141, "EXPO · LEVEL 2", 0],
+      [200, 340, "VENETIAN RESORT", 0],
+    ],
+    paths: [["walk", "M106 242V288H294V242M198 288V355"]],
+    points: [
+      [
+        106,
+        242,
+        106,
+        191,
+        "Eureka Park",
+        "robot",
+        "Hall G · Scout robotics startups and ask for live demos.",
+        "Venetian Expo Las Vegas",
+      ],
+      [
+        294,
+        242,
+        294,
+        191,
+        "Halls A–D",
+        "badge",
+        "CES Innovation Awards · Hall A, booth 50243. Look for smart home and digital health exhibits.",
+        "Venetian Expo Las Vegas",
+      ],
+      [
+        198,
+        355,
+        198,
+        400,
+        "Venetian",
+        "hotel",
+        "Follow Expo signs from the casino. Take the escalators for Hall G or Halls A–D.",
+        "The Venetian Resort Las Vegas",
+      ],
+      [
+        211,
+        71,
+        154,
+        41,
+        "Tech Express",
+        "bus",
+        "Sands Ave curbside → LVCC Central Plaza. For Golden Nugget, use Route 5 underground.",
+        "Venetian Expo Sands Avenue Las Vegas",
+      ],
+    ],
+    extras: {
+      "Eureka Park": "Level 1 · 初創展區",
+      "Halls A–D": "Level 2 · 展覽廳",
+      Venetian: "Resort → Expo",
+      "Tech Express": "6–8 Jan · 07:30–18:30 · Every 10 min",
+    },
+  },
+  cspace: {
+    name: "C Space",
+    caption: "C Space · ARIA & neighbours",
+    hint: "Tap a venue for connections · Schematic walking links.",
+    official: "https://www.ces.tech/media/brxhbspe/c-space-map-ces2027.pdf",
+    roads: ["M370 0V520", "M0 154H370", "M165 276H370"],
+    labels: [
+      [360, 314, "THE STRIP", -90],
+      [63, 260, "SKY BRIDGE", 0],
+    ],
+    outlines: ["M100 44H340V367H310V482H76V376H14V165H100Z"],
+    blocks: [
+      "M110 53H328V140H110Z",
+      "M32 175H148V243H32Z",
+      "M198 175H329V254H198Z",
+      "M26 284H329V357H26Z",
+      "M89 389H298V471H89Z",
+    ],
+    paths: [["walk", "M170 322L148 213L188 144M148 213H204M170 322H129"]],
+    points: [
+      [
+        188,
+        138,
+        197,
+        97,
+        "Bellagio",
+        "hotel",
+        "Use the signed indoor connection via Vdara for ARIA.",
+        "Bellagio Las Vegas",
+      ],
+      [
+        148,
+        213,
+        86,
+        201,
+        "Vdara",
+        "hotel",
+        "Follow Sky Bridge signs for Bellagio or Cosmopolitan. Return via Vdara for ARIA East.",
+        "Vdara Hotel Las Vegas",
+      ],
+      [
+        204,
+        213,
+        267,
+        207,
+        "Cosmopolitan",
+        "city",
+        "Follow signs for the pedestrian bridge to Vdara and Bellagio.",
+        "The Cosmopolitan of Las Vegas",
+      ],
+      [
+        129,
+        322,
+        82,
+        313,
+        "ARIA West",
+        "badge",
+        "Check the room name and level before crossing to the East wing.",
+        "ARIA Convention Center Las Vegas",
+      ],
+      [
+        170,
+        322,
+        247,
+        313,
+        "ARIA East",
+        "badge",
+        "From the Tour Bus Area follow convention signs. Continue via Vdara for the Sky Bridge.",
+        "ARIA Convention Center Las Vegas",
+      ],
+      [
+        189,
+        390,
+        188,
+        431,
+        "Park MGM",
+        "hotel",
+        "South of ARIA. Check your meeting invitation for the exact room.",
+        "Park MGM Las Vegas",
+      ],
+    ],
+    extras: {
+      Bellagio: "Sky Bridge · 天橋",
+      Vdara: "Sky Bridge · 天橋",
+      Cosmopolitan: "Sky Bridge · 天橋",
+      "ARIA West": "West · Levels 1–3",
+      "ARIA East": "Bus 7 · ARIA Tour Bus Area",
+      "Park MGM": "C Space · South",
+    },
   },
 };
 // Approximate representative locations, independent of the illustrated grid.
@@ -559,9 +835,12 @@ function buildAtlas(root) {
       element("b", area.caption),
       element(
         "p",
-        origin
-          ? "Tap a pin for travel times from " + origin + ". Schematic routes."
-          : "Tap a pin for travel times · Schematic routes",
+        area.hint ??
+          (origin
+            ? "Tap a pin for travel times from " +
+              origin +
+              ". Schematic routes."
+            : "Tap a pin for travel times · Schematic routes"),
       ),
     );
   }
@@ -597,7 +876,9 @@ function buildAtlas(root) {
     );
     const route = panel.querySelector("a");
     let planned;
-    if (origin) {
+    const extra = area.extras?.[title],
+      target = area.targets?.[title];
+    if (origin && !extra) {
       const from =
         origin === title
           ? area === areas.ces
@@ -625,7 +906,8 @@ function buildAtlas(root) {
           panel,
         );
     }
-    if (!origin) route.before(travelPanel(null, title));
+    if (extra) route.before(element("div", extra, "metric"));
+    else if (!origin) route.before(travelPanel(null, title));
     route.before(element("p", note));
     if (planned) route.before(planned);
     const offline = element("a", "Offline guide");
@@ -636,7 +918,9 @@ function buildAtlas(root) {
           ? "SFO"
           : title === "LAS · T3"
             ? "LAS"
-            : area === areas.ces ||
+            : target ||
+                area.official ||
+                area === areas.ces ||
                 title.includes("Hall") ||
                 title.startsWith("LVCC") ||
                 title === "Golden Nugget"
@@ -646,8 +930,18 @@ function buildAtlas(root) {
                 : "Strip";
     offline.href = "#info-" + guide;
     panel.append(offline);
-    if (area === areas.ces || title.includes("Hall"))
-      panel.append(link("Floor plans ↗", campus));
+    if (target) {
+      const open = element("a", areas[target].name + " map →");
+      open.href = "#map-" + target;
+      panel.append(open);
+    }
+    if (area.official || area === areas.ces || target)
+      panel.append(
+        link(
+          "Floor plans ↗",
+          area.official || areas[target]?.official || campus,
+        ),
+      );
     const overlap =
       panel.getBoundingClientRect().bottom -
       document.querySelector(".tabs").getBoundingClientRect().top +
@@ -677,7 +971,7 @@ function buildAtlas(root) {
     svg("rect", { width: 42, height: 30, rx: 4, fill: "#f2e5c9" }, pattern);
     svg("rect", { width: 400, height: 520, fill: "url(#blocks)" }, drawing);
     if (area.coast) svg("path", { d: area.coast, fill: "#b2dedf" }, drawing);
-    else {
+    else if (key === "vegas") {
       for (const [cx, cy, r] of [
         [352, 45, 54],
         [32, 164, 21],
@@ -712,6 +1006,30 @@ function buildAtlas(root) {
         { d, fill: "none", stroke: "#fffdf5", "stroke-width": 6 },
         drawing,
       );
+    for (const d of area.outlines ?? [])
+      svg(
+        "path",
+        {
+          d,
+          fill: "#61c7ba",
+          "fill-opacity": 0.24,
+          stroke: "#12625c",
+          "stroke-width": 2.5,
+          "stroke-dasharray": "6 3",
+          "stroke-linejoin": "round",
+        },
+        drawing,
+      );
+    for (const d of area.blocks ?? [])
+      svg(
+        "path",
+        { d, fill: "#a4d5ca", stroke: "#388880", "stroke-width": 1.4 },
+        drawing,
+      );
+    if (key === "lax")
+      legend.append(element("strong", "Santa Monica · Uber back by 12:30 PT"));
+    if (area.outlines)
+      legend.append(element("span", "Campus · 示意範圍", "boundary"));
     for (const [x, y, t, a] of area.labels)
       svg(
         "text",
@@ -723,7 +1041,9 @@ function buildAtlas(root) {
         },
         drawing,
       ).textContent = t;
-    svg("text", { x: 15, y: 23, class: "street" }, drawing).textContent = "↑ N";
+    if (!area.diagram)
+      svg("text", { x: 15, y: 23, class: "street" }, drawing).textContent =
+        "↑ N";
     for (const [kind, d] of area.paths) {
       const [label, color, dash] = layers[kind];
       const g = svg("g", {}, drawing);
@@ -845,8 +1165,20 @@ function buildAtlas(root) {
     reset();
   }
   for (const [key, item] of Object.entries(areas))
-    button(item.name, () => loadArea(key), switcher).dataset.key = key;
-  loadArea("vegas");
+    button(
+      item.name,
+      () => {
+        history.replaceState(
+          null,
+          "",
+          key === "vegas" ? "#map" : "#map-" + key,
+        );
+        loadArea(key);
+      },
+      switcher,
+    ).dataset.key = key;
+  const start = location.hash.slice(5);
+  loadArea(Object.hasOwn(areas, start) ? start : "vegas");
   const touches = new Map();
   let previous, drag;
   function measure() {

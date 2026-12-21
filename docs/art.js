@@ -33,6 +33,12 @@ function symbol(name) {
 // Local illustrated stamps, rendered without network requests.
 function stamp(type) {
   const shapes = {
+    star: '<path fill="#efaf61" d="M32 5L40 23L60 25L45 39L49 58L32 48L15 58L19 39L4 25L24 23Z"/>',
+    dome: '<path fill="#94ccc7" d="M12 39A20 20 0 0 1 52 39Z"/><path fill="#fff" d="M8 39H56V54H8Z"/><path d="M23 39Q23 23 32 19V9L46 5M17 46H47"/>',
+    vista:
+      '<path fill="#98c49c" d="M4 54L25 13L36 31L45 21L60 54Z"/><path stroke="white" stroke-width="5" d="M22 35V44M29 35V44M36 35V44M43 35V44"/>',
+    waves:
+      '<circle fill="#ffc34d" cx="32" cy="21" r="13"/><path fill="#56bcc9" d="M4 37Q11 29 18 37T32 37T46 37T60 37V52H4Z"/>',
     flag: '<path d="M15 55V8"/><path fill="white" d="M16 10H54V38H16Z"/><path fill="#193448" d="M16 10h12v14H16ZM28 24h13v14H28ZM41 10h13v14H41Z"/>',
     train:
       '<rect x="11" y="7" width="42" height="40" rx="9" fill="#689ad7"/><rect x="16" y="13" width="32" height="20" rx="6" fill="white"/><path d="M21 40h2m18 0h2M20 47l-7 10m31-10 7 10M15 54h34"/>',

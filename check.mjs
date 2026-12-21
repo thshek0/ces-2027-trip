@@ -43,11 +43,12 @@ for(const a of localRoutes.names)for(const b of localRoutes.names){
 const {areas,layers}=runInNewContext(read("atlas.js")+"\n;({areas,layers})");
 const {anchors,travelTimes,directDistance}=runInNewContext(read("atlas.js")+"\n;({anchors,travelTimes,directDistance})");
 for(const area of [areas.vegas,areas.ces]){
-  for(const [,,,,name] of area.points)assert(anchors[name]?.every(Number.isFinite),name);
+  for(const [,,,,name] of area.points)assert(anchors[name]?.every(Number.isFinite)||area.extras?.[name],name);
 }
-for(const area of [areas.lax,areas.sfo]){
-  for(const [,,,,name] of area.points)assert(travelTimes[name],name);
+for(const area of [areas.lax,areas.sfo,areas.venetian,areas.cspace]){
+  for(const [,,,,name] of area.points)assert(travelTimes[name]||area.extras?.[name],name);
 }
+for(const key of ["ces","venetian","cspace"])assert(areas[key].outlines.length && areas[key].blocks.length);
 assert.equal(directDistance("Golden Nugget","Sphere"),"5.7 km");
 const clockSource=read("app.js").split("function tick()")[0];
 const {localParts}=runInNewContext(clockSource+"\n;({localParts})");
