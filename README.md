@@ -6,7 +6,7 @@ GitHub Pages serves `main/docs` at the project URL. All repository history is pu
 
 ## Maintenance
 
-The bottom tabs use `#today`, numbered days, `#map` and `#quick`. The last tab collects favourites, flight cards and official links. Stars and manual ride inputs use browser storage under `ces-2027-trip:v1`. Keep each event ID stable across edits. Assign new IDs to new stops and never reuse retired IDs. Illustrations live in `docs/art.js`. Map and ride links open external services. Travel times are manual inputs. No accounts, location collection or automatic ride requests.
+Schedule opens the current trip day or a numbered hash. Explore uses `#map`. Info uses `#info` and accepts legacy `#quick` links. Stars use local storage under `ces-2027-trip:v1`. Keep event IDs stable and never reuse retired IDs. Illustrations live in `docs/art.js`. Map anchors, callouts and layer paths in `docs/atlas.js` use a 400 × 520 drawing grid. These simplified maps support orientation. Directions links open external services for routing. Ride cutoffs are planning suggestions, with no automatic ride requests or live traffic feeds.
 
 1. Edit dates, activities, source links and the revision date in `docs/itinerary.js`. Times use local 24-hour notation. PT is the default for January 2027. Set zone to HKT for Hong Kong. Keep unconfirmed choices labelled. Recheck travel details with the provider.
 2. Change the header and footer in `docs/index.html`, presentation in `docs/style.css`, or timeline rendering and sharing in `docs/app.js`. Keep relative URLs and day hashes stable. If adding a static file, include it in the cache list in `docs/sw.js`.

@@ -1,6 +1,10 @@
 // Local illustrated stamps, rendered without network requests.
 function stamp(type) {
   const shapes = {
+    flag: '<path d="M15 55V8"/><path fill="white" d="M16 10H54V38H16Z"/><path fill="#193448" d="M16 10h12v14H16ZM28 24h13v14H28ZM41 10h13v14H41Z"/>',
+    train:
+      '<rect x="11" y="7" width="42" height="40" rx="9" fill="#689ad7"/><rect x="16" y="13" width="32" height="20" rx="6" fill="white"/><path d="M21 40h2m18 0h2M20 47l-7 10m31-10 7 10M15 54h34"/>',
+    city: '<path fill="#d28760" d="M8 55V17h17v12h8V7h16v30h8v18Z"/><path d="M14 23h5m-5 7h5m-5 7h5m18-23h7m-7 8h7m-7 8h7"/>',
     flight:
       '<path fill="#fff" d="m6 33 20-7 5-19q3-5 6 0l3 19 19 7v5l-20-2-1 12 6 5v3l-11-2-11 2v-3l6-5-1-12-21 2Z" transform="rotate(35 32 32)"/>',
     bags: '<path d="M26 19V9h12v10M21 50v6m22-6v6"/><rect x="12" y="18" width="40" height="33" rx="6" fill="#ffc569"/><path d="M21 19v31m22-31v31"/>',

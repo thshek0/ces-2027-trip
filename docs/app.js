@@ -80,188 +80,100 @@ const uber = (place) =>
   encodeURIComponent(place);
 const at = (date, t, zone = "PT") =>
   new Date(date + "T" + t + ":00" + (zone === "HKT" ? "+08:00" : "-08:00"));
-const hour = (d) =>
-  new Intl.DateTimeFormat("en-GB", {
-    timeZone: pac,
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).format(d);
-const minutes = (n) =>
-  Math.floor(n / 60) + "h " + String(n % 60).padStart(2, "0") + "m";
-function timer(d) {
-  const n = Math.ceil((d - Date.now()) / 60000);
-  return n < 0
-    ? "Time passed"
-    : n === 0
-      ? "Now"
-      : n > 1440
-        ? Math.floor(n / 1440) + "d " + Math.floor((n % 1440) / 60) + "h left"
-        : minutes(n) + " left";
-}
-function countdown(d) {
-  const node = element("span", timer(d), "count");
-  node.dataset.deadline = d.toISOString();
+function details(title, body) {
+  const node = element("details");
+  node.append(element("summary", title), body);
   return node;
 }
-setInterval(
-  () =>
-    document
-      .querySelectorAll("[data-deadline]")
-      .forEach((el) => (el.textContent = timer(new Date(el.dataset.deadline)))),
-  10000,
-);
-function ridePanel(e) {
-  const { target, code, place } = e.ride;
-  const panel = element("div", undefined, "ride");
-  const details = element("details");
-  const summary = element(
-    "summary",
-    "Uber → " + code + " · Arrive by " + target + " PT",
-  );
-  const output = element("div", undefined, "result");
-  const grid = element("div", undefined, "inputs");
-  const inputs = ["Pickup", "Drive", "Extra"].map((name, i) => {
-    const label = element("label", name + " (min)");
-    const input = element("input");
-    Object.assign(input, {
-      type: "number",
-      min: i === 1 ? 1 : 0,
-      max: 720,
-      step: 1,
-      inputMode: "numeric",
-      placeholder: "—",
-      required: true,
-      value: state.rides[e.id]?.[i] ?? "",
-    });
-    label.append(input);
-    grid.append(label);
-    return input;
-  });
-  function update(write) {
-    const nums = inputs.map((x) => x.valueAsNumber);
-    if (write) {
-      state.rides[e.id] = inputs.map((x) => x.value);
-      save();
-    }
-    output.replaceChildren();
-    if (inputs.some((x) => !x.validity.valid)) {
-      output.append(element("span", "Enter pickup, drive and extra minutes ▾"));
-      return;
-    }
-    const [pickup, drive, extra] = nums;
-    const arrive = at(e.date, target);
-    const depart = new Date(arrive - (drive + extra) * 60000);
-    const request = new Date(depart - pickup * 60000);
-    const dateLabel = (d) =>
-      d.toLocaleDateString("sv-SE", { timeZone: pac }) === e.date
-        ? hour(d)
-        : local(d, pac);
-    output.append(
-      element("strong", "Request by " + dateLabel(request) + " PT"),
-      countdown(request),
-      element(
-        "div",
-        "In car by " +
-          dateLabel(depart) +
-          " · " +
-          minutes(pickup + drive + extra) +
-          " total",
-      ),
-    );
-  }
-  inputs.forEach((input) => (input.oninput = () => update(true)));
-  update(false);
-  const routes =
-    "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=" +
-    encodeURIComponent(e.map) +
-    "&destination=" +
-    encodeURIComponent(place);
-  details.append(
-    summary,
-    grid,
-    element(
-      "p",
-      "Manual estimate · Include traffic delays in Extra. Saved on this device.",
-    ),
-    link("Check route ↗", routes),
-    link("Uber to " + code + " ↗", uber(place)),
-  );
-  summary.append(output);
-  panel.append(details);
-  return panel;
+const statusUrl = (f) =>
+  f.code.startsWith("CX")
+    ? "https://www.cathaypacific.com/cx/en_HK/prepare-trip/flight-status.html"
+    : "https://www.alaskaair.com/schedule";
+function terminal(t) {
+  return t === "I" ? "International" : "T" + t;
 }
-function card(day, e) {
-  const { time, title, action, note, status, zone = "PT", flight: f } = e;
-  const row = element("article", undefined, e.icon);
-  const details = element("details"),
-    summary = element("summary"),
-    copy = element("div", undefined, "copy");
-  const timed = /^\d\d:\d\d$/.test(time);
-  const when = element("div", time + (timed ? " " + zone : ""), "when");
+function scheduleRow(e) {
+  const f = e.flight;
+  const row = element(
+    "article",
+    undefined,
+    "stop " + (e.icon === "clock" || e.id === "stop-35" ? "important" : ""),
+  );
+  const time = element("aside");
+  const timed = /^\d\d:\d\d$/.test(e.time);
+  time.append(element("b", e.time, timed ? "" : "soft"));
   if (timed) {
-    const instant = at(day, time, zone);
-    when.append(
-      element(
-        "span",
-        local(instant, zone === "HKT" ? pac : asia) +
-          (zone === "HKT" ? " PT" : " HKT"),
-      ),
+    const hk = e.zone === "HKT";
+    time.append(element("span", hk ? "HKT" : "PT"));
+    const [date, t] = local(at(e.date, e.time, e.zone), hk ? pac : asia).split(
+      ", ",
+    );
+    time.append(
+      element("small", t + (hk ? " PT" : " HK")),
+      element("small", date),
     );
   }
-  if (f) {
-    copy.append(
-      element("strong", f.code + " · " + action),
-      element(
-        "div",
-        f.duration + " · " + (f.end === day ? "Same day" : "Arrives 12 Jan"),
-        "sub",
-      ),
-    );
-    const route = element("div", undefined, "route");
-    for (const [airport, t, date] of [
-      [f.from, time, day],
-      [f.to, f.arrival, f.end],
-    ]) {
-      const hk = airport === "HKG";
-      const side = element("div");
-      side.append(
-        element("b", airport + " " + t),
-        element("span", date.slice(-2) + " Jan " + (hk ? "HKT" : "PT")),
-      );
-      if (!hk) side.append(element("span", local(at(date, t), asia) + " HKT"));
-      if (route.childElementCount) route.append(element("span", "→"));
-      route.append(side);
-    }
-    summary.append(stamp(e.icon), copy, route);
-  } else {
-    copy.append(when, element("strong", title), element("div", action, "sub"));
-    if (status) copy.append(element("em", status));
-    summary.append(stamp(e.icon), copy);
-  }
+  const body = element("div", undefined, "body"),
+    detail = element("details"),
+    head = element("summary");
+  const name = element("div", undefined, "name");
+  name.append(element("strong", f ? f.from + " → " + f.to : e.title));
+  if (f) name.append(element("div", f.code + " · " + e.action, "flightCode"));
+  if (e.status) name.append(element("small", e.status, "tag"));
+  const titleLine = element("div", undefined, "titleLine");
+  titleLine.append(name, stamp(e.icon));
+  head.append(titleLine);
+  const line = f
+    ? terminal(f.fromTerminal) +
+      " → " +
+      terminal(f.toTerminal) +
+      " · Land " +
+      f.arrival +
+      (f.to === "HKG" ? " HKT · 12 Jan" : " PT")
+    : e.action;
+  head.append(element("div", line, "action"));
   const more = element("div", undefined, "more");
-  const list = element("ul");
-  for (const part of note.split(/\. (?=[A-Z])/))
-    list.append(element("li", part.replace(/\.$/, "")));
-  more.append(list);
-  if (e.link) more.append(link(e.link.label + " ↗", e.link.url));
-  if (e.icon === "robot") more.append(link("CES floor plans ↗", campus));
   if (f)
     more.append(
+      element(
+        "b",
+        e.action + " · " + f.bags + " checked bag" + (f.bags === 1 ? "" : "s"),
+      ),
+      link("Check flight ↗", statusUrl(f)),
+    );
+  if (e.note !== e.action) more.append(element("p", e.note));
+  if (e.link) more.append(link(e.link.label + " ↗", e.link.url));
+  if (e.icon === "robot") more.append(link("Booth guide ↗", booths));
+  detail.append(head, more);
+  const bar = element("div", undefined, "bar");
+  const rooms = e.icon === "robot";
+  bar.append(
+    link(rooms ? "Floor plan ↗" : "Map ↗", rooms ? campus : map(e.map)),
+  );
+  if (e.uber)
+    bar.append(
       link(
-        "Flight status ↗",
-        f.code.startsWith("CX")
-          ? "https://www.cathaypacific.com/cx/en_HK/prepare-trip/flight-status.html"
-          : "https://www.alaskaair.com/schedule",
+        "Uber ↗",
+        uber(e.id === "stop-35" ? "Harry Reid Airport Terminal 3" : e.map),
       ),
     );
-  details.append(summary, more);
+  if ([2, 40, 41].includes(Number(e.id.slice(5))))
+    bar.append(
+      link(
+        "Return ↗",
+        uber(
+          e.id === "stop-2"
+            ? "LAX Terminal 6"
+            : "San Francisco International Terminal",
+        ),
+      ),
+    );
   const star = element("button", undefined, "star");
   function mark() {
     const on = state.stars.includes(e.id);
     star.textContent = on ? "★" : "☆";
     star.setAttribute("aria-pressed", String(on));
-    star.setAttribute("aria-label", "Favourite " + title);
+    star.setAttribute("aria-label", "Favourite " + e.title);
   }
   mark();
   star.onclick = () => {
@@ -270,214 +182,272 @@ function card(day, e) {
       : [...state.stars, e.id];
     save();
     mark();
-    if (location.hash === "#quick") display(false);
+    if (get("#saved")) drawSaved();
   };
-  const bar = element("div", undefined, "links");
-  bar.append(link(f ? f.from + " map ↗" : "Map ↗", map(e.map)));
-  if (f) bar.append(link(f.to + " map ↗", map(f.destination)));
-  if (e.uber) bar.append(link("Uber ↗", uber(e.map)));
-  if (e.icon === "robot") bar.append(link("Booths ↗", booths));
-  const toggle = element("button", "Details ⌄");
-  toggle.onclick = () => (details.open = !details.open);
-  details.ontoggle = () =>
-    (toggle.textContent = details.open ? "Close ⌃" : "Details ⌄");
-  bar.append(toggle);
-  row.append(details, star);
-  if (e.ride) row.append(ridePanel({ ...e, date: day }));
-  row.append(bar);
+  bar.append(star);
+  body.append(detail, bar);
+  row.append(time, body);
   return row;
 }
-const tabs = [
-  ["today", "Today", "◷"],
-  ["days", "Itinerary", "☷"],
-  ["map", "Map", "⌖"],
-  ["quick", "Quick access", "☆"],
-];
+function drawSaved() {
+  const block = get("#saved");
+  const stars = all.filter((e) => state.stars.includes(e.id));
+  block.replaceChildren(element("h3", "Favourites · 收藏"));
+  if (!stars.length)
+    block.append(
+      element("p", "Tap ☆ in Schedule to save a stop on this device."),
+    );
+  for (const e of stars)
+    block.append(element("small", e.date.slice(-2) + " JAN"), scheduleRow(e));
+}
+function info(root) {
+  root.append(element("h2", "Trip info · 資訊"));
+  const tabs = element("div", undefined, "shortcuts");
+  for (const [id, label] of [
+    ["flights", "Flights"],
+    ["hotel", "Hotel"],
+    ["venue", "CES"],
+    ["transport", "Travel"],
+    ["saved", "Stars"],
+  ]) {
+    const b = element("button", label);
+    b.onclick = () => get("#" + id).scrollIntoView();
+    tabs.append(b);
+  }
+  root.append(tabs);
+  function section(id, title) {
+    const block = element("section", undefined, "info");
+    block.id = id;
+    block.append(element("h3", title));
+    root.append(block);
+    return block;
+  }
+  function facts(block, entries) {
+    for (const [name, text] of entries) {
+      const line = element("div", undefined, "fact");
+      line.append(element("span", name), element("b", text));
+      block.append(line);
+    }
+  }
+  const air = section("flights", "Flights · 航班");
+  air.append(element("p", "Local times · Ticketed terminals and checked bags"));
+  flights.forEach((e) => {
+    const f = e.flight;
+    const pass = element("div", undefined, "pass");
+    pass.append(
+      element("b", e.date.slice(-2) + " Jan · " + f.code + " · " + e.action),
+    );
+    const route = element("div", undefined, "route");
+    for (const [code, term, time, date, place] of [
+      [f.from, f.fromTerminal, e.time, e.date, e.map],
+      [f.to, f.toTerminal, f.arrival, f.end, f.destination],
+    ]) {
+      const side = element("div");
+      side.append(
+        element("strong", code + " " + time),
+        element("div", date.slice(-2) + " Jan · " + terminal(term)),
+      );
+      if (code !== "HKG")
+        side.append(element("small", local(at(date, time), asia) + " HK"));
+      side.append(link("Map ↗", map(place)));
+      if (route.children.length) route.append(element("span", "→"));
+      route.append(side);
+    }
+    pass.append(
+      route,
+      element(
+        "span",
+        f.duration +
+          " · " +
+          f.bags +
+          " checked bag" +
+          (f.bags === 1 ? "" : "s"),
+      ),
+      link("Status ↗", statusUrl(f)),
+    );
+    air.append(pass);
+    if (f.to === "LAX" || f.to === "SFO")
+      air.append(
+        element(
+          "div",
+          f.to === "LAX"
+            ? "6h 21m · LAX · TB → T6"
+            : "5h 02m · SFO · T1 → International",
+          "transfer",
+        ),
+      );
+  });
+  const stay = section("hotel", "Golden Nugget · 酒店");
+  stay.append(element("p", "129 Fremont Street, Las Vegas, NV 89101"));
+  facts(stay, [
+    ["Stay", "5–10 Jan · 5 nights"],
+    ["Check-in", "5 Jan from 16:00"],
+    ["Check-out", "10 Jan by 11:00"],
+    ["Shuttle", "Route 5 · Carson Tower entrance"],
+    ["Luggage", "Ask the bell desk about Sunday storage"],
+    ["Nearby", "Fremont Street · Plaza Hotel"],
+  ]);
+  stay.append(
+    link("Call +1 702 385 7111", "tel:+17023857111"),
+    link("Map ↗", map(hotel)),
+    link("Hotel ↗", "https://www.goldennugget.com/las-vegas/contact-us/"),
+  );
+  const venue = section("venue", "CES · 展會");
+  venue.append(
+    element("b", "Las Vegas Convention Center"),
+    element("p", "3150 Paradise Road · Standard Pass"),
+  );
+  facts(venue, [
+    [
+      "Badge",
+      "5 Jan · LAS T3 baggage claim until midnight · Bring ID and confirmation",
+    ],
+    ["6 Jan", "10:00–18:00 · South Hall 3, upper level"],
+    ["7–8 Jan", "09:00–18:00 · North Hall"],
+    ["9 Jan", "09:00–16:00 · Personal tour day"],
+  ]);
+  venue.append(
+    link("Floor plans ↗", campus),
+    link("CES.LIVE ↗", booths),
+    link("Badge ↗", "https://www.ces.tech/badge"),
+    link(
+      "Show hours ↗",
+      "https://www.ces.tech/plan-your-visit/dates-and-hours/",
+    ),
+  );
+  const list = element("div");
+  for (const e of all.filter((e) => e.icon === "robot"))
+    list.append(element("p", e.date.slice(-2) + " Jan · " + e.title));
+  venue.append(details("10 booths · 7 Dec snapshot", list));
+  const transit = section("transport", "Getting around · 交通");
+  facts(transit, [
+    [
+      "CES shuttle",
+      "Route 5 · Show badge · 6–8 Jan outbound 07:30–10:30, return 16:00–18:30",
+    ],
+    ["LVCC", "South and West Hall bus areas · Loop between halls"],
+    ["Monorail", "LVCC to Harrah’s / The LINQ · 4 min · Trains every 4–8 min"],
+    ["Single ride", "US$5.75 online · $6.25 full fare"],
+    ["Tour", "9 Jan · Pickup pending · Arizona is 1h ahead of Vegas"],
+    ["SFO", "BART to downtown · ~30 min each way"],
+  ]);
+  transit.append(
+    link("Shuttle guide ↗", all[7].link.url),
+    link("Rail map ↗", "https://www.lvmonorail.com/route-map/"),
+    link("Fares ↗", "https://www.lvmonorail.com/ticket-information/"),
+    link("Tour ↗", all.find((e) => e.id === "stop-28").link.url),
+    link("BART ↗", "https://www.bart.gov/guide/airport/sfo"),
+  );
+  const essentials = section("help", "Essentials · 實用資料");
+  facts(essentials, [
+    ["US emergency", "911 · Police, fire, ambulance"],
+    ["Time", "Hong Kong is 16h ahead of Las Vegas, LAX and SFO in January"],
+    [
+      "Offline",
+      "Schedules and illustrated maps stay on this phone. Live directions need internet.",
+    ],
+  ]);
+  section("saved", "");
+  drawSaved();
+}
 let lastDay;
-function display(scroll = true) {
+function display() {
   const key = location.hash.slice(1);
+  const view = ["map", "explore"].includes(key)
+    ? "map"
+    : ["info", "quick"].includes(key)
+      ? "info"
+      : "schedule";
   const home = todayIn(asia),
     away = todayIn(pac);
-  const active = days.find(
-    (d) =>
-      d.date ===
-      (home === days.at(-1).date || home === days[0].date ? home : away),
-  );
-  const chosen = days.find((d) => String(number(d)) === key);
-  const day = chosen || active || days[0];
-  const view = chosen ? "days" : tabs.some((t) => t[0] === key) ? key : "today";
-  if (chosen) lastDay = number(day);
+  const day =
+    days.find((d) => String(number(d)) === key) ||
+    days.find(
+      (d) =>
+        d.date ===
+        ([days[0].date, days.at(-1).date].includes(home) ? home : away),
+    ) ||
+    days[0];
+  if (view === "schedule") lastDay = number(day);
+  document.body.dataset.view = view;
+  const nav = get("nav"),
+    root = get("main");
+  root.replaceChildren();
+  nav.replaceChildren();
+  nav.hidden = view !== "schedule";
   get(".tabs").replaceChildren(
-    ...tabs.map(([id, label, icon]) => {
+    ...[
+      ["schedule", "Schedule", "行程"],
+      ["map", "Explore", "地圖"],
+      ["info", "Info", "資訊"],
+    ].map(([id, label, zh]) => {
       const a = element("a", label);
-      a.prepend(element("b", icon));
-      a.href = "#" + (id === "days" ? lastDay || number(day) : id);
+      a.append(element("small", zh));
+      a.href = "#" + (id === "schedule" ? lastDay || number(day) : id);
       if (view === id) a.setAttribute("aria-current", "page");
       return a;
     }),
   );
-  const nav = get("nav");
-  nav.hidden = view !== "days";
-  nav.replaceChildren(
-    ...days.map((d) => {
-      const btn = element("button", weekday(d));
-      btn.dataset.day = number(d);
-      btn.append(element("b", number(d)));
-      if (d === day) btn.setAttribute("aria-current", "date");
-      return btn;
-    }),
-  );
-  const main = get("main");
-  main.replaceChildren();
-  const heading = (t) => main.append(element("h2", t));
-  const group = (t) => main.append(element("h3", t));
-  if (view === "quick") {
-    heading("Quick access · 常用資料");
-    const links = element("div", undefined, "resources");
-    for (const [label, url] of [
-      ["CES floor plans", campus],
-      ["CES.LIVE booths", booths],
-      ["Shuttle guide", all.find((e) => e.icon === "bus").link.url],
-      ["Badge pickup", "https://www.ces.tech/badge"],
-      ["Golden Nugget", map(hotel)],
-      ["Tour details", all.find((e) => e.id === "stop-28").link.url],
-      ["LAS airport", map("Harry Reid International Airport")],
-      ["SFO airport", map("San Francisco International Airport")],
-    ])
-      links.append(link(label + " ↗", url));
-    main.append(links);
-    const jump = element("button", "All flights · 航班 ↓", "next");
-    jump.onclick = () => get("#flights").scrollIntoView();
-    main.append(jump);
-    group("Favourites · 收藏");
-    const stars = all.filter((e) => state.stars.includes(e.id));
-    if (!stars.length)
-      main.append(element("p", "Tap ☆ on a stop to save it here."));
-    for (const e of stars) {
-      main.append(element("small", e.date.slice(-2) + " JAN"), card(e.date, e));
+  if (view === "map") buildAtlas(root);
+  else if (view === "info") info(root);
+  else {
+    for (const item of days) {
+      const b = element("button", weekday(item));
+      b.append(element("b", number(item)));
+      b.onclick = () => (location.hash = number(item));
+      if (day === item) b.setAttribute("aria-current", "date");
+      nav.append(b);
     }
-    main.append(
-      element(
-        "p",
-        "Stars and ride estimates stay in this browser. Clearing site data removes them.",
-      ),
+    const title = element("div", undefined, "dayTitle");
+    title.append(
+      element("b", weekday(day) + " " + number(day) + " Jan"),
+      element("h2", day.title),
     );
-    group("Flights · 航班");
-    main.lastChild.id = "flights";
-    flights.forEach((e) => main.append(card(e.date, e)));
-  } else if (view === "map") {
-    heading("Maps · 地圖");
-    main.append(
-      element("p", "Choose a stop for Google Maps or open the indoor plans."),
-    );
-    main.append(link("CES indoor maps ↗", campus));
-    for (const d of days) {
-      const places = [
-        ...new Set(
-          d.events
-            .flatMap((e) => [e.map, e.flight?.destination])
-            .filter(Boolean),
-        ),
-      ];
-      group(weekday(d) + " · " + number(d) + " Jan");
-      const block = element("div", undefined, "resources");
-      for (const place of places) block.append(link(place + " ↗", map(place)));
-      main.append(block);
-    }
-  } else {
-    if (view === "today") {
-      const before = home < days[0].date;
-      const pending = all
-        .filter(
-          (e) =>
-            /^\d\d:\d\d$/.test(e.time) &&
-            at(e.date, e.time, e.zone) > new Date(),
-        )
-        .sort(
-          (a, b) => at(a.date, a.time, a.zone) - at(b.date, b.time, b.zone),
-        )[0];
-      const banner = element("div", undefined, "today");
-      banner.dataset.date = away + "/" + home;
-      banner.append(
-        element(
-          "small",
-          before
-            ? "TRIP COUNTDOWN"
-            : pending
-              ? "NEXT SCHEDULED TIME"
-              : "TRIP COMPLETE",
-        ),
-      );
-      if (pending)
-        banner.append(
-          element("b", pending.title),
-          element(
-            "span",
-            local(
-              at(pending.date, pending.time, pending.zone),
-              pending.zone === "HKT" ? asia : pac,
-            ) +
-              " " +
-              (pending.zone || "PT"),
-          ),
-          countdown(at(pending.date, pending.time, pending.zone)),
-        );
-      main.append(banner);
-      if (home > days.at(-1).date) {
-        main.append(element("a", "Review itinerary →"));
-        main.lastChild.href = "#5";
-        return;
-      }
-    }
-    main.append(
-      element(
-        "small",
-        weekday(day).toUpperCase() + " · " + number(day) + " JAN 2027",
-      ),
-    );
-    heading(day.title);
-    main.append(element("p", day.intro, "intro"));
+    root.append(title, element("p", day.intro, "intro"));
     if ([6, 7, 8].includes(number(day)))
-      main.append(
-        link("Standard Pass · CES.LIVE booth list, 7 Dec ↗", booths),
+      root.append(
+        element(
+          "p",
+          "Suggested visits · Booths from CES.LIVE, 7 Dec",
+          "context",
+        ),
       );
-    day.events.forEach((e) => main.append(card(day.date, e)));
+    if ([5, 10].includes(number(day)))
+      root.append(
+        element(
+          "p",
+          "Ride times are planning estimates · Check live traffic",
+          "context",
+        ),
+      );
+    const rows = all.filter((e) => e.date === day.date);
+    for (const e of rows) {
+      root.append(scheduleRow(e));
+      if (e.leg || e.flight)
+        root.append(
+          element("div", e.leg || "Flight · " + e.flight.duration, "leg"),
+        );
+    }
     const next = days[(days.indexOf(day) + 1) % days.length];
-    const btn = element(
+    const b = element(
       "button",
       (next === days[0] ? "Back to " : "Next · ") + number(next) + " Jan →",
       "next",
     );
-    btn.dataset.day = number(next);
-    main.append(btn);
+    b.onclick = () => (location.hash = number(next));
+    root.append(b);
   }
-  if (scroll) window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
 }
-document.addEventListener("click", (event) => {
-  const btn = event.target.closest("[data-day]");
-  if (btn) location.hash = btn.dataset.day;
-});
-window.onhashchange = () => {
-  display();
-  get("main").focus({ preventScroll: true });
-};
 get("main").before(
   element("div", saved ? "" : "Storage unavailable · Session only"),
 );
 get("main").previousElementSibling.id = "saveStatus";
+window.onhashchange = () => {
+  display();
+  get("main").focus({ preventScroll: true });
+};
 display();
-function refreshToday() {
-  if (
-    get(".today") &&
-    !get("input:focus") &&
-    (get(".today [data-deadline]")?.dataset.deadline <
-      new Date().toISOString() ||
-      get(".today")?.dataset.date !== todayIn(pac) + "/" + todayIn(asia))
-  )
-    display(false);
-}
-setInterval(refreshToday, 15000);
-window.addEventListener("pageshow", refreshToday);
 get("#share").onclick = async () => {
   if (
     location.protocol === "file:" ||
@@ -489,7 +459,9 @@ get("#share").onclick = async () => {
     return;
   }
   const url =
-    location.href.split("#")[0] + "#" + (location.hash.slice(1) || "today");
+    location.href.split("#")[0] +
+    "#" +
+    (location.hash.slice(1) || String(lastDay));
   try {
     if (navigator.share) await navigator.share({ title: document.title, url });
     else {

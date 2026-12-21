@@ -4,7 +4,7 @@ const itinerary = {
     {
       date: "2027-01-05",
       title: "Hong Kong → Las Vegas",
-      intro: "LAX connection · 6h 21m",
+      intro: "LAX connection 6h 21m · TB → T6",
       events: [
         {
           time: "12:40",
@@ -23,6 +23,9 @@ const itinerary = {
             arrival: "09:20",
             duration: "12h 40m",
             destination: "Los Angeles International Airport",
+            fromTerminal: "1",
+            toTerminal: "B",
+            bags: 2,
           },
         },
         {
@@ -35,24 +38,25 @@ const itinerary = {
           },
           icon: "bags",
           map: "Los Angeles International Airport",
-          action: "Immigration → collect bags → customs → recheck",
+          action: "Immigration → collect bags → customs → recheck at LAX",
           id: "stop-1",
+          leg: "Uber to Santa Monica · ~29 min average",
         },
         {
           time: "After bags",
           title: "Santa Monica Pier · 聖莫尼卡碼頭",
-          note: "Check both rides after bag drop. Include pickup and traffic delays. Eat at the gate if time is short.",
+          note: "Suggested cutoff. The 71 min allowance includes a 33 min average drive plus 38 min for pickup and delays. Leave earlier if the live ETA is longer.",
           status: "Optional · 視乎時間",
           icon: "pier",
           map: "Santa Monica Pier California",
-          action: "Photograph the Ferris wheel · Lunch if time allows",
+          action: "Ferris wheel photo · Request return ride by 12:30",
           id: "stop-2",
-          ride: {
-            target: "13:41",
-            code: "LAX",
-            place: "Los Angeles International Airport",
-          },
           uber: true,
+          leg: "Uber to T6 · ~33 min average",
+          link: {
+            label: "Uber route average",
+            url: "https://www.uber.com/global/en/r/routes/santa-monica-ca-to-lax/",
+          },
         },
         {
           time: "13:41",
@@ -62,6 +66,7 @@ const itinerary = {
           map: "Los Angeles International Airport",
           action: "Allow 2h for security and boarding",
           id: "stop-3",
+          leg: "2h airport buffer",
         },
         {
           time: "15:41",
@@ -79,11 +84,14 @@ const itinerary = {
             arrival: "17:03",
             duration: "1h 22m",
             destination: "Harry Reid International Airport",
+            fromTerminal: "6",
+            toTerminal: "3",
+            bags: 2,
           },
         },
         {
           time: "17:03",
-          title: "Las Vegas · 領取入場證",
+          title: "LAS · Collect CES badge",
           note: "T1 and T3 badge desks open until midnight. Bring your confirmation and ID.",
           link: {
             label: "CES badge pickup",
@@ -91,8 +99,9 @@ const itinerary = {
           },
           icon: "badge",
           map: "Harry Reid International Airport",
-          action: "Collect your CES badge at baggage claim",
+          action: "T3 baggage claim · 領取入場證",
           id: "stop-5",
+          leg: "Uber to hotel · ~22 min average",
         },
         {
           time: "Evening",
@@ -100,7 +109,7 @@ const itinerary = {
           note: "Golden Nugget Las Vegas Hotel & Casino · 129 E Fremont St. Five nights through Jan 10. Ask about Sunday bag storage and the Carson Tower shuttle stop.",
           icon: "hotel",
           map: "Golden Nugget Las Vegas",
-          action: "Check in · 5 nights · Ask about bag storage",
+          action: "5 nights · Ask about bag storage",
           id: "stop-6",
           uber: true,
         },
@@ -123,6 +132,7 @@ const itinerary = {
           map: "Golden Nugget Las Vegas",
           action: "Route 5 · Carson Tower · Bring badge",
           id: "stop-7",
+          leg: "Route 5 · LVCC South Hall",
         },
         {
           time: "10:00",
@@ -175,7 +185,7 @@ const itinerary = {
           },
           icon: "train",
           map: "LVCC Loop South Station",
-          action: "Try the underground station transfer",
+          action: "Try the LVCC Loop between halls",
           id: "stop-12",
         },
         {
@@ -210,6 +220,7 @@ const itinerary = {
           map: "Golden Nugget Las Vegas",
           action: "Route 5 · Carson Tower · Bring badge",
           id: "stop-14",
+          leg: "Route 5 · West Hall → walk to North",
         },
         {
           time: "09:00",
@@ -288,6 +299,7 @@ const itinerary = {
           map: "Golden Nugget Las Vegas",
           action: "Route 5 · Carson Tower · Bring badge",
           id: "stop-21",
+          leg: "Route 5 · West Hall → walk to North",
         },
         {
           time: "09:00",
@@ -328,6 +340,7 @@ const itinerary = {
           map: "Las Vegas Convention Center North Hall",
           action: "Save demo notes · Flag open questions",
           id: "stop-25",
+          leg: "LVCC → Harrah’s / LINQ · 4 min by rail",
         },
         {
           time: "18:00",
@@ -340,7 +353,7 @@ const itinerary = {
           },
           icon: "sphere",
           map: "Harrahs The LINQ Monorail Station",
-          action: "LVCC → Harrah’s & The LINQ · Sphere photo",
+          action: "Ride to The LINQ · Walk to a Sphere viewpoint",
           id: "stop-26",
           uber: true,
         },
@@ -348,22 +361,22 @@ const itinerary = {
     },
     {
       date: "2027-01-09",
-      title: "Antelope Canyon & Horseshoe Bend",
+      title: "Desert day trip",
       intro: "Choose one tour · Unbooked",
       events: [
         {
           time: "Before",
           title: "Check pickup · 確認集合點",
-          note: "Confirm pickup and return times with the operator. Pack before the tour.",
+          note: "Treasure Island is the default. Ask about Plaza for downtown pickup. Confirm the meeting point and times.",
           icon: "bus",
-          map: "Plaza Hotel and Casino Las Vegas",
+          map: "Treasure Island Las Vegas",
           action: "Request Plaza pickup · Default is Treasure Island",
           id: "stop-27",
           uber: true,
         },
         {
           time: "15 hours",
-          title: "Antelope Canyon + Horseshoe Bend · 羚羊峽谷及馬蹄灣",
+          title: "Antelope Canyon + Horseshoe Bend",
           note: "GetYourGuide 173577. Check Jan 9 availability, the canyon section, total price and lunch choice. Arizona is one hour ahead of Las Vegas in January. Follow the guide’s meeting times.",
           status: "First choice · Unbooked 待確認",
           link: {
@@ -372,8 +385,9 @@ const itinerary = {
           },
           icon: "canyon",
           map: "Horseshoe Bend Page Arizona",
-          action: "Check Jan 9 seats, canyon section and price",
+          action: "羚羊峽谷及馬蹄灣 · Check Jan 9 seats",
           id: "stop-28",
+          leg: "15h tour · Choose one option",
         },
         {
           time: "Or",
@@ -416,8 +430,8 @@ const itinerary = {
     },
     {
       date: "2027-01-10",
-      title: "The Strip → San Francisco",
-      intro: "SFO connection · 5h 02m",
+      title: "Las Vegas → San Francisco",
+      intro: "LAS by 14:12 · SFO connection 5h 02m",
       events: [
         {
           time: "Early",
@@ -454,21 +468,18 @@ const itinerary = {
           action: "LINQ · Opens 10:30",
           id: "stop-34",
           uber: true,
+          leg: "Return downtown · Collect luggage",
         },
         {
-          time: "Before LAS",
-          title: "Collect bags · 取行李",
-          note: "Allow time to return downtown and collect bags before requesting a ride to LAS.",
+          time: "13:00",
+          title: "Uber to LAS · 建議出發",
+          note: "Suggested pickup request. Allow 72 min for pickup, traffic and travel to Terminal 3. Check the live ETA before leaving the Strip.",
           icon: "bags",
           map: "Golden Nugget Las Vegas",
-          action: "Collect luggage before the airport ride",
+          action: "Have bags ready · Request a ride to T3",
           id: "stop-35",
-          ride: {
-            target: "14:12",
-            code: "LAS",
-            place: "Harry Reid International Airport",
-          },
           uber: true,
+          leg: "Hotel → LAS · 1h 12m allowance",
         },
         {
           time: "14:12",
@@ -482,6 +493,7 @@ const itinerary = {
           map: "Harry Reid International Airport",
           action: "Allow 2h before AS634",
           id: "stop-36",
+          leg: "2h airport buffer",
         },
         {
           time: "16:12",
@@ -499,6 +511,9 @@ const itinerary = {
             arrival: "17:53",
             duration: "1h 41m",
             destination: "San Francisco International Airport",
+            fromTerminal: "3",
+            toTerminal: "1",
+            bags: 1,
           },
         },
         {
@@ -511,8 +526,9 @@ const itinerary = {
           },
           icon: "bags",
           map: "San Francisco International Airport",
-          action: "Up to 2h 02m before the return target",
+          action: "Check onward bags · Back by 19:55",
           id: "stop-38",
+          leg: "2h 02m total · Choose one option",
         },
         {
           time: "Plan A",
@@ -539,27 +555,21 @@ const itinerary = {
           },
           icon: "pier",
           map: "Ferry Building San Francisco",
-          action: "BART to Embarcadero · Ferry Building",
+          action: "BART · ~30 min each way plus waits",
           id: "stop-40",
-          ride: {
-            target: "19:55",
-            code: "SFO",
-            place: "San Francisco International Airport",
-          },
         },
         {
           time: "Or",
           title: "Pier 39 · Fisherman’s Wharf 漁人碼頭",
-          note: "Check direct rides both ways. The F streetcar adds a transfer at Embarcadero.",
+          note: "Suggested request time leaves 70 min for the return. Only 52 min from landing to 18:45, including deplaning and the outbound ride. Stay at SFO if that window closes.",
           status: "One stop only",
           icon: "pier",
           map: "Pier 39 San Francisco",
-          action: "Check both rides · One photo stop",
+          action: "~38 min outbound · Return ride by 18:45",
           id: "stop-41",
-          ride: {
-            target: "19:55",
-            code: "SFO",
-            place: "San Francisco International Airport",
+          link: {
+            label: "Uber route average",
+            url: "https://www.uber.com/global/en/r/routes/sfo-to-fishermans-wharf/",
           },
         },
         {
@@ -569,13 +579,8 @@ const itinerary = {
           status: "Low priority",
           icon: "city",
           map: "Silicon Valley California",
-          action: "Choose a specific stop before leaving",
+          action: "No stop selected · Check round trip first",
           id: "stop-42",
-          ride: {
-            target: "19:55",
-            code: "SFO",
-            place: "San Francisco International Airport",
-          },
         },
         {
           time: "19:55",
@@ -585,6 +590,7 @@ const itinerary = {
           map: "San Francisco International Airport",
           action: "Allow 3h before CX873",
           id: "stop-43",
+          leg: "3h airport buffer",
         },
         {
           time: "22:55",
@@ -602,6 +608,9 @@ const itinerary = {
             arrival: "06:20",
             duration: "15h 25m",
             destination: "Hong Kong International Airport",
+            fromTerminal: "I",
+            toTerminal: "1",
+            bags: 1,
           },
         },
       ],

@@ -1,9 +1,10 @@
 const prefix = "vegas27-" + self.registration.scope;
-const revision = "7cbd36df2a07cf4c";
+const revision = "9832b0739eac5f82";
 const version = prefix + "-" + revision;
 const files = [
   "index.html",
   "app.js",
+  "atlas.js",
   "art.js",
   "itinerary.js",
   "style.css",

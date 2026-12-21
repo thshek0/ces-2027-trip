@@ -10,9 +10,10 @@ const events=days.flatMap(day=>day.events);
 assert.equal(new Set(events.map(e=>e.id)).size,events.length);
 for(const e of events)assert(e.id&&e.icon&&e.map&&e.action);
 for(const day of days)for(const event of day.events){
-  if(event.ride)assert(day.events.some(x=>x.time===event.ride.target));
+  assert(!event.ride);
   if(!event.flight)continue;
   const {from,to,arrival,end,duration}=event.flight;
+  assert(event.flight.fromTerminal&&event.flight.toTerminal&&event.flight.bags>0);
   const instant=(date,t,airport)=>Date.parse(date+'T'+t+':00'+(airport==='HKG'?'+08:00':'-08:00'));
   const mins=(instant(end,arrival,to)-instant(day.date,event.time,from))/60000;
   assert.equal(duration,Math.floor(mins/60)+'h '+mins%60+'m');
@@ -29,6 +30,14 @@ for (const [i,d] of days.entries()) {
 }
 assert(days[4].events.some(e=>e.link?.url?.includes("t173577")));
 assert(days[5].events.some(e=>e.time==="19:55"));
+const {areas,layers}=runInNewContext(read("atlas.js")+"\n;({areas,layers})");
+for(const area of Object.values(areas)){
+  for(const [kind,path] of area.paths)assert(layers[kind]&&path.startsWith("M"));
+  for(const [x,y,lx,ly,title,icon,description,destination] of area.points){
+    assert(x>=0&&x<=400&&y>=0&&y<=520&&lx>=0&&lx<=400&&ly>=0&&ly<=520);
+    assert(title&&icon&&description&&destination);
+  }
+}
 const worker=read("sw.js");
 const files=JSON.parse(worker.match(/const files = (\[[^;]+\])/)[1].replace(/,\s*\]/,"]"));
 assert.deepEqual(readdirSync("docs").sort(),[...files,"sw.js"].sort());
