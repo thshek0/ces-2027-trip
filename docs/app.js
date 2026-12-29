@@ -55,11 +55,16 @@ const campus =
 const booths = "https://ces.live/guides/embodied-ai";
 const hotel = "Golden Nugget Las Vegas";
 const storageKey = "ces-2027-trip:v1";
-let state = { stars: [], rides: {} },
+let state = { stars: [], rides: {}, enrolled: [] },
   saved = true;
 try {
   const previous = JSON.parse(localStorage.getItem(storageKey));
-  if (previous?.rides && Array.isArray(previous.stars)) state = previous;
+  if (previous?.rides && Array.isArray(previous.stars)) {
+    state = {
+      ...previous,
+      enrolled: Array.isArray(previous.enrolled) ? previous.enrolled : [],
+    };
+  }
 } catch {
   saved = false;
 }
@@ -808,15 +813,25 @@ function renderPicks(root) {
   hero.append(headRow);
   root.append(hero);
 
-  // Clean 3-tab segmented switcher (Booths first & default)
+  // Clean 5-tab segmented switcher (Booths remains default landing view)
+  const enrollTotal = (cesPicks.enroll || []).reduce(
+    (n, g) => n + g.items.length,
+    0,
+  );
+  const enrollDone = (cesPicks.enroll || []).reduce(
+    (n, g) => n + g.items.filter((i) => state.enrolled.includes(i.id)).length,
+    0,
+  );
   const subTabs = element("div", undefined, "subTabs");
   for (const [key, label, count] of [
-    ["booths", "⭐ Booths", allBooths.length],
-    ["time", "⏰ Time-Sensitive", cesPicks.timeSensitive.length],
-    ["prep", "🏗️ 2028 Prep", null],
+    ["booths", "⭐ Booths", String(allBooths.length)],
+    ["calendar", "📅 Calendar", "3d"],
+    ["time", "⏰ Events", String(cesPicks.timeSensitive.length)],
+    ["enroll", "✅ Enroll", enrollDone + "/" + enrollTotal],
+    ["prep", "🏗️ 2028", null],
   ]) {
     const b = element("button", label);
-    if (count !== null) b.append(element("span", String(count), "subCount"));
+    if (count !== null) b.append(element("span", count, "subCount"));
     b.setAttribute("aria-pressed", String(picksSubTab === key));
     b.onclick = () => {
       picksSubTab = key;
@@ -826,12 +841,123 @@ function renderPicks(root) {
   }
   root.append(subTabs);
 
+  if (picksSubTab === "calendar") {
+    const calSec = element("section", undefined, "picksSection");
+    const legend = element("div", undefined, "calLegend");
+    for (const [kind, label] of [
+      ["hall", "Booths (T1 ~30m · T2 ~15m · T3 ~5m)"],
+      ["talk", "Fixed Talk"],
+      ["transit", "Transit Buffer"],
+      ["meal", "Lunch"],
+      ["event", "Evening (1 Primary/slot)"],
+    ]) {
+      const chip = element("span", label, "calLegItem kind-" + kind);
+      legend.append(chip);
+    }
+    calSec.append(legend);
+
+    const toMins = (hhmm) => {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    };
+    const fmtDur = (a, b) => {
+      const d = toMins(b) - toMins(a);
+      if (d < 60) return d + "m";
+      const h = Math.floor(d / 60),
+        m = d % 60;
+      return m ? h + "h " + m + "m" : h + "h";
+    };
+
+    const grid = element("div", undefined, "calGrid");
+    for (const dayCol of cesPicks.calendar || []) {
+      const col = element("div", undefined, "calCol");
+      const head = element("div", undefined, "calHead");
+      const titleWrap = element("div");
+      titleWrap.append(
+        element("strong", dayCol.label),
+        element("small", dayCol.focus),
+      );
+      const jump = element("a", "Day " + dayCol.day + " →");
+      jump.href = "#" + dayCol.day;
+      head.append(titleWrap, jump);
+      col.append(head);
+
+      const list = element("div", undefined, "calBlocks");
+      for (const blk of dayCol.blocks) {
+        const card = element("div", undefined, "calBlock kind-" + blk.kind);
+        const top = element("div", undefined, "calTimeRow");
+        top.append(
+          element("span", blk.start + "–" + blk.end, "calTime"),
+          element("span", fmtDur(blk.start, blk.end), "calDur"),
+        );
+        card.append(
+          top,
+          element("strong", blk.title, "calTitle"),
+          element("div", blk.sub, "calSub"),
+        );
+        list.append(card);
+      }
+      col.append(list);
+      grid.append(col);
+    }
+    calSec.append(grid);
+    root.append(calSec);
+    return;
+  }
+
+  if (picksSubTab === "enroll") {
+    const enrSec = element("section", undefined, "picksSection");
+    enrSec.append(
+      element(
+        "p",
+        "Check off RSVPs & prep steps as you finish them (" +
+          enrollDone +
+          " of " +
+          enrollTotal +
+          " done · saved on this device). Apply to Primary + Backups for approval insurance.",
+        "tierNote",
+      ),
+    );
+    for (const grp of cesPicks.enroll || []) {
+      const box = element("section", undefined, "info enrollGroup");
+      box.append(element("h3", grp.group));
+      for (const item of grp.items) {
+        const done = state.enrolled.includes(item.id);
+        const row = element("label", undefined, "enrollRow" + (done ? " isDone" : ""));
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = done;
+        cb.onchange = () => {
+          state.enrolled = cb.checked
+            ? [...new Set([...state.enrolled, item.id])]
+            : state.enrolled.filter((x) => x !== item.id);
+          save();
+          rerender();
+        };
+        const text = element("div", undefined, "enrollText");
+        text.append(element("strong", item.title), element("small", item.note));
+        row.append(cb, text);
+        if (item.url) {
+          const a = link("Open ↗", item.url);
+          a.className = "enrollLink";
+          a.onclick = (ev) => ev.stopPropagation();
+          row.append(a);
+        }
+        box.append(row);
+      }
+      enrSec.append(box);
+    }
+    root.append(enrSec);
+    return;
+  }
+
   if (picksSubTab === "time") {
     const tsSec = element("section", undefined, "picksSection");
     const tsTop = element("div", undefined, "sectionTop");
     const tsFilters = element("div", undefined, "chipBar");
     for (const [key, label] of [
       ["All", "All (" + cesPicks.timeSensitive.length + ")"],
+      ["Primary", "Primary"],
       ["6", "Wed 6"],
       ["7", "Thu 7"],
       ["8", "Fri 8"],
@@ -851,6 +977,7 @@ function renderPicks(root) {
     const tsGrid = element("div", undefined, "tsGrid");
     const tsItems = cesPicks.timeSensitive.filter((item) => {
       if (tsDayFilter === "All") return true;
+      if (tsDayFilter === "Primary") return item.role !== "Backup";
       if (tsDayFilter === "Starred") return state.stars.includes(item.id);
       return item.day === tsDayFilter;
     });
@@ -864,13 +991,22 @@ function renderPicks(root) {
       );
     }
     for (const item of tsItems) {
-      const card = element("article", undefined, "tsCard");
+      const card = element(
+        "article",
+        undefined,
+        "tsCard" + (item.role === "Backup" ? " isBackup" : ""),
+      );
       const logo = brandBadge(item.logo);
       const main = element("div", undefined, "tsMain");
 
       const meta = element("div", undefined, "tsMeta");
       meta.append(
         element("span", item.dayLabel + " · " + item.time, "tsTime"),
+        element(
+          "span",
+          item.role === "Backup" ? "Backup" : "Primary",
+          "pill " + (item.role === "Backup" ? "pillBackup" : "pillPrimary"),
+        ),
         element(
           "span",
           item.badge,
@@ -931,9 +1067,9 @@ function renderPicks(root) {
     boothSec.append(tierBar);
 
     const tierHints = {
-      1: "Core anchors (11) — highest relevance to HKQAI lab automation, Hestia kitchen & 2028 scouting.",
-      2: "Strong backups (14) — tactile hands, glassware depth vision, dual-arm rigs & flagship humanoids.",
-      3: "Full exhibitor sweep (21) — compact Hall directory so nothing notable slips through the cracks.",
+      1: "Core anchors (11 · plan ~25–35m each) — highest relevance to HKQAI lab automation, Hestia kitchen & 2028 scouting.",
+      2: "Strong backups (14 · plan ~10–15m each) — tactile hands, glassware depth vision, dual-arm rigs & flagship humanoids.",
+      3: "Full exhibitor sweep (21 · ~5m walk-by) — compact Hall directory so nothing notable slips through the cracks.",
     };
     boothSec.append(
       element(

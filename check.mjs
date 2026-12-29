@@ -76,11 +76,38 @@ for (const b of [...picksObj.mustSee, ...picksObj.worthALook]) {
 for (const d of picksObj.directory) {
   assert(d.zh && d.zone && d.url && d.url.startsWith("https://"), "Invalid directory booth: " + d.id);
 }
-for (const t of picksObj.timeSensitive) assert(t.logo && t.zh && t.action, "Invalid timeSensitive item: " + t.id);
+for (const t of picksObj.timeSensitive) {
+  assert(t.logo && t.zh && t.action && ["Primary", "Backup"].includes(t.role), "Invalid timeSensitive item: " + t.id);
+  assert(t.url && t.url.startsWith("https://"), "Missing URL on timeSensitive: " + t.id);
+}
+assert.equal(picksObj.calendar.length, 3, "Calendar must cover Wed 6, Thu 7, Fri 8");
+const toMins = (hhmm) => {
+  assert(/^([01]\d|2[0-3]):[0-5]\d$/.test(hhmm), "Bad calendar time: " + hhmm);
+  const [h, m] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+};
+for (const col of picksObj.calendar) {
+  let prevEnd = 0;
+  for (const b of col.blocks) {
+    assert(["hall", "talk", "transit", "meal", "event"].includes(b.kind), "Bad calendar kind: " + b.kind);
+    const s = toMins(b.start), e = toMins(b.end);
+    assert(s < e, `Invalid calendar block duration on day ${col.day}: ${b.title}`);
+    assert(s >= prevEnd, `Overlapping calendar block on day ${col.day}: ${b.title}`);
+    prevEnd = e;
+  }
+}
+const enrollItems = picksObj.enroll.flatMap((g) => g.items);
+assert(enrollItems.length >= 10 && new Set(enrollItems.map((i) => i.id)).size === enrollItems.length, "Duplicate or missing enroll items");
+for (const i of enrollItems) {
+  assert(i.id && i.title && i.note, "Invalid enroll item: " + i.id);
+  if (i.url) assert(i.url.startsWith("https://"), "Invalid enroll URL: " + i.id);
+}
+assert(!read("itinerary.js").includes("South Hall 3 · ~12 min"), "Stale 12-min Fontainebleau transit note");
+assert(readFileSync("SPEC.md", "utf8").length > 200, "Missing SPEC.md");
 assert(!/[\u4e00-\u9fff]/.test(read("atlas.js")), "Unexpected CJK in atlas.js");
 const hash=createHash("sha256");
 for(const file of files)hash.update(file).update(/\.(png|jpe?g|webp)$/i.test(file)?readFileSync("docs/"+file):read(file));
 const updated=worker.replace(/const revision = "[^"]+";/,'const revision = "'+hash.digest("hex").slice(0,16)+'";');
 if(process.argv.includes("--update"))writeFileSync("docs/sw.js",updated);
 else assert.equal(worker===updated,true,"Run node check.mjs --update");
-console.log("Checked itinerary, picks, links, file list and offline revision.");
+console.log("Checked itinerary, picks, calendar, enroll, links, file list and offline revision.");

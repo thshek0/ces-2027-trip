@@ -1038,17 +1038,18 @@ main > details > summary:after {
   margin-bottom: 18px;
 }
 .subTabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
   background: #e9efec;
   padding: 5px;
   border-radius: 14px;
   margin-bottom: 14px;
 }
 .subTabs button {
-  min-height: 40px;
-  padding: 6px 8px;
+  flex: 1 1 auto;
+  min-height: 38px;
+  padding: 6px 10px;
   border-radius: 10px;
   font-size: 13px;
   font-weight: 700;
@@ -1601,4 +1602,186 @@ main > details > summary:after {
     grid-column: 1 / -1;
   }
 }
+
+/* ===== Calendar Grid, Enroll Checklist & Primary/Backup Badges ===== */
+.pillPrimary {
+  background: #14364a;
+  color: #fff;
+}
+.pillBackup {
+  background: #eceff1;
+  color: #4b5d69;
+}
+.tsCard.isBackup {
+  border-style: dashed;
+  background: #fafcfb;
+}
+.calLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.calLegItem {
+  font-size: 11.5px;
+  font-weight: 650;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border-left: 4px solid var(--teal);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.calGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.calCol {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.calHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+}
+.calHead strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}
+.calHead small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.calHead a {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  white-space: nowrap;
+}
+.calBlocks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.calBlock {
+  padding: 7px 9px;
+  border-radius: 9px;
+  border-left: 4px solid var(--teal);
+  background: #f5faf7;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.calBlock.kind-talk,
+.calLegItem.kind-talk {
+  border-left-color: #14364a;
+  background: #eef4f8;
+}
+.calBlock.kind-transit,
+.calLegItem.kind-transit {
+  border-left-color: #94a3b8;
+  background: #f7f8f9;
+  border-left-style: dashed;
+}
+.calBlock.kind-meal,
+.calLegItem.kind-meal {
+  border-left-color: #d97706;
+  background: #fef9ef;
+}
+.calBlock.kind-event,
+.calLegItem.kind-event {
+  border-left-color: #6d28d9;
+  background: #f5f3ff;
+}
+.calTimeRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.calTime {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.calDur {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: rgb(255 255 255 / 80%);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.calTitle {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.calSub {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.enrollGroup {
+  margin-bottom: 12px;
+}
+.enrollRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.enrollRow input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--teal);
+  flex-shrink: 0;
+}
+.enrollText {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.enrollText strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.enrollText small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.enrollRow.isDone .enrollText strong {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.enrollLink {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  white-space: nowrap;
+  padding-top: 2px;
+}
+@media (min-width: 900px) {
+  .calGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 
