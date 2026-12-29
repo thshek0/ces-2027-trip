@@ -200,11 +200,11 @@ const itinerary = {
         {
           time: "11:10",
           title: "NVIDIA · Physical AI From Concept to Production",
-          note: "CES Foundry panel at Fontainebleau Level 4, Azure (NVIDIA, Hyundai, Skild AI). Free with CES Standard Pass. Arrive 10–15 min early via LVCC West walkway. Note: Agility Digit 5 also premieres at 10:30 in North Hall #10502.",
+          note: "CES Foundry panel at Fontainebleau Level 4, Azure Discovery Stage (11:10–11:40; NVIDIA, Hyundai, Skild, Diligent Robotics). Free with CES Standard Pass. Arrive 10–15 min early via LVCC West walkway. Note: Agility Digit 5 also premieres at 10:30 in North Hall #10502.",
           status: "Fixed Time · Free w/ badge",
           link: {
-            label: "NVIDIA CES schedule",
-            url: "https://www.nvidia.com/en-us/events/ces/",
+            label: "CES session",
+            url: "https://www.ces.tech/schedule/physical-ai-from-concept-to-production-presented-by-nvidia/",
           },
           icon: "clock",
           map: "Fontainebleau Las Vegas",
@@ -212,7 +212,7 @@ const itinerary = {
           id: "ces-nvidia-panel",
           leg: "Walk back to LVCC South Hall 3 · ~12 min",
           points: [
-            "Attend Fontainebleau L4 Azure panel (11:10–12:00)",
+            "Attend Fontainebleau L4 Azure panel (11:10–11:40)",
             "Arrive 10 min early (free with CES badge)",
           ],
         },
@@ -232,7 +232,7 @@ const itinerary = {
         {
           time: "12:45",
           title: "40714 · Dyna Robotics + 40749 · Robbyant",
-          note: "Walk the 407xx aisle together: 40708 WIRobotics (ALLEX-02 tactile upper body), 40714 Dyna Robotics (repeated pick-and-place), and 40749 Robbyant (clear-glass/reflective depth check).",
+          note: "Walk the 407xx aisle together: 40708 WIRobotics (ALLEX-02 mobile humanoid; demos 10/12/14/16), 40714 Dyna Robotics (repeated pick-and-place), and 40749 Robbyant (clear-glass/reflective depth check).",
           link: {
             label: "Booth guide",
             url: "https://ces.live/guides/embodied-ai",
@@ -278,7 +278,7 @@ const itinerary = {
         {
           time: "15:15",
           title: "21108 · LG CLOiD & 22307 · Bosch Kitchen",
-          note: "Head to LVCC Central Hall for the two biggest consumer Physical AI benchmarks: LG #21108 debuts bipedal home robot CLOiD; Bosch #22307 runs a live smart-kitchen cooking show + Sensortec robot IMUs. Nearby: Samsung kitchen, 26015 Roborock, 24635 Alibaba Qwen.",
+          note: "Head to LVCC Central Hall for the two biggest consumer Physical AI benchmarks: LG #21108 debuts bipedal home robot CLOiD; Bosch #22307 runs a live smart-kitchen cooking show + Sensortec robot IMUs. Nearby: 24108 Roborock, 24141 Samsung (main showcase at Wynn), 24635 Alibaba Qwen.",
           status: "Must-See · Central Hall",
           link: {
             label: "Bosch CES 2027",
@@ -334,8 +334,8 @@ const itinerary = {
           note: "Venetian Level 1, Marco Polo 705 (19:00–20:30). Free with CES Standard Pass—easiest Day 1 global networking with international founders, OEMs and media. Uber back to Golden Nugget after.",
           status: "Fixed Time · Free w/ badge",
           link: {
-            label: "CES robotics guide",
-            url: "https://www.ces.tech/articles/meet-the-robots-a-robotics-sample-itinerary-for-ces-2027/",
+            label: "CES reception",
+            url: "https://www.ces.tech/schedule/ces-international-reception/",
           },
           icon: "clock",
           map: "The Venetian Expo Las Vegas",
@@ -456,7 +456,7 @@ const itinerary = {
         {
           time: "13:00",
           title: "12516 · Galbot + 13131 · MAUM.AI",
-          note: "Best of Innovation winner Galbot ET1 learns without a mocap suit—improvise a motion to test it! Right next door: 12526 Zeroth (cross-robot transfer), 12918 Xynova (hands), 12931 PaXini (tactile), then 13131 MAUM.AI (ask about new-tray retraining).",
+          note: "Best of Innovation winner Galbot ET1 learns without a mocap suit—improvise a motion to test it! Right next door: 12526 Zeroth Bridge (88 cm open-source home humanoid), 12918 Xynova (hands), 12931 PaXini (tactile), then 13131 MAUM.AI (ask about new-tray retraining).",
           status: "Must-See · North Hall Sweep",
           icon: "robot",
           map: "Las Vegas Convention Center North Hall",
@@ -542,7 +542,7 @@ const itinerary = {
     {
       date: "2027-01-08",
       title: "CES · Venetian Kitchen, 2028 Scouting & Demo Day",
-      intro: "Venetian Expo + North Hall Wrap-up + EPIC Demo Day · 09:00–Late",
+      intro: "Venetian Expo + North Hall Wrap-up + EPIC Demo Day · 09:00–17:30+",
       events: [
         {
           time: "08:15",
@@ -566,7 +566,7 @@ const itinerary = {
         {
           time: "09:15",
           title: "51929 · wan AIChef ultra + 52755 · SwitchBot",
-          note: "Venetian Expo Halls A–D: Watch wan AIChef ultra cook autonomously on a countertop ($2,999–$3,999 US launch, FCC/ETL certified)—closest shipped benchmark for Hestia. Right nearby: 52755 SwitchBot (home retrofit robots), 50732 AutoLife, 53432 QUORRA.",
+          note: "Venetian Expo Halls A–D: Watch wan AIChef ultra cook autonomously on a countertop ($2,999 US launch, FCC/ETL certified)—closest shipped benchmark for Hestia. Right nearby: 52755 SwitchBot (home retrofit robots), 50732 AutoLife, 53432 QUORRA.",
           status: "Must-See · Kitchen Benchmark",
           campusMap: "venetian",
           icon: "robot",
@@ -584,8 +584,8 @@ const itinerary = {
           note: "Venetian Expo Hall G, Level 1, Startup Stage (11:00–11:40). Free with CES pass! Global investors + NVIDIA share what hardware/AI startups get funded in 2027. Chat with panelists right after.",
           status: "Fixed Time · Free w/ badge",
           link: {
-            label: "CES Week Planner",
-            url: "https://www.sparknify.com/ces-2027-planner-en",
+            label: "CES session",
+            url: "https://www.ces.tech/schedule/what-gets-funded-in-2027/",
           },
           icon: "clock",
           map: "The Venetian Expo Las Vegas",
@@ -681,9 +681,9 @@ const itinerary = {
           ],
         },
         {
-          time: "15:30",
+          time: "15:00",
           title: "EPIC Connector · Afterparty & Demo Day (RSVP)",
-          note: "Day 3 frontier AI showcase (Physical AI, agentic AI, quantum): rapid 5-min startup demos + 200+ curated founders, researchers and global VCs. Priority approval for frontier researchers—apply on Luma ASAP!",
+          note: "Day 3 frontier AI showcase (15:00–17:30 PT on Luma): rapid startup demos + curated founders, researchers and global VCs. Priority approval for frontier researchers—apply on Luma ASAP!",
           status: "Fixed Time · RSVP Required",
           link: {
             label: "Apply on Luma",
@@ -691,12 +691,12 @@ const itinerary = {
           },
           icon: "clock",
           map: "The Venetian Las Vegas",
-          action: "200+ curated Physical AI founders & VCs",
+          action: "15:00–17:30 · Physical AI founders & VCs",
           id: "ces-epic-demoday",
           uber: true,
           points: [
             "Apply on Luma ASAP using your HKQAI title",
-            "Watch 5-min demos & network with 200+ founders & VCs",
+            "Join 15:00–17:30 Demo Day & meet Physical AI founders & VCs",
           ],
         },
         {
