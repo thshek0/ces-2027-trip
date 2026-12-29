@@ -67,7 +67,7 @@ const files=JSON.parse(worker.match(/const files = (\[[^;]+\])/)[1].replace(/,\s
 const walk = (dir, base = "") => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(dir + "/" + entry.name, base + entry.name + "/") : [base + entry.name]);
 assert.deepEqual(walk("docs").sort(),[...files,"sw.js"].sort());
 const picksObj = runInNewContext(read("picks.js")+"\ncesPicks");
-assert(picksObj.timeSensitive.length > 0 && picksObj.topPriority.length === 2 && picksObj.mustSee.length === 13 && picksObj.worthALook.length === 19 && picksObj.directory.length === 74);
+assert(picksObj.timeSensitive.length > 0 && picksObj.topPriority.length === 2 && picksObj.mustSee.length === 13 && picksObj.worthALook.length === 19 && picksObj.directory.length === 138);
 const validStacks = ["Humanoid", "Arm / Cell", "Hand / Tactile", "Exoskeleton", "Model / Data", "Compute / Sensor", "Appliance / AMR"];
 const validDomains = ["Lab", "Kitchen", "Exo", "2028 Booth"];
 assert.deepEqual([...picksObj.stacks], validStacks);

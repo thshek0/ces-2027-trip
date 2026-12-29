@@ -667,18 +667,42 @@ let picksSubTab = "booths",
 function boothFloorInfo(b) {
   const meta = cesPicks.hallMeta?.[b.zone] || {};
   const ov = cesPicks.boothFloorOverrides?.[b.id] || {};
-  const isHallG =
-    b.zone === "Venetian Expo" && /^\d+$/.test(b.booth) && Number(b.booth) >= 60000;
-  const hallID = ov.hallID || (isHallG ? "M" : meta.hallID || "");
-  const level = ov.level || (isHallG ? "1" : meta.level || "1");
+  const num = /^\d+$/.test(b.booth) ? Number(b.booth) : NaN;
+  const isHallG = b.zone === "Venetian Expo" && num >= 60000;
+  const isSouth2 =
+    b.zone === "LVCC South Hall 3" && num >= 30000 && num < 40000;
+  const isNorthL2 = b.zone === "LVCC North Hall" && /^N\d/i.test(b.booth);
+  const hallID =
+    ov.hallID ||
+    (isHallG ? "M" : isSouth2 ? "D" : isNorthL2 ? "E" : meta.hallID || "");
+  const level =
+    ov.level ||
+    (isHallG || isSouth2 ? "1" : isNorthL2 ? "2" : meta.level || "1");
   const boothId =
     ov.boothId !== undefined
       ? ov.boothId
-      : /^\d/.test(b.booth)
+      : /^(?:\d|N\d|W\d|CP\d)/i.test(b.booth)
         ? b.booth
         : "";
-  const floor = ov.floor || (isHallG ? "Hall G · Level 1" : meta.floor || "");
-  return { hallID, level, boothId, floor, short: meta.short || b.zone, isHallG };
+  const floor =
+    ov.floor ||
+    (isHallG
+      ? "Hall G · Level 1"
+      : isSouth2
+        ? "South Hall 2 · L1"
+        : isNorthL2
+          ? "North Hall · L2"
+          : meta.floor || "");
+  return {
+    hallID,
+    level,
+    boothId,
+    floor,
+    short: meta.short || b.zone,
+    isHallG,
+    isSouth2,
+    isNorthL2,
+  };
 }
 function hallFloorUrl(zone) {
   const meta = cesPicks.hallMeta?.[zone];
@@ -706,8 +730,8 @@ function boothLocText(b) {
   const tag = /^\d/.test(b.booth) ? "#" + b.booth : b.booth;
   if (b.id === "pick-amd") return "Central Plaza · " + tag;
   if (b.id === "pick-eureka") return "Venetian Expo · L1 Hall G";
-  if (b.id === "pick-ti5") return "South Hall 2 · L1 · " + tag;
-  if (b.id === "pick-tars") return "North Hall · L2 · " + tag;
+  if (info.isSouth2) return "South Hall 2 · L1 · " + tag;
+  if (info.isNorthL2) return "North Hall · L2 · " + tag;
   if (info.isHallG) return "Venetian Hall G · L1 · " + tag;
   return info.short + " · L" + info.level + " · " + tag;
 }
