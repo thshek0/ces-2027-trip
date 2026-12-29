@@ -2109,6 +2109,100 @@ main > details > summary:after {
   background: #fcf4e8;
   border-left-color: #b86114;
 }
+.atlasBooth.t0 {
+  background: #fdecec;
+  border-left-color: #c62828;
+  font-weight: 750 !important;
+}
+.tierBar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 640px) {
+  .tierBar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.tierBtn.t0 {
+  border-color: #e6b2b2;
+  color: #9b1c1c;
+  background: #fff7f7;
+}
+.tierBtn.t0[aria-pressed="true"] {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #fff;
+}
+.t0Pinned {
+  background: #fff6f5;
+  border: 1.5px solid #ebb8b5;
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+.t0Pinned .hallHeader {
+  margin-top: 0;
+}
+.t0Count {
+  background: #b91c1c !important;
+  color: #fff !important;
+}
+.boothCard.isTier0 {
+  border: 2px solid #c62828;
+  box-shadow: 0 4px 16px #b91c1c1c;
+}
+.boothZone.tier0 {
+  background: #b91c1c;
+  color: #fff;
+}
+.pillT0 {
+  background: #b91c1c;
+  color: #fff;
+  font-weight: 800;
+}
+.floorLeg.t0::before {
+  background: #b91c1c;
+}
+.floorTile.t0 {
+  border-left-color: #b91c1c;
+  background: #fff2f2;
+}
+.searchWrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 2px;
+}
+.boothSearch {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 13.5px;
+  padding: 9px 34px 9px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+}
+.boothSearch:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px #0d6a5c1f;
+}
+.searchClear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 0;
+  background: #e5ece9;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 
 
 

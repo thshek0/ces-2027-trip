@@ -67,15 +67,17 @@ const files=JSON.parse(worker.match(/const files = (\[[^;]+\])/)[1].replace(/,\s
 const walk = (dir, base = "") => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(dir + "/" + entry.name, base + entry.name + "/") : [base + entry.name]);
 assert.deepEqual(walk("docs").sort(),[...files,"sw.js"].sort());
 const picksObj = runInNewContext(read("picks.js")+"\ncesPicks");
-assert(picksObj.timeSensitive.length > 0 && picksObj.mustSee.length === 11 && picksObj.worthALook.length === 14 && picksObj.directory.length === 21);
-const validStacks = ["Humanoid", "Arm / Cell", "Hand / Tactile", "Model / Data", "Compute / Sensor", "Appliance / AMR"];
-const validDomains = ["Lab", "Kitchen", "2028 Booth"];
+assert(picksObj.timeSensitive.length > 0 && picksObj.topPriority.length === 2 && picksObj.mustSee.length === 13 && picksObj.worthALook.length === 19 && picksObj.directory.length === 74);
+const validStacks = ["Humanoid", "Arm / Cell", "Hand / Tactile", "Exoskeleton", "Model / Data", "Compute / Sensor", "Appliance / AMR"];
+const validDomains = ["Lab", "Kitchen", "Exo", "2028 Booth"];
 assert.deepEqual([...picksObj.stacks], validStacks);
-for (const b of [...picksObj.mustSee, ...picksObj.worthALook, ...picksObj.directory]) {
+const allPickBooths = [...picksObj.topPriority, ...picksObj.mustSee, ...picksObj.worthALook, ...picksObj.directory];
+assert.equal(new Set(allPickBooths.map((b) => b.id)).size, allPickBooths.length, "Duplicate booth id across tiers");
+for (const b of allPickBooths) {
   assert(validStacks.includes(b.stack), "Invalid stack on " + b.id + ": " + b.stack);
   assert(Array.isArray(b.tags) && b.tags.length > 0 && b.tags.every((t) => validDomains.includes(t)), "Invalid domain tags on " + b.id);
 }
-for (const b of [...picksObj.mustSee, ...picksObj.worthALook]) {
+for (const b of [...picksObj.topPriority, ...picksObj.mustSee, ...picksObj.worthALook]) {
   assert(files.includes(b.img), "Missing image in sw.js: " + b.img);
   assert(b.zh && Array.isArray(b.bullets) && b.bullets.length === 3, "Invalid booth card: " + b.id);
   assert(b.bullets[0].startsWith("See: ") && b.bullets[1].startsWith("Diff: ") && b.bullets[2].startsWith("Ask: "), "Bullets must be See/Diff/Ask: " + b.id);
@@ -84,7 +86,6 @@ for (const b of [...picksObj.mustSee, ...picksObj.worthALook]) {
 for (const d of picksObj.directory) {
   assert(d.zh && d.zone && d.url && d.url.startsWith("https://"), "Invalid directory booth: " + d.id);
 }
-const allPickBooths = [...picksObj.mustSee, ...picksObj.worthALook, ...picksObj.directory];
 const boothById = Object.fromEntries(allPickBooths.map((b) => [b.id, b]));
 const mappedIds = [];
 for (const hall of picksObj.halls) {

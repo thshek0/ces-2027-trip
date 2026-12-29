@@ -950,6 +950,7 @@ function buildAtlas(root) {
       const hm = zone && cesPicks.hallMeta[zone];
       if (hm) {
         const allB = [
+          ...(cesPicks.topPriority || []),
           ...(cesPicks.mustSee || []),
           ...(cesPicks.worthALook || []),
           ...(cesPicks.directory || []),
@@ -964,13 +965,14 @@ function buildAtlas(root) {
               .split(" · ")[0]
               .replace(/\s*\([^)]*[^\x00-\x7f][^)]*\)/g, "");
             const tag = /^\d/.test(b.booth) ? "#" + b.booth : b.booth;
+            const tierNum = b.tier ?? 3;
             const chip = link(
-              tag + " · " + clean + " (T" + (b.tier || 3) + ") ↗",
+              tag + " · " + clean + " (T" + tierNum + ") ↗",
               typeof boothFloorUrl === "function"
                 ? boothFloorUrl(b)
                 : campus,
             );
-            chip.className = "atlasBooth t" + (b.tier || 3);
+            chip.className = "atlasBooth t" + tierNum;
             roster.append(chip);
           }
           const wrap = details(
