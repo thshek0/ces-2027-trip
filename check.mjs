@@ -64,10 +64,14 @@ for(const area of Object.values(areas)){
 }
 const worker=read("sw.js");
 const files=JSON.parse(worker.match(/const files = (\[[^;]+\])/)[1].replace(/,\s*\]/,"]"));
-assert.deepEqual(readdirSync("docs").sort(),[...files,"sw.js"].sort());
+const walk = (dir, base = "") => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(dir + "/" + entry.name, base + entry.name + "/") : [base + entry.name]);
+assert.deepEqual(walk("docs").sort(),[...files,"sw.js"].sort());
+const picksObj = runInNewContext(read("picks.js")+"\ncesPicks");
+assert(picksObj.timeSensitive.length > 0 && picksObj.mustSee.length > 0);
+for (const b of picksObj.mustSee) assert(files.includes(b.img), "Missing image in sw.js: " + b.img);
 const hash=createHash("sha256");
-for(const file of files)hash.update(file).update(file.endsWith(".png")?readFileSync("docs/"+file):read(file));
+for(const file of files)hash.update(file).update(/\.(png|jpe?g|webp)$/i.test(file)?readFileSync("docs/"+file):read(file));
 const updated=worker.replace(/const revision = "[^"]+";/,'const revision = "'+hash.digest("hex").slice(0,16)+'";');
 if(process.argv.includes("--update"))writeFileSync("docs/sw.js",updated);
 else assert.equal(worker===updated,true,"Run node check.mjs --update");
-console.log("Checked itinerary, links, file list and offline revision.");
+console.log("Checked itinerary, picks, links, file list and offline revision.");

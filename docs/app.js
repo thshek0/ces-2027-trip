@@ -268,11 +268,30 @@ function scheduleRow(e) {
 function drawSaved() {
   const block = get("#saved");
   const stars = all.filter((e) => state.stars.includes(e.id));
+  const pickStars = [
+    ...cesPicks.timeSensitive.map((i) => ({
+      id: i.id,
+      label: i.dayLabel + " · " + i.time + " — " + i.title,
+      sub: i.where,
+    })),
+    ...cesPicks.mustSee.map((b) => ({
+      id: b.id,
+      label: "#" + b.booth + " · " + b.name,
+      sub: b.dayLabel + " · " + b.zone,
+    })),
+  ].filter((p) => state.stars.includes(p.id));
   block.replaceChildren(element("h3", "Favourites · 收藏"));
-  if (!stars.length)
+  if (!stars.length && !pickStars.length)
     block.append(
-      element("p", "Tap ☆ in Schedule to save a stop on this device."),
+      element("p", "Tap ☆ in Schedule or CES Picks to save stops on this device."),
     );
+  for (const p of pickStars) {
+    const line = element("div", undefined, "fact");
+    const a = element("a", p.label + " →");
+    a.href = "#ces";
+    line.append(element("span", p.sub), a);
+    block.append(line);
+  }
   for (const e of stars)
     block.append(element("small", e.date.slice(-2) + " JAN"), scheduleRow(e));
 }
@@ -429,10 +448,14 @@ function info(root) {
     ["9 Jan", "09:00–16:00 · Tour day"],
   ]);
   const list = element("div");
-  for (const e of all.filter((e) => e.icon === "robot"))
+  const robotStops = all.filter((e) => e.icon === "robot");
+  for (const e of robotStops)
     list.append(element("p", e.date.slice(-2) + " Jan · " + e.title));
+  const picksLink = element("a", "Visual CES Picks →");
+  picksLink.href = "#ces";
   venue.append(
-    details("10 planned booths · 7 Dec snapshot", list),
+    details(robotStops.length + " planned booth stops", list),
+    picksLink,
     ...["ces", "venetian", "cspace"].map((key) => {
       const a = element("a", areas[key].name + " map");
       a.href = "#map-" + key;
@@ -605,24 +628,292 @@ function info(root) {
       ["BART", "https://www.bart.gov/guide/airport/sfo"],
     ],
   );
+  guide(
+    "Food · Vegas & CES lunch",
+    cesPicks.foodSpots,
+    [
+      ["Carson Kitchen", "https://carsonkitchen.com/las/"],
+      ["AREA15", "https://area15.com/"],
+    ],
+  );
   const essentials = section("help", "Essentials");
   facts(essentials, [
     ["Emergency", "USA 911 · Police / fire / ambulance"],
     ["Time", "HK = Pacific +16h in January"],
-    ["Offline", "Saved guides + maps · Live status and directions need data"],
+    ["Offline", "Saved guides + maps + photos · Live links need data"],
   ]);
   section("saved", "");
   drawSaved();
+}
+let picksFilter = "All",
+  tsDayFilter = "All";
+function shareUrlFor(hash) {
+  const clean = hash ? "#" + hash : "";
+  if (
+    location.protocol === "file:" ||
+    ["localhost", "127.0.0.1"].includes(location.hostname)
+  )
+    return "https://thshek0.github.io/ces-2027-trip/" + clean;
+  return location.href.split("#")[0] + clean;
+}
+async function shareLink(btn, url, title) {
+  const original = btn.textContent;
+  try {
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      await navigator.share({ title, url });
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = "Copied ✓";
+      setTimeout(() => (btn.textContent = original), 1800);
+    } else {
+      prompt("Copy link", url);
+    }
+  } catch (e) {
+    if (e.name !== "AbortError") prompt("Copy link", url);
+  }
+}
+function renderPicks(root) {
+  const hero = element("section", undefined, "picksHero");
+  const headRow = element("div", undefined, "picksHead");
+  const titleBox = element("div");
+  titleBox.append(
+    element("b", "HKQAI / Hestia · Shareable Guide", "picksEyebrow"),
+    element("h2", "CES 2027 · Visual Must-See & Mixers"),
+    element(
+      "p",
+      "Lock in fixed-time events first, then hit these 10 visual anchor booths (nearby stops are right in the same aisle). Tap ☆ to build your shortlist.",
+      "context",
+    ),
+  );
+  const sharePicksBtn = element("button", "Share CES Picks ↗", "sharePicks");
+  sharePicksBtn.onclick = () =>
+    shareLink(
+      sharePicksBtn,
+      shareUrlFor("ces"),
+      "CES 2027 · Visual Must-See Guide (HKQAI / Hestia)",
+    );
+  headRow.append(titleBox, sharePicksBtn);
+  hero.append(headRow);
+  root.append(hero);
+
+  // Part 1: Time-Sensitive Fixed-Clock Strip
+  const tsSec = element("section", undefined, "info picksSection");
+  const tsTop = element("div", undefined, "sectionTop");
+  tsTop.append(element("h3", "⏰ Time-Sensitive (Fixed Clock)"));
+  const tsFilters = element("div", undefined, "chipBar");
+  for (const [key, label] of [
+    ["All", "All Days"],
+    ["6", "Wed 6"],
+    ["7", "Thu 7"],
+    ["8", "Fri 8"],
+  ]) {
+    const b = element("button", label, "chip");
+    b.setAttribute("aria-pressed", String(tsDayFilter === key));
+    b.onclick = () => {
+      tsDayFilter = key;
+      renderPicksView();
+    };
+    tsFilters.append(b);
+  }
+  tsTop.append(tsFilters);
+  tsSec.append(tsTop);
+
+  const tsGrid = element("div", undefined, "tsGrid");
+  const tsItems = cesPicks.timeSensitive.filter(
+    (item) => tsDayFilter === "All" || item.day === tsDayFilter,
+  );
+  for (const item of tsItems) {
+    const card = element("article", undefined, "tsCard");
+    const meta = element("div", undefined, "tsMeta");
+    meta.append(
+      element("span", item.dayLabel + " · " + item.time, "tsTime"),
+      element(
+        "span",
+        item.badge,
+        "pill " + (item.badge.includes("RSVP") ? "pillWarn" : "pillFree"),
+      ),
+    );
+    const title = element("strong", item.title, "tsTitle");
+    const where = element("div", item.where, "tsWhere");
+    const why = element("p", item.why, "tsWhy");
+    const foot = element("div", undefined, "tsFoot");
+    if (item.url) {
+      foot.append(
+        link(
+          item.badge.includes("RSVP") ? "Apply / RSVP ↗" : "Details ↗",
+          item.url,
+        ),
+      );
+    }
+    const dayJump = element("a", "Day " + item.day + " →");
+    dayJump.href = "#" + item.day;
+    foot.append(dayJump);
+    const star = element("button", undefined, "star");
+    const syncStar = () => {
+      const on = state.stars.includes(item.id);
+      star.textContent = on ? "★" : "☆";
+      star.setAttribute("aria-pressed", String(on));
+      star.setAttribute("aria-label", "Star " + item.title);
+    };
+    syncStar();
+    star.onclick = () => {
+      state.stars = state.stars.includes(item.id)
+        ? state.stars.filter((id) => id !== item.id)
+        : [...state.stars, item.id];
+      save();
+      syncStar();
+    };
+    foot.append(star);
+    card.append(meta, title, where, why, foot);
+    tsGrid.append(card);
+  }
+  tsSec.append(tsGrid);
+  root.append(tsSec);
+
+  // Part 2: Visual Must-See Anchor Booths
+  const boothSec = element("section", undefined, "picksSection");
+  const boothTop = element("div", undefined, "sectionTop");
+  boothTop.append(element("h3", "⭐ Must-See Anchor Booths (With Photos)"));
+  const filterBar = element("div", undefined, "chipBar");
+  for (const [key, label] of [
+    ["All", "All (10)"],
+    ["6", "Wed 6"],
+    ["7", "Thu 7"],
+    ["8", "Fri 8"],
+    ["Lab", "Lab / HKQAI"],
+    ["Kitchen", "Kitchen / Hestia"],
+    ["2028 Booth", "2028 Scouting"],
+    ["Starred", "★ Starred"],
+  ]) {
+    const b = element("button", label, "chip");
+    b.setAttribute("aria-pressed", String(picksFilter === key));
+    b.onclick = () => {
+      picksFilter = key;
+      renderPicksView();
+    };
+    filterBar.append(b);
+  }
+  boothTop.append(filterBar);
+  boothSec.append(boothTop);
+
+  const filteredBooths = cesPicks.mustSee.filter((b) => {
+    if (picksFilter === "All") return true;
+    if (picksFilter === "Starred") return state.stars.includes(b.id);
+    if (["6", "7", "8"].includes(picksFilter)) return b.day === picksFilter;
+    return b.tags.includes(picksFilter);
+  });
+
+  const grid = element("div", undefined, "boothGrid");
+  if (!filteredBooths.length) {
+    grid.append(
+      element(
+        "p",
+        "No booths match this filter yet. Tap ☆ on any booth card to build your shortlist.",
+        "context",
+      ),
+    );
+  }
+  for (const b of filteredBooths) {
+    const card = element("article", undefined, "boothCard");
+    const media = element("div", undefined, "boothMedia");
+    const img = document.createElement("img");
+    img.src = b.img;
+    img.alt = b.name;
+    img.loading = "lazy";
+    media.append(
+      img,
+      element("span", "#" + b.booth, "boothNum"),
+      element("span", b.dayLabel + " · " + b.zone, "boothZone"),
+    );
+
+    const content = element("div", undefined, "boothBody");
+    const titleRow = element("div", undefined, "boothTitleRow");
+    titleRow.append(element("h4", b.name));
+    const star = element("button", undefined, "star");
+    const syncStar = () => {
+      const on = state.stars.includes(b.id);
+      star.textContent = on ? "★" : "☆";
+      star.setAttribute("aria-pressed", String(on));
+      star.setAttribute("aria-label", "Star " + b.name);
+    };
+    syncStar();
+    star.onclick = () => {
+      state.stars = state.stars.includes(b.id)
+        ? state.stars.filter((id) => id !== b.id)
+        : [...state.stars, b.id];
+      save();
+      syncStar();
+      if (picksFilter === "Starred") renderPicksView();
+    };
+    titleRow.append(star);
+
+    const tagsRow = element("div", undefined, "tagRow");
+    for (const t of b.tags) tagsRow.append(element("span", t, "pill"));
+
+    const hap = element("p", undefined, "boothLine");
+    hap.append(element("b", "Live demo: "), b.happening);
+    const why = element("p", undefined, "boothLine");
+    why.append(element("b", "Why: "), b.why);
+    const ask = element("p", undefined, "boothLine boothAsk");
+    ask.append(element("b", "Ask: "), b.ask);
+
+    const nearbyWrap = element("div", undefined, "nearbyList");
+    for (const n of b.nearby) nearbyWrap.append(element("span", n, "nearChip"));
+    const nearbyDet = details(
+      "Nearby in same aisle (" + b.nearby.length + ")",
+      nearbyWrap,
+    );
+    nearbyDet.className = "nearbyDet";
+
+    const linksRow = element("div", undefined, "boothLinks");
+    linksRow.append(link("Map ↗", map(b.map)));
+    const dayLink = element("a", "Open " + b.dayLabel + " →");
+    dayLink.href = "#" + b.day;
+    linksRow.append(dayLink);
+    if (b.url) linksRow.append(link("Official info ↗", b.url));
+
+    content.append(titleRow, tagsRow, hap, why, ask, nearbyDet, linksRow);
+    card.append(media, content);
+    grid.append(card);
+  }
+  boothSec.append(grid);
+  root.append(boothSec);
+
+  // Part 3: Backup Pool, CES 2028 Scouting & Food (Compact Cards)
+  const extraGrid = element("div", undefined, "extraGrid");
+  function infoCard(title, rows) {
+    const sec = element("section", undefined, "info");
+    sec.append(element("h3", title));
+    for (const [k, v] of rows) {
+      const line = element("div", undefined, "fact");
+      line.append(element("span", k), element("b", v));
+      sec.append(line);
+    }
+    return sec;
+  }
+  extraGrid.append(
+    infoCard("🗂️ Backup Pool (If Extra Time)", cesPicks.backups),
+    infoCard("🏗️ CES 2028 Solo Booth Checklist", cesPicks.scouting2028),
+    infoCard("🍜 Las Vegas Food & Quick CES Lunch", cesPicks.foodSpots),
+  );
+  root.append(extraGrid);
+
+  function renderPicksView() {
+    root.replaceChildren();
+    renderPicks(root);
+  }
 }
 let lastDay;
 function display() {
   const key = location.hash.slice(1);
   const view =
-    ["map", "explore"].includes(key) || key.startsWith("map-")
-      ? "map"
-      : ["info", "quick"].includes(key) || key.startsWith("info-")
-        ? "info"
-        : "schedule";
+    key === "ces" || key === "picks"
+      ? "ces"
+      : ["map", "explore"].includes(key) || key.startsWith("map-")
+        ? "map"
+        : ["info", "quick"].includes(key) || key.startsWith("info-")
+          ? "info"
+          : "schedule";
   const home = todayIn(asia),
     away = todayIn(pac);
   const day =
@@ -643,17 +934,19 @@ function display() {
   get(".tabs").replaceChildren(
     ...[
       ["schedule", "Schedule"],
+      ["ces", "CES Picks"],
       ["map", "Explore"],
       ["info", "Info"],
     ].map(([id, label]) => {
       const a = element("a", label);
-      a.prepend(symbol(id));
+      a.prepend(symbol(id === "ces" ? "picks" : id));
       a.href = "#" + (id === "schedule" ? lastDay || number(day) : id);
       if (view === id) a.setAttribute("aria-current", "page");
       return a;
     }),
   );
-  if (view === "map") buildAtlas(root);
+  if (view === "ces") renderPicks(root);
+  else if (view === "map") buildAtlas(root);
   else if (view === "info") info(root);
   else {
     for (const item of days) {
@@ -670,8 +963,10 @@ function display() {
     );
     root.append(title, element("p", day.intro, "intro"));
     if ([6, 7, 8].includes(number(day))) {
-      const plan = element("p", undefined, "context");
-      plan.append(link("CES.LIVE · Embodied AI booths ↗", booths));
+      const plan = element("p", undefined, "context dayTools");
+      const toPicks = element("a", "⭐ Visual Must-See & Mixers →");
+      toPicks.href = "#ces";
+      plan.append(toPicks, link("CES.LIVE booths ↗", booths));
       root.append(plan);
     }
     if ([5, 10].includes(number(day)))
@@ -699,7 +994,7 @@ function display() {
               ? "flight"
               : /Uber|LAS|Santa Monica|T6|Hotel|Downtown/.test(e.leg)
                 ? "car"
-                : /Route 5|rail/.test(e.leg)
+                : /Route 5|rail|Tech Express|Venetian/.test(e.leg)
                   ? "bus"
                   : "clock",
           ),
@@ -734,30 +1029,9 @@ window.onhashchange = () => {
   get("main").focus({ preventScroll: true });
 };
 display();
-get("#share").onclick = async () => {
-  if (
-    location.protocol === "file:" ||
-    ["localhost", "127.0.0.1"].includes(location.hostname)
-  ) {
-    alert(
-      "Local preview only. Publish the trip folder over HTTPS to share a day link.",
-    );
-    return;
-  }
-  const url =
-    location.href.split("#")[0] +
-    "#" +
-    (location.hash.slice(1) || String(lastDay));
-  try {
-    if (navigator.share) await navigator.share({ title: document.title, url });
-    else {
-      await navigator.clipboard.writeText(url);
-      get("#share").textContent = "Copied ✓";
-      setTimeout(() => (get("#share").textContent = "Share day ↗"), 1800);
-    }
-  } catch (e) {
-    if (e.name !== "AbortError") prompt("Copy this day link", url);
-  }
+get("#share").onclick = () => {
+  const hash = location.hash.slice(1) || String(lastDay || 6);
+  shareLink(get("#share"), shareUrlFor(hash), document.title);
 };
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   if (navigator.serviceWorker.controller) {
@@ -773,7 +1047,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     .then(
       () =>
         (get("#offline").textContent =
-          "Itinerary saved offline · 已儲存離線行程"),
+          "Itinerary & photos saved offline · 已儲存離線行程"),
     )
     .catch(() => (get("#offline").textContent = "Offline save unavailable"));
 }

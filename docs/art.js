@@ -5,6 +5,8 @@ function symbol(name) {
       '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 15l2.5 2.5L15 13"/>',
     map: '<path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/>',
     info: '<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m0-10v.5"/>',
+    picks:
+      '<path d="m12 3 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8-4.2-4.1 5.8-.8Z"/>',
     pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
     flight:
       '<path d="m3 13 7 1 9-10q4-2 2 2L12 16l1 6-2-1-3-5-5-1zM14 9 4 6l2-2 11 2"/>',

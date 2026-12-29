@@ -1,5 +1,5 @@
 const prefix = "vegas27-" + self.registration.scope;
-const revision = "a092979ec7564dfd";
+const revision = "f813e7a762a3bbb6";
 const version = prefix + "-" + revision;
 const files = [
   "index.html",
@@ -8,10 +8,21 @@ const files = [
   "times.js",
   "art.js",
   "itinerary.js",
+  "picks.js",
   "style.css",
   "icon-192.png",
   "icon-512.png",
   "manifest.webmanifest",
+  "img/agility.jpg",
+  "img/astribot.jpg",
+  "img/bosch.jpg",
+  "img/elephant.jpg",
+  "img/franka.jpg",
+  "img/galbot.jpg",
+  "img/lg-cloid.jpg",
+  "img/neura.jpg",
+  "img/wanaichef.jpg",
+  "img/yimu.jpg",
 ];
 self.oninstall = (e) =>
   e.waitUntil(
