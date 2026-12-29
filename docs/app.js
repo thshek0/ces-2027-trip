@@ -645,7 +645,7 @@ function info(root) {
   section("saved", "");
   drawSaved();
 }
-let picksSubTab = "time",
+let picksSubTab = "booths",
   picksFilter = "All",
   tsDayFilter = "All",
   showTier2 = false;
@@ -679,6 +679,56 @@ function renderPicks(root) {
     root.replaceChildren();
     renderPicks(root);
   }
+  const allBooths = [...cesPicks.mustSee, ...(cesPicks.worthALook || [])];
+  function starredSummary() {
+    const boothsHit = allBooths.filter((b) => state.stars.includes(b.id));
+    const eventsHit = cesPicks.timeSensitive.filter((t) =>
+      state.stars.includes(t.id),
+    );
+    const lines = ["CES 2027 Shortlist (HKQAI / Hestia):"];
+    if (boothsHit.length) {
+      lines.push("", "⭐ Booths:");
+      for (const b of boothsHit) {
+        lines.push(
+          "- #" +
+            b.booth +
+            " " +
+            b.name +
+            " (" +
+            b.zone +
+            " · " +
+            b.dayLabel +
+            ") — " +
+            b.zh +
+            (b.url ? " " + b.url : ""),
+        );
+      }
+    }
+    if (eventsHit.length) {
+      lines.push("", "⏰ Time-Sensitive Events:");
+      for (const t of eventsHit) {
+        lines.push(
+          "- " +
+            t.dayLabel +
+            " " +
+            t.time +
+            " · " +
+            t.title +
+            " (" +
+            t.where +
+            ")",
+        );
+      }
+    }
+    return { count: boothsHit.length + eventsHit.length, text: lines.join("\n") };
+  }
+  let copyStarBtn;
+  function updateCopyBtn() {
+    if (!copyStarBtn) return;
+    const { count } = starredSummary();
+    copyStarBtn.textContent =
+      count > 0 ? "Copy Starred (" + count + ")" : "Copy Starred";
+  }
   function makeStar(id, label, onToggle) {
     const star = element("button", undefined, "star");
     const sync = () => {
@@ -694,6 +744,7 @@ function renderPicks(root) {
         : [...state.stars, id];
       save();
       sync();
+      updateCopyBtn();
       if (onToggle) onToggle();
     };
     return star;
@@ -703,34 +754,57 @@ function renderPicks(root) {
   const headRow = element("div", undefined, "picksHead");
   const titleBox = element("div");
   titleBox.append(
-    element("b", "HKQAI / Hestia · Shareable Guide", "picksEyebrow"),
+    element("b", "HKQAI / Hestia · Shareable Highlights", "picksEyebrow"),
     element("h2", "CES 2027 · Picks & Mixers"),
     element(
       "p",
-      "Fixed-clock events, Hall-grouped visual booths (with Traditional Chinese 1-liners), and CES 2028 solo booth prep.",
+      "Tap ☆ on any booths or events you're interested in, then click Copy Starred to send your shortlist back.",
       "context",
     ),
   );
-  const sharePicksBtn = element("button", "Share Picks ↗", "sharePicks");
+  const actionsBox = element("div", undefined, "picksActions");
+  copyStarBtn = element("button", "Copy Starred", "copyStarred");
+  updateCopyBtn();
+  copyStarBtn.onclick = async () => {
+    const { count, text } = starredSummary();
+    if (!count) {
+      const prev = copyStarBtn.textContent;
+      copyStarBtn.textContent = "Tap ☆ on cards first";
+      setTimeout(() => (copyStarBtn.textContent = prev), 1800);
+      return;
+    }
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        copyStarBtn.textContent = "Copied " + count + " ✓";
+        setTimeout(updateCopyBtn, 1800);
+      } else {
+        prompt("Copy starred shortlist", text);
+      }
+    } catch {
+      prompt("Copy starred shortlist", text);
+    }
+  };
+  const sharePicksBtn = element("button", "Share Link ↗", "sharePicks");
   sharePicksBtn.onclick = () =>
     shareLink(
       sharePicksBtn,
       shareUrlFor("ces"),
       "CES 2027 · Visual Must-See Guide (HKQAI / Hestia)",
     );
-  headRow.append(titleBox, sharePicksBtn);
+  actionsBox.append(copyStarBtn, sharePicksBtn);
+  headRow.append(titleBox, actionsBox);
   hero.append(headRow);
   root.append(hero);
 
-  // Clean 3-tab segmented switcher
-  const allBooths = [...cesPicks.mustSee, ...(cesPicks.worthALook || [])];
+  // Clean 3-tab segmented switcher (Booths first & default)
   const activeBoothTotal = showTier2
     ? allBooths.length
     : cesPicks.mustSee.length;
   const subTabs = element("div", undefined, "subTabs");
   for (const [key, label, count] of [
-    ["time", "⏰ Time-Sensitive", cesPicks.timeSensitive.length],
     ["booths", "⭐ Booths", activeBoothTotal],
+    ["time", "⏰ Time-Sensitive", cesPicks.timeSensitive.length],
     ["prep", "🏗️ 2028 Prep", null],
   ]) {
     const b = element("button", label);

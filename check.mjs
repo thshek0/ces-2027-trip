@@ -71,6 +71,7 @@ assert(picksObj.timeSensitive.length > 0 && picksObj.mustSee.length === 11 && pi
 for (const b of [...picksObj.mustSee, ...picksObj.worthALook]) {
   assert(files.includes(b.img), "Missing image in sw.js: " + b.img);
   assert(b.zh && Array.isArray(b.bullets) && b.bullets.length >= 2, "Invalid booth card: " + b.id);
+  assert(b.url && b.url.startsWith("https://"), "Missing official URL: " + b.id);
 }
 for (const t of picksObj.timeSensitive) assert(t.logo && t.zh && t.action, "Invalid timeSensitive item: " + t.id);
 assert(!/[\u4e00-\u9fff]/.test(read("atlas.js")), "Unexpected CJK in atlas.js");

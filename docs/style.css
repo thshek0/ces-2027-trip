@@ -1003,6 +1003,25 @@ main > details > summary:after {
   color: var(--teal);
   margin-bottom: 3px;
 }
+.picksActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.copyStarred {
+  background: #fff;
+  color: var(--teal);
+  border: 1.5px solid var(--teal);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.copyStarred:hover {
+  background: #e6f4ee;
+}
 .sharePicks {
   background: var(--ink);
   color: #fff;

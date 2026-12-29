@@ -176,6 +176,7 @@ const cesPicks = {
         "40749 · Robbyant",
       ],
       map: "Las Vegas Convention Center South Hall",
+      url: "https://www.yimu.ai/",
     },
     {
       id: "pick-morphi",
@@ -222,6 +223,7 @@ const cesPicks = {
         "41557 · CasiaHand",
       ],
       map: "Las Vegas Convention Center South Hall",
+      url: "https://www.astribot.com/en/product/",
     },
     {
       id: "pick-lg",
@@ -245,6 +247,7 @@ const cesPicks = {
         "24635 · Alibaba Qwen",
       ],
       map: "Las Vegas Convention Center Central Hall",
+      url: "https://www.lg.com/global/ces2027/",
     },
     {
       id: "pick-bosch",
@@ -290,6 +293,7 @@ const cesPicks = {
         "10523 · Wonik Allegro",
       ],
       map: "Las Vegas Convention Center North Hall",
+      url: "https://franka.de/franka-research-3",
     },
     {
       id: "pick-agility",
@@ -358,6 +362,7 @@ const cesPicks = {
         "12506 · UniX AI",
       ],
       map: "Las Vegas Convention Center North Hall",
+      url: "https://neura-robotics.com/products/4ne1/",
     },
     {
       id: "pick-galbot",
@@ -381,6 +386,7 @@ const cesPicks = {
         "13306 Pudu · 13322 AgiBot · 13331 Unitree",
       ],
       map: "Las Vegas Convention Center North Hall",
+      url: "https://www.galbot.com/",
     },
     {
       id: "pick-wanaichef",
@@ -403,7 +409,7 @@ const cesPicks = {
         "Hall G · 61047 NovaX · CTA Sales",
       ],
       map: "The Venetian Expo Las Vegas",
-      url: "https://www.ces.tech/exhibitor-sales/ces-exhibit/",
+      url: "https://global.wanaichef.com/",
     },
   ],
   worthALook: [
@@ -424,6 +430,7 @@ const cesPicks = {
       ],
       nearby: ["40714 · Dyna Robotics", "40749 · Robbyant"],
       map: "Las Vegas Convention Center South Hall",
+      url: "https://www.wirobotics.com/media/newsDetail?pageType=01&idx=75&page=1",
     },
     {
       id: "pick-dyna",
@@ -461,6 +468,7 @@ const cesPicks = {
       ],
       nearby: ["40036 · YIMU", "40017 · X Square"],
       map: "Las Vegas Convention Center South Hall",
+      url: "https://en.inspire-robots.com/product-category/the-dexterous-hands/",
     },
     {
       id: "pick-wonik",
@@ -555,6 +563,7 @@ const cesPicks = {
       ],
       nearby: ["LVCC West L2 · W232 Talks", "6401 · Kyocera / Ameca"],
       map: "Las Vegas Convention Center West Hall",
+      url: "https://www.ces.tech/ces-innovation-awards/2027/qualcomm-dragonwing-iq10-robotics-reference-design/",
     },
   ],
   scouting2028: [
