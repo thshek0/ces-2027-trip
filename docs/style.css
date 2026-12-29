@@ -1083,11 +1083,25 @@ main > details > summary:after {
 }
 .boothControls {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
   margin-bottom: 14px;
+}
+.chipLabel {
+  font-size: 11.5px;
+  font-weight: 750;
+  color: var(--muted);
+  align-self: center;
+  margin-right: 2px;
+}
+.chipStack {
+  background: #fff;
+}
+.pillStack {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
 }
 .chipBar {
   display: flex;

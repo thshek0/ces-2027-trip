@@ -1090,8 +1090,6 @@ function renderPicks(root) {
       ["8", "Fri 8"],
       ["Lab", "Lab"],
       ["Kitchen", "Kitchen"],
-      ["Dexterous", "Hands"],
-      ["Humanoid", "Humanoid"],
       ["2028 Booth", "2028"],
       ["Starred", "★ Starred"],
     ]) {
@@ -1103,7 +1101,19 @@ function renderPicks(root) {
       };
       filterBar.append(b);
     }
-    controls.append(filterBar);
+    const stackList = cesPicks.stacks || [];
+    const stackBar = element("div", undefined, "chipBar stackBar");
+    stackBar.append(element("span", "Stack:", "chipLabel"));
+    for (const st of stackList) {
+      const b = element("button", st, "chip chipStack");
+      b.setAttribute("aria-pressed", String(picksFilter === st));
+      b.onclick = () => {
+        picksFilter = picksFilter === st ? "All" : st;
+        rerender();
+      };
+      stackBar.append(b);
+    }
+    controls.append(filterBar, stackBar);
     boothSec.append(controls);
 
     const pool =
@@ -1119,6 +1129,7 @@ function renderPicks(root) {
       if (picksFilter === "All") return true;
       if (picksFilter === "Starred") return state.stars.includes(b.id);
       if (["6", "7", "8"].includes(picksFilter)) return b.day === picksFilter;
+      if (stackList.includes(picksFilter)) return b.stack === picksFilter;
       return b.tags.includes(picksFilter);
     });
 
@@ -1128,9 +1139,11 @@ function renderPicks(root) {
           "p",
           picksFilter === "Starred"
             ? "No starred booths yet. Tap ☆ on any booth across Tiers 1–3."
-            : "No booths match this filter in Tier " +
+            : "No booths match '" +
+                picksFilter +
+                "' in Tier " +
                 picksTier +
-                ". Try another tier or filter.",
+                ". Switch tier above to check others.",
           "context",
         ),
       );
@@ -1155,6 +1168,7 @@ function renderPicks(root) {
       const meta = element("div", undefined, "dirMeta");
       if (picksFilter === "Starred")
         meta.append(element("span", "T" + (b.tier || 3), "pill"));
+      if (b.stack) meta.append(element("span", b.stack, "pill pillStack"));
       meta.append(element("span", b.dayLabel, "pill"));
       for (const t of b.tags) meta.append(element("span", t, "pill"));
       if (b.url) meta.append(link("Official ↗", b.url));
@@ -1198,6 +1212,7 @@ function renderPicks(root) {
       );
 
       const tagsRow = element("div", undefined, "tagRow");
+      if (b.stack) tagsRow.append(element("span", b.stack, "pill pillStack"));
       for (const t of b.tags) tagsRow.append(element("span", t, "pill"));
 
       const zh = element("div", b.zh, "zhTakeaway");
