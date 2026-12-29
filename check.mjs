@@ -84,6 +84,24 @@ for (const b of [...picksObj.mustSee, ...picksObj.worthALook]) {
 for (const d of picksObj.directory) {
   assert(d.zh && d.zone && d.url && d.url.startsWith("https://"), "Invalid directory booth: " + d.id);
 }
+const allPickBooths = [...picksObj.mustSee, ...picksObj.worthALook, ...picksObj.directory];
+const boothById = Object.fromEntries(allPickBooths.map((b) => [b.id, b]));
+const mappedIds = [];
+for (const hall of picksObj.halls) {
+  const hm = picksObj.hallMeta?.[hall];
+  assert(hm && hm.key && hm.hallID && hm.floor && ["rows", "cols"].includes(hm.orientation), "Missing hallMeta: " + hall);
+  assert(Array.isArray(hm.aisles) && hm.aisles.length > 0, "Missing aisles: " + hall);
+  for (const a of hm.aisles) {
+    assert(a.label && Array.isArray(a.ids) && a.ids.length > 0, "Empty aisle in " + hall);
+    for (const bid of a.ids) {
+      assert(boothById[bid], "Unknown booth id in floor map: " + bid);
+      assert.equal(boothById[bid].zone, hall, "Booth zone mismatch in floor map: " + bid);
+      mappedIds.push(bid);
+    }
+  }
+}
+assert.equal(mappedIds.length, allPickBooths.length, "Floor map must include every booth exactly once");
+assert.equal(new Set(mappedIds).size, allPickBooths.length, "Duplicate booth id in floor map");
 for (const t of picksObj.timeSensitive) {
   assert(t.logo && t.zh && t.action && ["Primary", "Backup"].includes(t.role), "Invalid timeSensitive item: " + t.id);
   assert(t.url && t.url.startsWith("https://"), "Missing URL on timeSensitive: " + t.id);

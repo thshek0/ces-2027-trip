@@ -35,8 +35,10 @@ Total floor hours across Wed–Fri = **26h** (`8h + 9h + 9h`) → **~15.5 net bo
 - **Evening side events**: Maximum **1 primary** event per evening window; additional overlapping Luma events are explicitly marked **`Backup`** (approval insurance, not double-booked attendance).
 
 ## 5. `CES Picks` (`#ces`) Views
-1. **`⭐ Booths`** *(default landing tab)*: Tier switcher (`Tier 1 (11)`, `Tier 2 (14)`, `Tier 3 (21)`, `All (46)`), tag filters, dwell-time badge, Hall grouping, star toggle, `Copy Starred (N)`.
-2. **`📅 Calendar`**: Visual 3-day (`Wed 6`, `Thu 7`, `Fri 8`) hourly time-block schedule (`08:00–23:00`) showing Hall blocks, fixed talks, transit buffers, and evening Primary + Backup options.
-3. **`⏰ Events`**: Time-sensitive talks, launches, and mixers tagged `Primary` vs `Backup` with direct `ces.tech` / Luma links.
-4. **`✅ Enroll`**: Interactive pre-trip RSVP & prep checklist saved locally (`enrolled` in `localStorage`) with deadlines and direct RSVP links.
-5. **`🏗️ 2028 Prep`**: Compact CES 2028 solo-booth checklist & extra non-booth stops.
+1. **`⭐ Booths`** *(default landing tab)*: Tier switcher (`Tier 1 (11)`, `Tier 2 (14)`, `Tier 3 (21)`), focus & `Stack` filters, inline `📍 Hall · Level · #Booth` badge, official `exhibitors.ces.tech` exact-booth **`Floor Map ↗`** link + offline **`Indoor →`** jump, Hall grouping, star toggle, `Copy Starred (N)`.
+2. **`🗺️ Floor`**: Offline interactive indoor hall aisle map covering all 46 booths across all 5 halls (aligned with real CES hall orientation & entrances), Tier/Star filters, pinned booth detail drawer, and direct official `exhibitors.ces.tech` booth & hall floorplan links (also reachable via `#ces-floor-<hall>` from `Explore` hall rosters).
+3. **`📅 Calendar`**: Visual 3-day (`Wed 6`, `Thu 7`, `Fri 8`) hourly time-block schedule (`08:00–23:00`) showing Hall blocks, fixed talks, transit buffers, and evening Primary + Backup options.
+4. **`⏰ Events`**: Time-sensitive talks, launches, and mixers tagged `Primary` vs `Backup` with direct `ces.tech` / Luma links.
+5. **`✅ Enroll`**: Interactive pre-trip RSVP & prep checklist saved locally (`enrolled` in `localStorage`) with deadlines and direct RSVP links.
+6. **`🏗️ 2028 Prep`**: Compact CES 2028 solo-booth checklist & extra non-booth stops.
+

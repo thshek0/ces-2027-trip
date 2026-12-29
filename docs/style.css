@@ -1798,4 +1798,317 @@ main > details > summary:after {
   }
 }
 
+/* ===== Offline Indoor Floor Map & Booth Location Badges ===== */
+.boothLoc {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: 0.01em;
+}
+.inlineJump {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--teal);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.inlineJump:hover {
+  text-decoration: underline;
+}
+.hallTitleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.hallFloorSub {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.hallRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hallMapBtn {
+  background: #e6f4ee;
+  color: var(--teal);
+  border: 1px solid #b8ded1;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.hallMapBtn:hover {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+.floorHallBar {
+  margin-bottom: 10px;
+}
+.floorTopRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.floorExtBtn {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 750;
+  color: #fff;
+  background: var(--ink);
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.floorExtBtn:hover {
+  background: var(--teal);
+}
+.floorTip {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+.floorLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.floorLeg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.floorLeg::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.floorLeg.t1::before {
+  background: var(--teal);
+}
+.floorLeg.t2::before {
+  background: #b86114;
+}
+.floorLeg.t3::before {
+  background: #5b6e7d;
+}
+.floorFrame {
+  background: #f5f2ea;
+  border: 1.5px solid #d5d0c3;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.floorEdge {
+  background: #e9e4d7;
+  color: #4b5a66;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 6px 10px;
+}
+.floorEdge.top {
+  border-bottom: 1px dashed #c8c1b0;
+}
+.floorEdge.bottom {
+  border-top: 1px dashed #c8c1b0;
+}
+.floorCanvas {
+  padding: 12px;
+  gap: 10px;
+}
+.floorCanvas.isRows {
+  display: flex;
+  flex-direction: column;
+}
+.floorCanvas.isRows .aisleTiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 8px;
+}
+.floorCanvas.isCols {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  align-items: stretch;
+  -webkit-overflow-scrolling: touch;
+}
+.floorCanvas.isCols .aisleCol {
+  flex: 0 0 132px;
+  display: flex;
+  flex-direction: column;
+}
+.floorCanvas.isCols .aisleTiles {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+.aisleCol {
+  background: rgb(255 255 255 / 65%);
+  border: 1px solid #dfd9cb;
+  border-radius: 12px;
+  padding: 8px;
+}
+.aisleLabel {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 7px;
+}
+.floorTile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-left: 4px solid #5b6e7d;
+  border-radius: 9px;
+  padding: 7px 8px;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.floorTile.t1 {
+  border-left-color: var(--teal);
+  background: #f5fbf8;
+}
+.floorTile.t2 {
+  border-left-color: #b86114;
+  background: #fffaf3;
+}
+.floorTile.t3 {
+  border-left-color: #5b6e7d;
+}
+.floorTile.isSelected {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px #14364a38;
+  transform: translateY(-1px);
+}
+.floorTile.isDimmed {
+  opacity: 0.28;
+}
+.tileTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 4px;
+}
+.tileId {
+  font-size: 11.5px;
+  font-weight: 850;
+  color: var(--ink);
+}
+.tileTier {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.tileName {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.floorDetail {
+  background: #fff;
+  border: 1.5px solid var(--teal);
+  border-radius: 14px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.floorDetailTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.floorDetailTop h4 {
+  margin: 4px 0 0;
+  font-size: 16px;
+  color: var(--ink);
+}
+.locBadge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--teal);
+  background: #e6f4ee;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.floorPrimaryLink {
+  background: var(--teal);
+  color: #fff !important;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 750 !important;
+  text-decoration: none;
+}
+.atlasRosterDet {
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.atlasRosterDet summary {
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--teal);
+  cursor: pointer;
+}
+.atlasRoster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+.atlasBooth {
+  display: inline-block !important;
+  font-size: 11.5px !important;
+  font-weight: 650 !important;
+  padding: 3px 8px !important;
+  border-radius: 7px;
+  background: #f2f5f4;
+  border-left: 3px solid #5b6e7d;
+  color: var(--ink) !important;
+  text-decoration: none;
+  margin: 0 !important;
+}
+.atlasBooth.t1 {
+  background: #e8f5ef;
+  border-left-color: var(--teal);
+}
+.atlasBooth.t2 {
+  background: #fcf4e8;
+  border-left-color: #b86114;
+}
+
+
 

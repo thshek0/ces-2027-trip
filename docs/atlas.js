@@ -415,7 +415,7 @@ const areas = {
         127,
         "West Hall",
         "bus",
-        "Route 5 · Transfer to North on foot.",
+        "L1: Qualcomm 4901 · Kia/Atlas 5319 · Ameca 6401. L2: W232 talks & Mobis W317–W321.",
         "Las Vegas Convention Center West Hall",
       ],
       [
@@ -425,7 +425,7 @@ const areas = {
         124,
         "North Hall",
         "robot",
-        "Franka 10118 · NEURA 11522 · Zengo 13715.",
+        "L1 · 21 robotics booths: Enter N1 (10118 Franka) and sweep west to 133xx & 14037.",
         "Las Vegas Convention Center North Hall",
       ],
       [
@@ -445,7 +445,7 @@ const areas = {
         245,
         "Central",
         "train",
-        "Central Plaza · Loop station. For Venetian Expo, take Tech Express near the Monorail.",
+        "Central Hall L1 (LG 21108 · Bosch 22307 · Roborock 24108 · Qwen 24635) + Plaza CP719 AMD.",
         "LVCC Central Plaza",
       ],
       [
@@ -455,7 +455,7 @@ const areas = {
         444,
         "South Hall 3",
         "robot",
-        "Upper level · Robbyant 40749 · Dyna 40714 · Novus 40779.",
+        "Upper Level (L2) · 11 booths: YIMU 40036 · MORPHI 41008 · Astribot 41252 · Robbyant 40749.",
         "Las Vegas Convention Center South Hall",
       ],
     ],
@@ -471,8 +471,8 @@ const areas = {
   },
   venetian: {
     name: "Venetian",
-    caption: "Venetian · Eureka Park · 8 Jan if time allows",
-    hint: "Expo floors shown side by side · Tap for hall details.",
+    caption: "Venetian · Kitchen AI & Eureka Park · 8 Jan",
+    hint: "Expo floors shown side by side · Tap a hall for exact booths.",
     diagram: true,
     official: "https://www.ces.tech/media/nc4b3iqn/venetian-map-ces2027.pdf",
     outlines: ["M14 91H386V468H14Z"],
@@ -497,7 +497,7 @@ const areas = {
         191,
         "Eureka Park",
         "robot",
-        "Hall G · Scout robotics startups and ask for live demos.",
+        "Hall G (L1) · 134 robotics startups (#60215 O-ID, #61047 NovaX), Startup Stage & CTA 2028 Sales.",
         "Venetian Expo Las Vegas",
       ],
       [
@@ -507,7 +507,7 @@ const areas = {
         191,
         "Halls A–D",
         "badge",
-        "CES Innovation Awards · Hall A, booth 50243. Look for smart home and digital health exhibits.",
+        "Level 2 · wan AIChef 51929 · SwitchBot 52755 · AutoLife 50732 · QUORRA 53432.",
         "Venetian Expo Las Vegas",
       ],
       [
@@ -934,6 +934,54 @@ function buildAtlas(root) {
       const open = element("a", areas[target].name + " map →");
       open.href = "#map-" + target;
       panel.append(open);
+    }
+    if (typeof cesPicks !== "undefined" && cesPicks.hallMeta) {
+      const pinToZone = {
+        "South Hall 3": "LVCC South Hall 3",
+        Central: "LVCC Central Hall",
+        "North Hall": "LVCC North Hall",
+        "West Hall": "LVCC West Hall",
+        "LVCC West": "LVCC West Hall",
+        "Halls A–D": "Venetian Expo",
+        "Eureka Park": "Venetian Expo",
+        Venetian: "Venetian Expo",
+      };
+      const zone = pinToZone[title];
+      const hm = zone && cesPicks.hallMeta[zone];
+      if (hm) {
+        const allB = [
+          ...(cesPicks.mustSee || []),
+          ...(cesPicks.worthALook || []),
+          ...(cesPicks.directory || []),
+        ].filter((b) => b.zone === zone);
+        if (allB.length) {
+          const indoor = element("a", "Indoor booth map →");
+          indoor.href = "#ces-floor-" + hm.key;
+          panel.append(indoor);
+          const roster = element("div", undefined, "atlasRoster");
+          for (const b of allB) {
+            const clean = b.name
+              .split(" · ")[0]
+              .replace(/\s*\([^)]*[^\x00-\x7f][^)]*\)/g, "");
+            const tag = /^\d/.test(b.booth) ? "#" + b.booth : b.booth;
+            const chip = link(
+              tag + " · " + clean + " (T" + (b.tier || 3) + ") ↗",
+              typeof boothFloorUrl === "function"
+                ? boothFloorUrl(b)
+                : campus,
+            );
+            chip.className = "atlasBooth t" + (b.tier || 3);
+            roster.append(chip);
+          }
+          const wrap = details(
+            allB.length + " target booths in " + hm.short,
+            roster,
+          );
+          wrap.className = "atlasRosterDet";
+          wrap.open = area === areas.ces || area === areas.venetian;
+          panel.append(wrap);
+        }
+      }
     }
     if (area.official || area === areas.ces || target)
       panel.append(

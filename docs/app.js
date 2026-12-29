@@ -658,7 +658,55 @@ function info(root) {
 let picksSubTab = "booths",
   picksTier = 1,
   picksFilter = "All",
-  tsDayFilter = "All";
+  tsDayFilter = "All",
+  floorHall = "LVCC North Hall",
+  floorFilter = "All",
+  selectedFloorBoothId = "pick-franka";
+function boothFloorInfo(b) {
+  const meta = cesPicks.hallMeta?.[b.zone] || {};
+  const ov = cesPicks.boothFloorOverrides?.[b.id] || {};
+  const hallID = ov.hallID || meta.hallID || "";
+  const level = ov.level || meta.level || "1";
+  const boothId =
+    ov.boothId !== undefined
+      ? ov.boothId
+      : /^\d/.test(b.booth)
+        ? b.booth
+        : "";
+  const floor = ov.floor || meta.floor || "";
+  return { hallID, level, boothId, floor, short: meta.short || b.zone };
+}
+function hallFloorUrl(zone) {
+  const meta = cesPicks.hallMeta?.[zone];
+  if (!meta?.hallID)
+    return "https://exhibitors.ces.tech/8_0/floorplan/index.cfm";
+  return (
+    "https://exhibitors.ces.tech/8_0/floorplan/?hallID=" +
+    encodeURIComponent(meta.hallID) +
+    "&level=" +
+    encodeURIComponent(meta.level || "1")
+  );
+}
+function boothFloorUrl(b) {
+  const info = boothFloorInfo(b);
+  if (!info.hallID)
+    return "https://exhibitors.ces.tech/8_0/floorplan/index.cfm";
+  const params = ["hallID=" + encodeURIComponent(info.hallID)];
+  if (info.boothId)
+    params.push("selectedBooth=booth~" + encodeURIComponent(info.boothId));
+  if (info.level) params.push("level=" + encodeURIComponent(info.level));
+  return "https://exhibitors.ces.tech/8_0/floorplan/?" + params.join("&");
+}
+function boothLocText(b) {
+  const info = boothFloorInfo(b);
+  const tag = /^\d/.test(b.booth) ? "#" + b.booth : b.booth;
+  if (b.id === "pick-amd") return "Central Plaza · " + tag;
+  if (b.id === "pick-eureka") return "Venetian Expo · L1 Hall G";
+  return info.short + " · L" + info.level + " · " + tag;
+}
+function shortBoothName(name) {
+  return name.split(" · ")[0].replace(/\s*\(\+.*\)$/, "");
+}
 function shareUrlFor(hash) {
   const clean = hash ? "#" + hash : "";
   if (
@@ -694,6 +742,14 @@ function renderPicks(root) {
   const tier3 = cesPicks.directory || [];
   const allBooths = [...tier1, ...tier2, ...tier3];
   const boothTag = (b) => (/^\d/.test(b.booth) ? "#" + b.booth : b.booth);
+  function openIndoorBooth(b) {
+    picksSubTab = "floor";
+    floorHall = b.zone;
+    floorFilter = "All";
+    selectedFloorBoothId = b.id;
+    rerender();
+    get(".subTabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
   function starredSummary() {
     const boothsHit = allBooths.filter((b) => state.stars.includes(b.id));
     const eventsHit = cesPicks.timeSensitive.filter((t) =>
@@ -813,7 +869,7 @@ function renderPicks(root) {
   hero.append(headRow);
   root.append(hero);
 
-  // Clean 5-tab segmented switcher (Booths remains default landing view)
+  // Clean 6-tab segmented switcher (Booths remains default landing view)
   const enrollTotal = (cesPicks.enroll || []).reduce(
     (n, g) => n + g.items.length,
     0,
@@ -825,6 +881,7 @@ function renderPicks(root) {
   const subTabs = element("div", undefined, "subTabs");
   for (const [key, label, count] of [
     ["booths", "⭐ Booths", String(allBooths.length)],
+    ["floor", "🗺️ Floor", String((cesPicks.halls || []).length)],
     ["calendar", "📅 Calendar", "3d"],
     ["time", "⏰ Events", String(cesPicks.timeSensitive.length)],
     ["enroll", "✅ Enroll", enrollDone + "/" + enrollTotal],
@@ -840,6 +897,164 @@ function renderPicks(root) {
     subTabs.append(b);
   }
   root.append(subTabs);
+
+  if (picksSubTab === "floor") {
+    const floorSec = element("section", undefined, "picksSection");
+    const byId = Object.fromEntries(allBooths.map((b) => [b.id, b]));
+    const halls = cesPicks.halls || Object.keys(cesPicks.hallMeta || {});
+    if (!halls.includes(floorHall)) floorHall = halls[0];
+
+    const hallBar = element("div", undefined, "chipBar floorHallBar");
+    for (const h of halls) {
+      const hm = cesPicks.hallMeta?.[h] || {};
+      const count = allBooths.filter((b) => b.zone === h).length;
+      const b = element("button", (hm.short || h) + " (" + count + ")", "chip");
+      b.setAttribute("aria-pressed", String(floorHall === h));
+      b.onclick = () => {
+        floorHall = h;
+        const first = allBooths.find((x) => x.zone === h);
+        if (first) selectedFloorBoothId = first.id;
+        rerender();
+      };
+      hallBar.append(b);
+    }
+    floorSec.append(hallBar);
+
+    const meta = cesPicks.hallMeta?.[floorHall] || {};
+    const hallBooths = allBooths.filter((b) => b.zone === floorHall);
+    const matchesFilter = (b) => {
+      if (floorFilter === "All") return true;
+      if (floorFilter === "T12") return (b.tier || 3) <= 2;
+      if (floorFilter === "Starred") return state.stars.includes(b.id);
+      return true;
+    };
+
+    const topRow = element("div", undefined, "floorTopRow");
+    const filterBar = element("div", undefined, "chipBar");
+    for (const [k, lbl] of [
+      ["All", "All (" + hallBooths.length + ")"],
+      ["T12", "Tier 1–2"],
+      ["Starred", "★ Starred"],
+    ]) {
+      const b = element("button", lbl, "chip");
+      b.setAttribute("aria-pressed", String(floorFilter === k));
+      b.onclick = () => {
+        floorFilter = k;
+        rerender();
+      };
+      filterBar.append(b);
+    }
+    const officialHall = link("Official CES Floorplan ↗", hallFloorUrl(floorHall));
+    officialHall.className = "floorExtBtn";
+    topRow.append(filterBar, officialHall);
+    floorSec.append(topRow);
+
+    if (meta.walkTip) {
+      const tip = element("p", meta.walkTip, "floorTip");
+      floorSec.append(tip);
+    }
+
+    const legend = element("div", undefined, "floorLegend");
+    for (const [cls, text] of [
+      ["t1", "Tier 1 Must-See"],
+      ["t2", "Tier 2 Worth a Look"],
+      ["t3", "Tier 3 Directory"],
+    ]) {
+      const item = element("span", text, "floorLeg " + cls);
+      legend.append(item);
+    }
+    floorSec.append(legend);
+
+    const frame = element("div", undefined, "floorFrame");
+    if (meta.edges?.top)
+      frame.append(element("div", meta.edges.top, "floorEdge top"));
+
+    const canvas = element(
+      "div",
+      undefined,
+      "floorCanvas " + (meta.orientation === "cols" ? "isCols" : "isRows"),
+    );
+    const activeSet = new Set(hallBooths.filter(matchesFilter).map((b) => b.id));
+    if (
+      !selectedFloorBoothId ||
+      byId[selectedFloorBoothId]?.zone !== floorHall
+    ) {
+      selectedFloorBoothId = hallBooths[0]?.id || "";
+    }
+
+    for (const aisle of meta.aisles || []) {
+      const group = element("div", undefined, "aisleCol");
+      group.append(element("div", aisle.label, "aisleLabel"));
+      const tiles = element("div", undefined, "aisleTiles");
+      for (const bid of aisle.ids) {
+        const b = byId[bid];
+        if (!b) continue;
+        const dimmed = !activeSet.has(b.id);
+        const sel = selectedFloorBoothId === b.id;
+        const starred = state.stars.includes(b.id);
+        const btn = element(
+          "button",
+          undefined,
+          "floorTile t" +
+            (b.tier || 3) +
+            (sel ? " isSelected" : "") +
+            (dimmed ? " isDimmed" : ""),
+        );
+        btn.setAttribute("aria-pressed", String(sel));
+        const head = element("div", undefined, "tileTop");
+        head.append(
+          element("span", boothTag(b), "tileId"),
+          element("span", (starred ? "★ " : "") + "T" + (b.tier || 3), "tileTier"),
+        );
+        btn.append(head, element("span", shortBoothName(b.name), "tileName"));
+        btn.onclick = () => {
+          selectedFloorBoothId = b.id;
+          rerender();
+        };
+        tiles.append(btn);
+      }
+      group.append(tiles);
+      canvas.append(group);
+    }
+    frame.append(canvas);
+    if (meta.edges?.bottom)
+      frame.append(element("div", meta.edges.bottom, "floorEdge bottom"));
+    floorSec.append(frame);
+
+    const picked = byId[selectedFloorBoothId];
+    if (picked) {
+      const drawer = element("article", undefined, "floorDetail");
+      const dTop = element("div", undefined, "floorDetailTop");
+      const titleWrap = element("div");
+      titleWrap.append(
+        element("span", "📍 " + boothLocText(picked), "locBadge"),
+        element("h4", picked.name),
+      );
+      dTop.append(
+        titleWrap,
+        makeStar(picked.id, picked.name, () => rerender()),
+      );
+      const pills = element("div", undefined, "tagRow");
+      pills.append(element("span", "Tier " + (picked.tier || 3), "pill"));
+      if (picked.stack)
+        pills.append(element("span", picked.stack, "pill pillStack"));
+      pills.append(element("span", picked.dayLabel, "pill"));
+      for (const t of picked.tags) pills.append(element("span", t, "pill"));
+      const zh = element("div", picked.zh, "zhTakeaway");
+      const dLinks = element("div", undefined, "boothLinks");
+      const exactMap = link("Official CES Floor Map ↗", boothFloorUrl(picked));
+      exactMap.className = "floorPrimaryLink";
+      dLinks.append(exactMap);
+      if (picked.url) dLinks.append(link("Official Site ↗", picked.url));
+      const dayLink = element("a", picked.dayLabel + " →");
+      dayLink.href = "#" + picked.day;
+      dLinks.append(dayLink);
+      drawer.append(dTop, pills, zh, dLinks);
+      floorSec.append(drawer);
+    }
+    root.append(floorSec);
+    return;
+  }
 
   if (picksSubTab === "calendar") {
     const calSec = element("section", undefined, "picksSection");
@@ -1164,6 +1379,7 @@ function renderPicks(root) {
           if (picksFilter === "Starred") rerender();
         }),
       );
+      const loc = element("div", "📍 " + boothLocText(b), "boothLoc");
       const zh = element("div", b.zh, "dirZh");
       const meta = element("div", undefined, "dirMeta");
       if (picksFilter === "Starred")
@@ -1171,12 +1387,15 @@ function renderPicks(root) {
       if (b.stack) meta.append(element("span", b.stack, "pill pillStack"));
       meta.append(element("span", b.dayLabel, "pill"));
       for (const t of b.tags) meta.append(element("span", t, "pill"));
+      meta.append(link("Floor Map ↗", boothFloorUrl(b)));
+      const inBtn = element("button", "Indoor →", "inlineJump");
+      inBtn.onclick = () => openIndoorBooth(b);
+      meta.append(inBtn);
       if (b.url) meta.append(link("Official ↗", b.url));
-      meta.append(link("Map ↗", map(b.map)));
       const dayLink = element("a", b.dayLabel + " →");
       dayLink.href = "#" + b.day;
       meta.append(dayLink);
-      row.append(top, zh, meta);
+      row.append(top, loc, zh, meta);
       return row;
     };
 
@@ -1211,6 +1430,8 @@ function renderPicks(root) {
         }),
       );
 
+      const locLine = element("div", "📍 " + boothLocText(b), "boothLoc");
+
       const tagsRow = element("div", undefined, "tagRow");
       if (b.stack) tagsRow.append(element("span", b.stack, "pill pillStack"));
       for (const t of b.tags) tagsRow.append(element("span", t, "pill"));
@@ -1226,7 +1447,7 @@ function renderPicks(root) {
         ul.append(li);
       }
 
-      content.append(titleRow, tagsRow, zh, ul);
+      content.append(titleRow, locLine, tagsRow, zh, ul);
 
       if (b.nearby?.length) {
         const nearbyWrap = element("div", undefined, "nearbyList");
@@ -1241,7 +1462,10 @@ function renderPicks(root) {
       }
 
       const linksRow = element("div", undefined, "boothLinks");
-      linksRow.append(link("Map ↗", map(b.map)));
+      linksRow.append(link("Floor Map ↗", boothFloorUrl(b)));
+      const inBtn = element("button", "Indoor →", "inlineJump");
+      inBtn.onclick = () => openIndoorBooth(b);
+      linksRow.append(inBtn);
       const dayLink = element("a", b.dayLabel + " →");
       dayLink.href = "#" + b.day;
       linksRow.append(dayLink);
@@ -1258,14 +1482,23 @@ function renderPicks(root) {
 
       const group = element("div", undefined, "hallGroup");
       const header = element("div", undefined, "hallHeader");
-      header.append(
-        element("h3", hall),
+      const hallMeta = cesPicks.hallMeta?.[hall];
+      const titleBox = element("div", undefined, "hallTitleWrap");
+      titleBox.append(element("h3", hall));
+      if (hallMeta?.floor)
+        titleBox.append(element("small", hallMeta.floor, "hallFloorSub"));
+      const rightBox = element("div", undefined, "hallRight");
+      const floorBtn = element("button", "🗺️ Indoor", "hallMapBtn");
+      floorBtn.onclick = () => openIndoorBooth(items[0]);
+      rightBox.append(
+        floorBtn,
         element(
           "span",
           items.length + (items.length === 1 ? " booth" : " booths"),
           "hallCount",
         ),
       );
+      header.append(titleBox, rightBox);
       group.append(header);
 
       const photoItems = items.filter((b) => b.img);
@@ -1308,8 +1541,28 @@ function renderPicks(root) {
 let lastDay;
 function display() {
   const key = location.hash.slice(1);
+  if (key === "ces-floor" || key.startsWith("ces-floor-")) {
+    picksSubTab = "floor";
+    const hk = key.slice("ces-floor-".length);
+    const match = Object.entries(cesPicks.hallMeta || {}).find(
+      ([, m]) => m.key === hk,
+    );
+    if (match) {
+      floorHall = match[0];
+      const allB = [
+        ...(cesPicks.mustSee || []),
+        ...(cesPicks.worthALook || []),
+        ...(cesPicks.directory || []),
+      ];
+      const first = allB.find((b) => b.zone === floorHall);
+      if (first) selectedFloorBoothId = first.id;
+    }
+  }
   const view =
-    key === "ces" || key === "picks"
+    key === "ces" ||
+    key === "picks" ||
+    key === "ces-floor" ||
+    key.startsWith("ces-floor-")
       ? "ces"
       : ["map", "explore"].includes(key) || key.startsWith("map-")
         ? "map"

@@ -15,6 +15,125 @@ const cesPicks = {
     "Compute / Sensor",
     "Appliance / AMR",
   ],
+  hallMeta: {
+    "LVCC South Hall 3": {
+      key: "south3",
+      short: "South Hall 3",
+      level: "2",
+      floor: "Upper Level (L2)",
+      hallID: "C",
+      atlasPin: "South Hall 3",
+      orientation: "rows",
+      edges: {
+        top: "North · Meeting Rooms S219–S233",
+        bottom: "South · Lower Aisle (415xx)",
+        left: "West · South 3 Bridge",
+        right: "East · Escalators",
+      },
+      walkTip:
+        "Rows run 400xx (north/top) → 415xx (south/bottom); booths rise left → right (west → east). Hit #40036 YIMU at 10:00, sweep 407xx–415xx after NVIDIA.",
+      aisles: [
+        { label: "North Row · 400xx", ids: ["pick-xsquare", "pick-yimu", "pick-inspire"] },
+        { label: "Mid Row · 407xx", ids: ["pick-wirobotics", "pick-dyna", "pick-robbyant", "pick-novus"] },
+        { label: "South Row · 410xx–415xx", ids: ["pick-morphi", "pick-dexforce", "pick-astribot", "pick-casiahand"] },
+      ],
+    },
+    "LVCC Central Hall": {
+      key: "central",
+      short: "Central Hall",
+      level: "1",
+      floor: "Level 1 (+ Plaza)",
+      hallID: "B",
+      atlasPin: "Central",
+      orientation: "rows",
+      edges: {
+        top: "North · Grand Lobby → North Hall",
+        bottom: "South · Central Plaza (CP719 AMD) → South Hall",
+        left: "West · Monorail & Tech Express",
+        right: "East · Central Hall Back Wall",
+      },
+      walkTip:
+        "Walk Central Hall from #21108 LG → #22307 Bosch → #24108–24635 row, then step outside to Central Plaza CP719 (AMD) between Central & South.",
+      aisles: [
+        { label: "Flagship Row · 211xx–223xx", ids: ["pick-lg", "pick-bosch"] },
+        { label: "Smart Home & AI · 241xx–246xx", ids: ["pick-roborock", "pick-samsung", "pick-qwen"] },
+        { label: "Outdoor Central Plaza · CP7xx", ids: ["pick-amd"] },
+      ],
+    },
+    "LVCC North Hall": {
+      key: "north",
+      short: "North Hall",
+      level: "1",
+      floor: "Level 1",
+      hallID: "A",
+      atlasPin: "North Hall",
+      orientation: "cols",
+      edges: {
+        top: "North · North Drive / To Westgate",
+        bottom: "South · ← West Hall Walkway · N4 · N3 · N2 · N1 Entrance (Grand Lobby)",
+        left: "West (140xx)",
+        right: "East (101xx)",
+      },
+      walkTip:
+        "Numbers rise right → left (east N1 → west N4) and bottom → top inside each aisle. Enter N1 at #10118 Franka and sweep left toward N4 → West Hall W232!",
+      aisles: [
+        { label: "137–140xx (N4)", ids: ["pick-fieldai", "pick-galaxea"] },
+        { label: "133xx Humanoid Row", ids: ["pick-booster", "pick-engineai", "pick-unitree", "pick-agibot", "pick-pudu"] },
+        { label: "129–131xx", ids: ["pick-maum", "pick-paxini", "pick-xynova"] },
+        { label: "125xx (N2)", ids: ["pick-zeroth", "pick-galbot"] },
+        { label: "119–121xx", ids: ["pick-sharpa", "pick-robotis"] },
+        { label: "112–115xx", ids: ["pick-neura", "pick-elephant"] },
+        { label: "105xx", ids: ["pick-wonik", "pick-fourier", "pick-agility"] },
+        { label: "101xx (N1 Start)", ids: ["pick-franka", "pick-dexmate"] },
+      ],
+    },
+    "Venetian Expo": {
+      key: "venetian",
+      short: "Venetian Expo",
+      level: "2",
+      floor: "L2 Halls A–D & L1 Hall G",
+      hallID: "X",
+      atlasPin: "Halls A–D",
+      orientation: "rows",
+      edges: {
+        top: "Level 2 · Halls A–D (507xx → 534xx)",
+        bottom: "Level 1 (Escalators Down) · Hall G Eureka Park + Startup Stage",
+        left: "Resort Casino Connector",
+        right: "Sands Ave · Tech Express Shuttle",
+      },
+      walkTip:
+        "Start Level 2 Halls A–D at 09:00 (#50732 → #51929 wan AIChef → #52755 → #53432), then take escalators down to Level 1 Hall G for 2028 scouting & 11:00 Startup Stage.",
+      aisles: [
+        { label: "Level 2 · Halls A–D (507xx–534xx)", ids: ["pick-autolife", "pick-wanaichef", "pick-switchbot", "pick-quorra"] },
+        { label: "Level 1 · Hall G (Eureka Park · 60xxx–61xxx)", ids: ["pick-eureka"] },
+      ],
+    },
+    "LVCC West Hall": {
+      key: "west",
+      short: "West Hall",
+      level: "1",
+      floor: "L1 Booths & L2 W232",
+      hallID: "NN",
+      atlasPin: "West Hall",
+      orientation: "rows",
+      edges: {
+        top: "Level 2 Upstairs · W232 Talks (Thu 11:00, 15:00 · Fri 13:00) & Mobis W317–W321",
+        bottom: "Level 1 Floor · Mobility & Edge AI (#4901 → #6401)",
+        left: "Route 5 Shuttle / Loop Station",
+        right: "East Skybridge → North Hall N4 (11m walk)",
+      },
+      walkTip:
+        "Hit Level 1 #4901 Qualcomm IQ10, #5319 Kia/Atlas & #6401 Ameca right after Thu 15:00 W232 talk upstairs.",
+      aisles: [
+        { label: "Level 1 · Exhibit Floor (#4901–#6401)", ids: ["pick-qualcomm", "pick-atlas", "pick-ameca"] },
+      ],
+    },
+  },
+  boothFloorOverrides: {
+    "pick-amd": { hallID: "L", level: "1", boothId: "CP719", floor: "Central Plaza (Outdoor)" },
+    "pick-samsung": { hallID: "B", level: "1", boothId: "24141", floor: "Central Hall L1 (+ Wynn)" },
+    "pick-eureka": { hallID: "M", level: "1", boothId: "", floor: "Hall G · Level 1" },
+  },
   timeSensitive: [
     {
       id: "pick-ts-digit5",
