@@ -274,10 +274,15 @@ function drawSaved() {
       label: i.dayLabel + " · " + i.time + " — " + i.title,
       sub: i.where,
     })),
-    ...[...cesPicks.mustSee, ...(cesPicks.worthALook || [])].map((b) => ({
+    ...[
+      ...cesPicks.mustSee,
+      ...(cesPicks.worthALook || []),
+      ...(cesPicks.directory || []),
+    ].map((b) => ({
       id: b.id,
-      label: "#" + b.booth + " · " + b.name,
-      sub: b.dayLabel + " · " + b.zone,
+      label:
+        ( /^\d/.test(b.booth) ? "#" + b.booth : b.booth ) + " · " + b.name,
+      sub: "T" + (b.tier || 1) + " · " + b.dayLabel + " · " + b.zone,
     })),
   ].filter((p) => state.stars.includes(p.id));
   block.replaceChildren(element("h3", "Favourites · 收藏"));
@@ -646,9 +651,9 @@ function info(root) {
   drawSaved();
 }
 let picksSubTab = "booths",
+  picksTier = 1,
   picksFilter = "All",
-  tsDayFilter = "All",
-  showTier2 = false;
+  tsDayFilter = "All";
 function shareUrlFor(hash) {
   const clean = hash ? "#" + hash : "";
   if (
@@ -679,7 +684,11 @@ function renderPicks(root) {
     root.replaceChildren();
     renderPicks(root);
   }
-  const allBooths = [...cesPicks.mustSee, ...(cesPicks.worthALook || [])];
+  const tier1 = cesPicks.mustSee || [];
+  const tier2 = cesPicks.worthALook || [];
+  const tier3 = cesPicks.directory || [];
+  const allBooths = [...tier1, ...tier2, ...tier3];
+  const boothTag = (b) => (/^\d/.test(b.booth) ? "#" + b.booth : b.booth);
   function starredSummary() {
     const boothsHit = allBooths.filter((b) => state.stars.includes(b.id));
     const eventsHit = cesPicks.timeSensitive.filter((t) =>
@@ -690,8 +699,10 @@ function renderPicks(root) {
       lines.push("", "⭐ Booths:");
       for (const b of boothsHit) {
         lines.push(
-          "- #" +
-            b.booth +
+          "- [T" +
+            (b.tier || 1) +
+            "] " +
+            boothTag(b) +
             " " +
             b.name +
             " (" +
@@ -798,12 +809,9 @@ function renderPicks(root) {
   root.append(hero);
 
   // Clean 3-tab segmented switcher (Booths first & default)
-  const activeBoothTotal = showTier2
-    ? allBooths.length
-    : cesPicks.mustSee.length;
   const subTabs = element("div", undefined, "subTabs");
   for (const [key, label, count] of [
-    ["booths", "⭐ Booths", activeBoothTotal],
+    ["booths", "⭐ Booths", allBooths.length],
     ["time", "⏰ Time-Sensitive", cesPicks.timeSensitive.length],
     ["prep", "🏗️ 2028 Prep", null],
   ]) {
@@ -902,6 +910,41 @@ function renderPicks(root) {
 
   if (picksSubTab === "booths") {
     const boothSec = element("section", undefined, "picksSection");
+
+    // Clean non-overlapping 3-Tier switcher
+    const tierBar = element("div", undefined, "tierBar");
+    for (const [tierId, label, count, cls] of [
+      [1, "Tier 1 · Must-See", tier1.length, "t1"],
+      [2, "Tier 2 · Worth a Look", tier2.length, "t2"],
+      [3, "Tier 3 · Directory", tier3.length, "t3"],
+    ]) {
+      const tb = element("button", label, "tierBtn " + cls);
+      tb.append(element("span", String(count), "tierNum"));
+      tb.setAttribute("aria-pressed", String(picksTier === tierId));
+      tb.onclick = () => {
+        picksTier = tierId;
+        if (picksFilter === "Starred") picksFilter = "All";
+        rerender();
+      };
+      tierBar.append(tb);
+    }
+    boothSec.append(tierBar);
+
+    const tierHints = {
+      1: "Core anchors (11) — highest relevance to HKQAI lab automation, Hestia kitchen & 2028 scouting.",
+      2: "Strong backups (14) — tactile hands, glassware depth vision, dual-arm rigs & flagship humanoids.",
+      3: "Full exhibitor sweep (21) — compact Hall directory so nothing notable slips through the cracks.",
+    };
+    boothSec.append(
+      element(
+        "p",
+        picksFilter === "Starred"
+          ? "Showing all starred booths across Tiers 1–3."
+          : tierHints[picksTier],
+        "tierNote",
+      ),
+    );
+
     const controls = element("div", undefined, "boothControls");
     const filterBar = element("div", undefined, "chipBar");
     for (const [key, label] of [
@@ -912,6 +955,7 @@ function renderPicks(root) {
       ["Lab", "Lab"],
       ["Kitchen", "Kitchen"],
       ["Dexterous", "Hands"],
+      ["Humanoid", "Humanoid"],
       ["2028 Booth", "2028"],
       ["Starred", "★ Starred"],
     ]) {
@@ -923,25 +967,18 @@ function renderPicks(root) {
       };
       filterBar.append(b);
     }
-
-    const tierCount = (cesPicks.worthALook || []).length;
-    const tierBtn = element(
-      "button",
-      showTier2
-        ? "✓ Worth a Look (+" + tierCount + ")"
-        : "+ Worth a Look (" + tierCount + ")",
-      "tierToggle",
-    );
-    tierBtn.setAttribute("aria-pressed", String(showTier2));
-    tierBtn.onclick = () => {
-      showTier2 = !showTier2;
-      rerender();
-    };
-    controls.append(filterBar, tierBtn);
+    controls.append(filterBar);
     boothSec.append(controls);
 
     const pool =
-      picksFilter === "Starred" || showTier2 ? allBooths : cesPicks.mustSee;
+      picksFilter === "Starred"
+        ? allBooths
+        : picksTier === 1
+          ? tier1
+          : picksTier === 2
+            ? tier2
+            : tier3;
+
     const filtered = pool.filter((b) => {
       if (picksFilter === "All") return true;
       if (picksFilter === "Starred") return state.stars.includes(b.id);
@@ -953,7 +990,11 @@ function renderPicks(root) {
       boothSec.append(
         element(
           "p",
-          "No booths match this filter yet. Tap ☆ to star booths or toggle '+ Worth a Look'.",
+          picksFilter === "Starred"
+            ? "No starred booths yet. Tap ☆ on any booth across Tiers 1–3."
+            : "No booths match this filter in Tier " +
+                picksTier +
+                ". Try another tier or filter.",
           "context",
         ),
       );
@@ -964,6 +1005,96 @@ function renderPicks(root) {
     const hallOrder = cesPicks.halls || [
       ...new Set(filtered.map((b) => b.zone)),
     ];
+    const renderCompactRow = (b) => {
+      const row = element("article", undefined, "dirRow");
+      const top = element("div", undefined, "dirTop");
+      top.append(
+        element("span", boothTag(b), "dirBooth"),
+        element("strong", b.name, "dirName"),
+        makeStar(b.id, b.name, () => {
+          if (picksFilter === "Starred") rerender();
+        }),
+      );
+      const zh = element("div", b.zh, "dirZh");
+      const meta = element("div", undefined, "dirMeta");
+      if (picksFilter === "Starred")
+        meta.append(element("span", "T" + (b.tier || 3), "pill"));
+      meta.append(element("span", b.dayLabel, "pill"));
+      for (const t of b.tags) meta.append(element("span", t, "pill"));
+      if (b.url) meta.append(link("Official ↗", b.url));
+      meta.append(link("Map ↗", map(b.map)));
+      const dayLink = element("a", b.dayLabel + " →");
+      dayLink.href = "#" + b.day;
+      meta.append(dayLink);
+      row.append(top, zh, meta);
+      return row;
+    };
+
+    const renderPhotoCard = (b) => {
+      const isT2 = b.tier === 2;
+      const card = element(
+        "article",
+        undefined,
+        "boothCard" + (isT2 ? " isTier2" : ""),
+      );
+      const media = element("div", undefined, "boothMedia");
+      const img = document.createElement("img");
+      img.src = b.img;
+      img.alt = b.name;
+      img.loading = "lazy";
+      media.append(
+        img,
+        element("span", boothTag(b), "boothNum"),
+        element(
+          "span",
+          b.dayLabel + (isT2 ? " · Tier 2" : " · Tier 1 Must-See"),
+          "boothZone" + (isT2 ? " tier2" : ""),
+        ),
+      );
+
+      const content = element("div", undefined, "boothBody");
+      const titleRow = element("div", undefined, "boothTitleRow");
+      titleRow.append(
+        element("h4", b.name),
+        makeStar(b.id, b.name, () => {
+          if (picksFilter === "Starred") rerender();
+        }),
+      );
+
+      const tagsRow = element("div", undefined, "tagRow");
+      for (const t of b.tags) tagsRow.append(element("span", t, "pill"));
+
+      const zh = element("div", b.zh, "zhTakeaway");
+
+      const ul = element("ul", undefined, "boothBullets");
+      for (const pt of b.bullets) ul.append(element("li", pt));
+
+      content.append(titleRow, tagsRow, zh, ul);
+
+      if (b.nearby?.length) {
+        const nearbyWrap = element("div", undefined, "nearbyList");
+        for (const n of b.nearby)
+          nearbyWrap.append(element("span", n, "nearChip"));
+        const nearbyDet = details(
+          "Nearby in aisle (" + b.nearby.length + ")",
+          nearbyWrap,
+        );
+        nearbyDet.className = "nearbyDet";
+        content.append(nearbyDet);
+      }
+
+      const linksRow = element("div", undefined, "boothLinks");
+      linksRow.append(link("Map ↗", map(b.map)));
+      const dayLink = element("a", b.dayLabel + " →");
+      dayLink.href = "#" + b.day;
+      linksRow.append(dayLink);
+      if (b.url) linksRow.append(link("Official ↗", b.url));
+      content.append(linksRow);
+
+      card.append(media, content);
+      return card;
+    };
+
     for (const hall of hallOrder) {
       const items = filtered.filter((b) => b.zone === hall);
       if (!items.length) continue;
@@ -980,72 +1111,19 @@ function renderPicks(root) {
       );
       group.append(header);
 
-      const grid = element("div", undefined, "boothGrid");
-      for (const b of items) {
-        const isT2 = b.tier === 2;
-        const card = element(
-          "article",
-          undefined,
-          "boothCard" + (isT2 ? " isTier2" : ""),
-        );
-        const media = element("div", undefined, "boothMedia");
-        const img = document.createElement("img");
-        img.src = b.img;
-        img.alt = b.name;
-        img.loading = "lazy";
-        media.append(
-          img,
-          element("span", "#" + b.booth, "boothNum"),
-          element(
-            "span",
-            b.dayLabel + (isT2 ? " · Worth a Look" : " · Must-See"),
-            "boothZone" + (isT2 ? " tier2" : ""),
-          ),
-        );
-
-        const content = element("div", undefined, "boothBody");
-        const titleRow = element("div", undefined, "boothTitleRow");
-        titleRow.append(
-          element("h4", b.name),
-          makeStar(b.id, b.name, () => {
-            if (picksFilter === "Starred") rerender();
-          }),
-        );
-
-        const tagsRow = element("div", undefined, "tagRow");
-        for (const t of b.tags) tagsRow.append(element("span", t, "pill"));
-
-        const zh = element("div", b.zh, "zhTakeaway");
-
-        const ul = element("ul", undefined, "boothBullets");
-        for (const pt of b.bullets) ul.append(element("li", pt));
-
-        content.append(titleRow, tagsRow, zh, ul);
-
-        if (b.nearby?.length) {
-          const nearbyWrap = element("div", undefined, "nearbyList");
-          for (const n of b.nearby)
-            nearbyWrap.append(element("span", n, "nearChip"));
-          const nearbyDet = details(
-            "Nearby in aisle (" + b.nearby.length + ")",
-            nearbyWrap,
-          );
-          nearbyDet.className = "nearbyDet";
-          content.append(nearbyDet);
-        }
-
-        const linksRow = element("div", undefined, "boothLinks");
-        linksRow.append(link("Map ↗", map(b.map)));
-        const dayLink = element("a", b.dayLabel + " →");
-        dayLink.href = "#" + b.day;
-        linksRow.append(dayLink);
-        if (b.url) linksRow.append(link("Official ↗", b.url));
-        content.append(linksRow);
-
-        card.append(media, content);
-        grid.append(card);
+      const photoItems = items.filter((b) => b.img);
+      const dirItems = items.filter((b) => !b.img);
+      if (photoItems.length) {
+        const grid = element("div", undefined, "boothGrid");
+        for (const b of photoItems) grid.append(renderPhotoCard(b));
+        group.append(grid);
       }
-      group.append(grid);
+      if (dirItems.length) {
+        const list = element("div", undefined, "dirList");
+        if (photoItems.length) list.style.marginTop = "10px";
+        for (const b of dirItems) list.append(renderCompactRow(b));
+        group.append(list);
+      }
       boothSec.append(group);
     }
     root.append(boothSec);

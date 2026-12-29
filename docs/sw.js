@@ -1,5 +1,5 @@
 const prefix = "vegas27-" + self.registration.scope;
-const revision = "c339548e71b935db";
+const revision = "4a2084ede8d1f297";
 const version = prefix + "-" + revision;
 const files = [
   "index.html",
@@ -13,20 +13,26 @@ const files = [
   "icon-192.png",
   "icon-512.png",
   "manifest.webmanifest",
+  "img/agibot.jpg",
   "img/agility.jpg",
   "img/astribot.jpg",
   "img/bosch.jpg",
   "img/dyna.jpg",
   "img/elephant.jpg",
   "img/franka.jpg",
+  "img/galaxea.jpg",
   "img/galbot.jpg",
   "img/inspire.jpg",
   "img/lg-cloid.jpg",
   "img/morphi.jpg",
   "img/neura.jpg",
+  "img/paxini.jpg",
   "img/qualcomm.jpg",
+  "img/robbyant.jpg",
   "img/robotis.jpg",
+  "img/sharpa.jpg",
   "img/switchbot.jpg",
+  "img/unitree.jpg",
   "img/wanaichef.jpg",
   "img/wirobotics.jpg",
   "img/wonik.jpg",

@@ -67,11 +67,14 @@ const files=JSON.parse(worker.match(/const files = (\[[^;]+\])/)[1].replace(/,\s
 const walk = (dir, base = "") => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(dir + "/" + entry.name, base + entry.name + "/") : [base + entry.name]);
 assert.deepEqual(walk("docs").sort(),[...files,"sw.js"].sort());
 const picksObj = runInNewContext(read("picks.js")+"\ncesPicks");
-assert(picksObj.timeSensitive.length > 0 && picksObj.mustSee.length === 11 && picksObj.worthALook.length === 8);
+assert(picksObj.timeSensitive.length > 0 && picksObj.mustSee.length === 11 && picksObj.worthALook.length === 14 && picksObj.directory.length === 21);
 for (const b of [...picksObj.mustSee, ...picksObj.worthALook]) {
   assert(files.includes(b.img), "Missing image in sw.js: " + b.img);
   assert(b.zh && Array.isArray(b.bullets) && b.bullets.length >= 2, "Invalid booth card: " + b.id);
   assert(b.url && b.url.startsWith("https://"), "Missing official URL: " + b.id);
+}
+for (const d of picksObj.directory) {
+  assert(d.zh && d.zone && d.url && d.url.startsWith("https://"), "Invalid directory booth: " + d.id);
 }
 for (const t of picksObj.timeSensitive) assert(t.logo && t.zh && t.action, "Invalid timeSensitive item: " + t.id);
 assert(!/[\u4e00-\u9fff]/.test(read("atlas.js")), "Unexpected CJK in atlas.js");
