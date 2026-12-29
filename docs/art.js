@@ -74,3 +74,76 @@ function stamp(type) {
     "</g>";
   return svg;
 }
+// Crisp offline brand/event logo badges for Time-Sensitive cards.
+function brandBadge(key) {
+  const specs = {
+    agility: {
+      bg: "#111827",
+      fg: "#34d399",
+      inner:
+        '<path d="M13 33 L21 12 L27 12 L35 33 M17 25 H31" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="24" y="42" text-anchor="middle" font-size="7.5" font-weight="800" fill="#e5e7eb" font-family="system-ui,sans-serif">DIGIT 5</text>',
+    },
+    nvidia: {
+      bg: "#76b900",
+      fg: "#ffffff",
+      inner:
+        '<path d="M10 23 C14 14 28 12 37 19 C33 27 21 29 14 24 C17 19 26 18 31 21 C28 24 22 25 18 23" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><text x="24" y="41" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">NVIDIA</text>',
+    },
+    wanaichef: {
+      bg: "#c2410c",
+      fg: "#ffffff",
+      inner:
+        '<path d="M16 25 V29 H32 V25 M15 24 C12 24 12 17 17 17 C18 12 30 12 31 17 C36 17 36 24 33 24 Z" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" fill="none"/><text x="24" y="41" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">AIChef</text>',
+    },
+    ces: {
+      bg: "#0f2a44",
+      fg: "#2dd4bf",
+      inner:
+        '<rect x="7" y="9" width="34" height="22" rx="5" fill="#173c5e"/><text x="24" y="24" text-anchor="middle" font-size="12" font-weight="900" fill="#2dd4bf" font-family="system-ui,sans-serif">CES</text><text x="24" y="41" text-anchor="middle" font-size="7.5" font-weight="700" fill="#cbd5e1" font-family="system-ui,sans-serif">2027</text>',
+    },
+    "ces-home": {
+      bg: "#0f766e",
+      fg: "#ffffff",
+      inner:
+        '<path d="M12 23 L24 12 L36 23 M16 21 V31 H32 V21" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="24" y="41" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ccfbf1" font-family="system-ui,sans-serif">HOME</text>',
+    },
+    "ces-science": {
+      bg: "#312e81",
+      fg: "#a5b4fc",
+      inner:
+        '<path d="M20 12 H28 M22 12 V19 L14 30 H34 L26 19 V12" stroke="#c7d2fe" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="24" y="41" text-anchor="middle" font-size="7.5" font-weight="800" fill="#e0e7ff" font-family="system-ui,sans-serif">LAB AI</text>',
+    },
+    yimu: {
+      bg: "#4c1d95",
+      fg: "#67e8f9",
+      inner:
+        '<circle cx="24" cy="20" r="9" stroke="#67e8f9" stroke-width="2.4" fill="none"/><circle cx="24" cy="20" r="3.5" fill="#67e8f9"/><text x="24" y="41" text-anchor="middle" font-size="7.8" font-weight="800" fill="#f5f3ff" font-family="system-ui,sans-serif">YIMU</text>',
+    },
+    startup: {
+      bg: "#1e293b",
+      fg: "#fbbf24",
+      inner:
+        '<path d="M13 28 L21 20 L26 24 L35 13 M29 13 H35 V19" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="24" y="41" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fef3c7" font-family="system-ui,sans-serif">VC 27</text>',
+    },
+    epic: {
+      bg: "#be123c",
+      fg: "#ffffff",
+      inner:
+        '<text x="24" y="25" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="system-ui,sans-serif">EPIC</text><text x="24" y="39" text-anchor="middle" font-size="7" font-weight="700" fill="#ffe4e6" font-family="system-ui,sans-serif">DEMO</text>',
+    },
+  };
+  const spec = specs[key] || specs.ces;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 48 48");
+  svg.setAttribute("width", "48");
+  svg.setAttribute("height", "48");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("class", "tsLogo");
+  svg.innerHTML =
+    '<rect width="48" height="48" rx="12" fill="' +
+    spec.bg +
+    '"/>' +
+    spec.inner;
+  return svg;
+}
+

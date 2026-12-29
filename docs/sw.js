@@ -1,5 +1,5 @@
 const prefix = "vegas27-" + self.registration.scope;
-const revision = "f813e7a762a3bbb6";
+const revision = "2f1846e55448a330";
 const version = prefix + "-" + revision;
 const files = [
   "index.html",
@@ -16,12 +16,21 @@ const files = [
   "img/agility.jpg",
   "img/astribot.jpg",
   "img/bosch.jpg",
+  "img/dyna.jpg",
   "img/elephant.jpg",
   "img/franka.jpg",
   "img/galbot.jpg",
+  "img/inspire.jpg",
   "img/lg-cloid.jpg",
+  "img/morphi.jpg",
   "img/neura.jpg",
+  "img/qualcomm.jpg",
+  "img/robotis.jpg",
+  "img/switchbot.jpg",
   "img/wanaichef.jpg",
+  "img/wirobotics.jpg",
+  "img/wonik.jpg",
+  "img/xynova.jpg",
   "img/yimu.jpg",
 ];
 self.oninstall = (e) =>

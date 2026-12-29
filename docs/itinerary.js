@@ -1,5 +1,5 @@
 const itinerary = {
-  updated: "28 Dec 2026",
+  updated: "29 Dec 2026",
   days: [
     {
       date: "2027-01-05",
@@ -19,7 +19,10 @@ const itinerary = {
             label: "Cathay guidance",
             url: "https://www.cathaypacific.com/cx/en_US/latest-news/security-and-operational-changes/holiday-travel.html",
           },
-          points: ["HKG T1 · Economy A or C", "Pack 1 bag · Check through to LAS"],
+          points: [
+            "Check in at HKG T1 Economy Aisle A or C",
+            "Pack 1 bag and check through to LAS",
+          ],
         },
         {
           time: "12:40",
@@ -42,7 +45,7 @@ const itinerary = {
             toTerminal: "B",
             bags: 2,
           },
-          points: ["Gate by 12:10 or earlier if advised"],
+          points: ["Reach gate by 12:10 or earlier if advised"],
         },
         {
           time: "09:20",
@@ -59,7 +62,7 @@ const itinerary = {
           leg: "Santa Monica · ~29 min",
           points: [
             "Clear immigration and collect bags",
-            "After customs, recheck for LAS",
+            "Recheck bags for LAS after customs",
           ],
         },
         {
@@ -77,7 +80,10 @@ const itinerary = {
             label: "Uber route average",
             url: "https://www.uber.com/global/en/r/routes/santa-monica-ca-to-lax/",
           },
-          points: ["Del Perro Pier · Wheel + coaster", "Request Uber by 12:30"],
+          points: [
+            "Photograph Del Perro Pier wheel and coaster",
+            "Request return Uber by 12:30",
+          ],
           photoTips: [
             "Save a game screenshot for the angle.",
             "Beach · Frame the wheel, pier and waves.",
@@ -93,7 +99,10 @@ const itinerary = {
           action: "Allow 2h for security and boarding",
           id: "stop-3",
           leg: "2h airport buffer",
-          points: ["Go through T6 security", "Find AS740, then eat nearby"],
+          points: [
+            "Clear T6 security with a 2h buffer",
+            "Find the AS740 gate, then eat nearby",
+          ],
         },
         {
           time: "15:41",
@@ -115,7 +124,7 @@ const itinerary = {
             toTerminal: "3",
             bags: 2,
           },
-          points: ["Have CES confirmation and ID ready"],
+          points: ["Keep CES confirmation and photo ID ready"],
         },
         {
           time: "17:03",
@@ -131,8 +140,8 @@ const itinerary = {
           id: "stop-5",
           leg: "Hotel · ~22 min",
           points: [
-            "T3 Level 0 · Find AS740 on screens",
-            "CES badge at T3 West by United",
+            "Check T3 Level 0 screens for AS740 carousel",
+            "Collect CES badge at T3 West by United",
           ],
         },
         {
@@ -146,7 +155,7 @@ const itinerary = {
           uber: true,
           points: [
             "Check in for five nights",
-            "Find the Carson Tower bus stop",
+            "Locate the Carson Tower Route 5 bus stop",
           ],
         },
       ],
@@ -170,8 +179,8 @@ const itinerary = {
           id: "stop-7",
           leg: "Route 5 · LVCC South Hall",
           points: [
-            "Catch 08:30–08:50 bus · Rest after flight",
-            "Get off at LVCC South Hall (opens 10:00)",
+            "Catch the 08:30–08:50 bus after resting",
+            "Exit at LVCC South Hall (opens 10:00)",
           ],
         },
         {
@@ -184,8 +193,8 @@ const itinerary = {
           action: "Watch live lab utensils & tactile demo",
           id: "ces-yimu",
           points: [
-            "Live 'AI FOR SCIENCE' multi-robot lab demo",
-            "Nearby: 40017 X Square · 40046 Inspire",
+            "Watch live 'AI FOR SCIENCE' multi-robot wet-lab demo",
+            "Visit nearby 40017 X Square & 40046 Inspire Robots",
           ],
         },
         {
@@ -203,8 +212,8 @@ const itinerary = {
           id: "ces-nvidia-panel",
           leg: "Walk back to LVCC South Hall 3 · ~12 min",
           points: [
-            "Fontainebleau L4 Azure · 11:10–12:00",
-            "Free with CES badge · Arrive 10 min early",
+            "Attend Fontainebleau L4 Azure panel (11:10–12:00)",
+            "Arrive 10 min early (free with CES badge)",
           ],
         },
         {
@@ -216,8 +225,8 @@ const itinerary = {
           action: "Grand Lobby or South Hall · Save notes",
           id: "stop-10",
           points: [
-            "Grand Lobby Honey Salt / Ace's South Hall",
-            "Save booth numbers with photos",
+            "Grab quick lunch at Grand Lobby Honey Salt or Ace's",
+            "Log booth numbers alongside demo photos",
           ],
         },
         {
@@ -234,8 +243,8 @@ const itinerary = {
           action: "Watch pick-and-place + glass depth",
           id: "stop-8",
           points: [
-            "40714 Dyna: count human interventions",
-            "40749 Robbyant: clear-glass depth · 40708 WIRobotics",
+            "Count human interventions at 40714 Dyna Robotics",
+            "Inspect glass depth at 40749 Robbyant & 40708 WIRobotics",
           ],
         },
         {
@@ -248,8 +257,8 @@ const itinerary = {
           action: "Check multi-station handoff accuracy",
           id: "stop-11",
           points: [
-            "Follow an item between stations",
-            "Ask how precisely it lands",
+            "Track how items move between workstations",
+            "Ask about multi-station handoff accuracy",
           ],
         },
         {
@@ -262,8 +271,8 @@ const itinerary = {
           action: "S1 drink pouring + KINO home chores",
           id: "stop-9",
           points: [
-            "41252 Astribot S1: autonomous drink pouring",
-            "41008 MORPHI: KINO chores + Sense Kit",
+            "Watch 41252 Astribot S1 autonomous drink pouring",
+            "Watch 41008 MORPHI KINO chores & Sense Kit capture",
           ],
         },
         {
@@ -280,8 +289,8 @@ const itinerary = {
           action: "LG bipedal home robot + Bosch live kitchen",
           id: "ces-lg-bosch",
           points: [
-            "21108 LG CLOiD bipedal home robot debut",
-            "22307 Bosch live smart kitchen + wrist IMUs",
+            "See 21108 LG CLOiD bipedal home robot debut",
+            "Watch 22307 Bosch live smart kitchen & wrist IMUs",
           ],
         },
         {
@@ -298,8 +307,8 @@ const itinerary = {
           action: "Loop between South, Central & West",
           id: "stop-12",
           points: [
-            "Ride South ↔ Central ↔ West",
-            "Optional 15:30 Happy Hour at West #4577",
+            "Ride the Loop between South, Central & West",
+            "Join optional 15:30 Happy Hour at West #4577",
           ],
         },
         {
@@ -315,8 +324,8 @@ const itinerary = {
           action: "Shuttle ends 18:30 · Or head to Venetian",
           id: "stop-13",
           points: [
-            "Route 5 downtown ends at 18:30",
-            "Or head straight to Venetian for 19:00 mixer",
+            "Catch Route 5 downtown before 18:30",
+            "Head straight to Venetian if joining the 19:00 mixer",
           ],
         },
         {
@@ -334,8 +343,8 @@ const itinerary = {
           id: "ces-intl-reception",
           uber: true,
           points: [
-            "Free with CES badge · 19:00–20:30",
-            "Bring HKQAI cards + offline Lebai clip",
+            "Join free global mixer at Marco Polo 705 (19:00–20:30)",
+            "Bring HKQAI cards & offline Lebai demo clip",
           ],
         },
       ],
@@ -359,8 +368,8 @@ const itinerary = {
           id: "stop-14",
           leg: "Route 5 · West Hall → walk to North",
           points: [
-            "Route 5 at Carson Tower · Bring badge",
-            "Arrive North Hall by 09:00 opening",
+            "Board Route 5 at Carson Tower with CES badge",
+            "Arrive at North Hall for 09:00 opening",
           ],
         },
         {
@@ -378,7 +387,7 @@ const itinerary = {
           id: "stop-15",
           points: [
             "Watch delicate grasp & slip recovery",
-            "Nearby: 10108 Dexmate (USA)",
+            "Stop by 10108 Dexmate next door",
           ],
         },
         {
@@ -395,8 +404,8 @@ const itinerary = {
           action: "Digit 5 safety setup + Lebai arm comparison",
           id: "ces-agility-elephant",
           points: [
-            "10502 Agility: study CES 2028 safety setup",
-            "11235 Elephant: compare arms & teleop vs. Lebai",
+            "Study 10502 Agility Digit 5 safety setup for CES 2028",
+            "Compare 11235 Elephant arms & teleop vs. Lebai",
           ],
         },
         {
@@ -409,8 +418,8 @@ const itinerary = {
           action: "Compare cell integration and APIs",
           id: "stop-16",
           points: [
-            "Compare full cell vs. open research arm",
-            "Nearby: 11935 ROBOTIS · 12123 Sharpa",
+            "Compare turnkey cell vs. open research arm APIs",
+            "Check nearby 11935 ROBOTIS & 12123 Sharpa",
           ],
         },
         {
@@ -427,8 +436,8 @@ const itinerary = {
           action: "LVCC West L2 W232 · Production deployments",
           id: "ces-talk-physai",
           points: [
-            "LVCC West L2 W232 · 11:00–11:40",
-            "Arrive 15–20m early · Free w/ badge",
+            "Attend Great Minds talk at West L2 W232 (11:00–11:40)",
+            "Arrive 15–20 min early for seating (free w/ badge)",
           ],
         },
         {
@@ -440,8 +449,8 @@ const itinerary = {
           action: "Westgate or Grand Lobby · Save notes",
           id: "stop-17",
           points: [
-            "Westgate Food Court / Grand Lobby",
-            "Log hardware contacts & Lebai comparisons",
+            "Grab fast lunch at Westgate Food Court or Grand Lobby",
+            "Log hardware contacts & Lebai arm comparisons",
           ],
         },
         {
@@ -454,8 +463,8 @@ const itinerary = {
           action: "Test no-mocap learning & tray adaptation",
           id: "stop-18",
           points: [
-            "12516 Galbot + 12526 Zeroth + 12918 Xynova",
-            "13131 MAUM.AI: ask about retraining effort",
+            "Test 12516 Galbot + check 12526 Zeroth & 12918 Xynova",
+            "Ask 13131 MAUM.AI about new-tray retraining effort",
           ],
         },
         {
@@ -468,8 +477,8 @@ const itinerary = {
           action: "Confirm partners + scan 133xx humanoids",
           id: "stop-19",
           points: [
-            "13306 Pudu · 13322 AgiBot · 13331 Unitree",
-            "13715: confirm manufacturer, pricing & support",
+            "Scan 13306 Pudu, 13322 AgiBot & 13331 Unitree",
+            "Confirm manufacturer, pricing & support at 13715",
           ],
         },
         {
@@ -486,8 +495,8 @@ const itinerary = {
           action: "LVCC West L2 W232 · Home robot retention",
           id: "ces-talk-oneyear",
           points: [
-            "LVCC West L2 W232 · 15:00–15:40",
-            "Afterwards: check West #4901 Qualcomm IQ10",
+            "Attend home-robot talk at West L2 W232 (15:00–15:40)",
+            "Check West #4901 Qualcomm Dragonwing IQ10 afterwards",
           ],
         },
         {
@@ -505,8 +514,8 @@ const itinerary = {
           id: "stop-20",
           uber: true,
           points: [
-            "Free w/ CES badge · 17:00–19:00",
-            "Alt: Food Tech & Hardware Founders Happy Hour",
+            "Network with appliance OEMs at Casanova 504 (17:00–19:00)",
+            "Consider Food Tech Founders Happy Hour as backup",
           ],
         },
         {
@@ -524,8 +533,8 @@ const itinerary = {
           id: "ces-robotics-mixer",
           uber: true,
           points: [
-            "Apply on Luma ASAP · Co-hosted by YIMU",
-            "Bring HKQAI cards + offline Lebai demo",
+            "Apply on Luma ASAP (co-hosted by YIMU & DaBoss AI)",
+            "Bring HKQAI cards & offline Lebai demo",
           ],
         },
       ],
@@ -550,8 +559,8 @@ const itinerary = {
           uber: true,
           leg: "Venetian Expo · Halls A–D & Hall G",
           points: [
-            "Direct Uber (~15m) saves time for 09:00",
-            "Tech Express links Venetian ↔ LVCC every 10m",
+            "Take direct Uber (~15m) to reach Venetian by 09:00",
+            "Use Tech Express every 10m between Venetian & LVCC",
           ],
         },
         {
@@ -565,8 +574,8 @@ const itinerary = {
           action: "Live countertop AI cooking + home robots",
           id: "ces-wanaichef-switchbot",
           points: [
-            "51929 wan AIChef: live countertop cooking",
-            "52755 SwitchBot · 50732 AutoLife · 53432 QUORRA",
+            "Watch 51929 wan AIChef live countertop cooking",
+            "Check nearby 52755 SwitchBot, 50732 AutoLife & 53432 QUORRA",
           ],
         },
         {
@@ -583,8 +592,8 @@ const itinerary = {
           action: "Hall G Startup Stage · NVIDIA + global VCs",
           id: "ces-funded-talk",
           points: [
-            "Venetian Hall G L1 · 11:00–11:40",
-            "Free w/ badge · Stay after to meet VCs",
+            "Attend Startup Stage talk in Hall G L1 (11:00–11:40)",
+            "Stay after to meet NVIDIA & hardware VCs",
           ],
         },
         {
@@ -603,8 +612,8 @@ const itinerary = {
           id: "stop-25",
           leg: "Tech Express → LVCC Central/North · ~15 min",
           points: [
-            "Photograph 5 solo 10×10 booths + visit CTA Sales",
-            "Lunch at Venetian Via Via Food Hall",
+            "Photograph 5 solo 10×10 booths & grab CTA 2028 rates",
+            "Eat fast lunch at Venetian Via Via Food Hall",
           ],
         },
         {
@@ -621,8 +630,8 @@ const itinerary = {
           action: "LVCC West L2 W232 · AI for Science",
           id: "ces-genesis-talk",
           points: [
-            "LVCC West L2 W232 · 13:00–13:40",
-            "Recommended for HKQAI lab automation",
+            "Attend AI for Science talk at West L2 W232 (13:00–13:40)",
+            "Take notes on lab automation benchmarks for HKQAI",
           ],
         },
         {
@@ -639,7 +648,7 @@ const itinerary = {
           action: "Check balance and stumble recovery",
           id: "stop-22",
           points: [
-            "Watch balance under load",
+            "Watch humanoid balance under load",
             "Ask about recovery after a stumble",
           ],
         },
@@ -652,7 +661,10 @@ const itinerary = {
           map: "Las Vegas Convention Center North Hall",
           action: "Compare research tools",
           id: "stop-23",
-          points: ["Compare research tools", "Ask how to teach a new task"],
+          points: [
+            "Compare developer SDKs and research tools",
+            "Ask how fast a new task can be taught",
+          ],
         },
         {
           time: "Next",
@@ -664,8 +676,8 @@ const itinerary = {
           action: "Watch obstacle avoidance & replanning",
           id: "stop-24",
           points: [
-            "Look for an unfamiliar obstacle",
-            "Watch how the robot replans",
+            "Look for an unfamiliar obstacle demo",
+            "Watch how the robot replans in real time",
           ],
         },
         {
@@ -683,8 +695,8 @@ const itinerary = {
           id: "ces-epic-demoday",
           uber: true,
           points: [
-            "Apply on Luma ASAP with HKQAI title",
-            "Rapid 5-min demos + curated VC networking",
+            "Apply on Luma ASAP using your HKQAI title",
+            "Watch 5-min demos & network with 200+ founders & VCs",
           ],
         },
         {
@@ -702,8 +714,8 @@ const itinerary = {
           id: "stop-26",
           uber: true,
           points: [
-            "Sphere exterior photo near The LINQ",
-            "Great dinner: Chinatown or Arts District",
+            "Photograph Sphere exterior near Harrah's / The LINQ",
+            "Grab dinner in Chinatown or the Arts District",
           ],
         },
       ],
@@ -723,8 +735,8 @@ const itinerary = {
           action: "Candid CES 2028 solo-booth chats",
           id: "ces-sat-scouting",
           points: [
-            "CES open 09:00–16:00 · Much smaller crowds",
-            "Ask 2–3 solo booths about real CES costs",
+            "Revisit quiet CES floor (09:00–16:00) without crowds",
+            "Ask 2–3 solo booths about real CES 2028 costs & ROI",
           ],
         },
         {
@@ -737,8 +749,8 @@ const itinerary = {
           id: "stop-27",
           uber: true,
           points: [
-            "Treasure Island is the default",
-            "Ask for Plaza and confirm the time",
+            "Verify default Treasure Island pickup location",
+            "Request Plaza pickup near Golden Nugget & confirm time",
           ],
         },
         {
@@ -755,8 +767,8 @@ const itinerary = {
           action: "Best scenery-to-energy ratio (~1h drive)",
           id: "stop-29",
           points: [
-            "Dramatic red sandstone · ~1h each way",
-            "Leaves energy for Sunday flight home",
+            "Explore red sandstone formations (~1h drive each way)",
+            "Save energy for Sunday's flight home",
           ],
         },
         {
@@ -773,8 +785,8 @@ const itinerary = {
           action: "25–30 min drive · Pairs well with AREA15",
           id: "stop-30",
           points: [
-            "Closest scenic drive (~25–30 min)",
-            "Pairs easily with AREA15 / Omega Mart",
+            "Tour Red Rock scenic loop (~25–30 min away)",
+            "Pair afternoon with AREA15 / Meow Wolf Omega Mart",
           ],
         },
         {
@@ -792,8 +804,8 @@ const itinerary = {
           id: "stop-28",
           leg: "15h tour · Choose one option",
           points: [
-            "Confirm canyon section and fees",
-            "Arizona is 1h ahead of Vegas",
+            "Confirm canyon section and entry fees before booking",
+            "Note Arizona is 1h ahead of Las Vegas in January",
           ],
         },
         {
@@ -805,8 +817,8 @@ const itinerary = {
           action: "Pack 1 bag · Confirm storage & AS634",
           id: "stop-31",
           points: [
-            "Pack into 1 checked bag tonight",
-            "Confirm Sunday bell-desk bag storage",
+            "Pack everything into 1 checked bag tonight",
+            "Confirm Sunday bell-desk luggage storage",
           ],
         },
       ],
@@ -825,7 +837,10 @@ const itinerary = {
           action: "Check out by 11:00 · Store luggage",
           id: "stop-32",
           uber: true,
-          points: ["Confirm bag storage before the walk", "Check out by 11:00"],
+          points: [
+            "Confirm bag storage with bell desk before walking",
+            "Check out of Golden Nugget by 11:00",
+          ],
         },
         {
           time: "Morning",
@@ -838,8 +853,8 @@ const itinerary = {
           id: "stop-33",
           uber: true,
           points: [
-            "Photograph Sphere from outside",
-            "See the circuit near Sands Ave",
+            "Photograph Sphere from public walkways",
+            "Walk the F1 street circuit near Sands Ave",
           ],
         },
         {
@@ -858,7 +873,7 @@ const itinerary = {
           uber: true,
           leg: "Downtown · Pick up bags",
           points: [
-            "Quick lunch at The LINQ",
+            "Grab quick brunch at The LINQ (opens 10:30)",
             "Skip the queue if time is tight",
           ],
         },
@@ -873,8 +888,8 @@ const itinerary = {
           uber: true,
           leg: "Hotel → LAS · 1h 12m allowance",
           points: [
-            "Collect bags at Golden Nugget first",
-            "Request a ride to LAS Terminal 3",
+            "Collect stored bags at Golden Nugget first",
+            "Request an Uber to LAS Terminal 3",
           ],
         },
         {
@@ -891,8 +906,8 @@ const itinerary = {
           id: "stop-36",
           leg: "2h airport buffer",
           points: [
-            "Check in with Alaska at T3",
-            "Confirm HKG bag tag and both passes",
+            "Check in with Alaska Airlines at T3",
+            "Confirm HKG bag tag and both boarding passes",
           ],
         },
         {
@@ -915,7 +930,7 @@ const itinerary = {
             toTerminal: "1",
             bags: 1,
           },
-          points: ["Check the onward gate on landing"],
+          points: ["Check the onward CX873 gate upon landing"],
         },
         {
           time: "17:53",
@@ -931,8 +946,8 @@ const itinerary = {
           id: "stop-38",
           leg: "1h 02m to Cathay target",
           points: [
-            "T1 → International by 18:55",
-            "Recheck only if bags end at SFO",
+            "Transfer from T1 to International Terminal by 18:55",
+            "Recheck bags only if tagged to SFO",
           ],
         },
         {
@@ -949,8 +964,8 @@ const itinerary = {
           action: "Dinner near CX873 after transfer",
           id: "stop-39",
           points: [
-            "Find the CX873 gate first",
-            "Eat nearby after the transfer",
+            "Locate the CX873 departure gate first",
+            "Eat dinner nearby after the transfer",
           ],
         },
         {
@@ -967,8 +982,8 @@ const itinerary = {
           action: "BART · ~30 min each way plus waits",
           id: "stop-40",
           points: [
-            "BART to Embarcadero · ~30 min",
-            "Walk to the Ferry Building",
+            "Ride BART to Embarcadero (~30 min each way)",
+            "Walk to the Ferry Building (longer layover only)",
           ],
         },
         {
@@ -985,8 +1000,8 @@ const itinerary = {
             url: "https://www.uber.com/global/en/r/routes/sfo-to-fishermans-wharf/",
           },
           points: [
-            "Wharf by car · ~38 min one way",
-            "Leave time for the return pickup",
+            "Check ~38 min one-way drive before leaving",
+            "Leave extra buffer for return pickup and security",
           ],
         },
         {
@@ -999,8 +1014,8 @@ const itinerary = {
           action: "No stop selected · Check round trip first",
           id: "stop-42",
           points: [
-            "Choose one specific campus",
-            "Check both drives before leaving",
+            "Choose one specific campus before departing",
+            "Check both drive times before leaving SFO",
           ],
         },
         {
@@ -1017,8 +1032,8 @@ const itinerary = {
             url: "https://www.cathaypacific.com/cx/en_CA/destinations/airports/san-francisco-international-airport.html",
           },
           points: [
-            "Cathay desks · Islands 7–11",
-            "If already airside, check the gate",
+            "Visit Cathay desks at Islands 7–11 if rechecking",
+            "Proceed straight to gate if already airside",
           ],
         },
         {
@@ -1041,7 +1056,7 @@ const itinerary = {
             toTerminal: "1",
             bags: 1,
           },
-          points: ["Set your clock for Hong Kong"],
+          points: ["Set your watch for Hong Kong time"],
         },
       ],
     },
@@ -1059,8 +1074,8 @@ const itinerary = {
           action: "Arrive Tuesday morning",
           id: "stop-45",
           points: [
-            "Cross the date line overnight",
-            "Land Tuesday morning in Hong Kong",
+            "Cross the International Date Line overnight",
+            "Rest up for Tuesday morning landing in Hong Kong",
           ],
         },
       ],
@@ -1080,8 +1095,8 @@ const itinerary = {
           action: "Collect checked luggage",
           id: "stop-46",
           points: [
-            "T1 · Immigration, bags and customs",
-            "Airport Express to Kowloon or Hong Kong",
+            "Clear T1 immigration, collect luggage & pass customs",
+            "Take Airport Express to Kowloon (~22m) or Hong Kong (~24m)",
           ],
         },
       ],

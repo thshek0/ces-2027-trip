@@ -67,8 +67,13 @@ const files=JSON.parse(worker.match(/const files = (\[[^;]+\])/)[1].replace(/,\s
 const walk = (dir, base = "") => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(dir + "/" + entry.name, base + entry.name + "/") : [base + entry.name]);
 assert.deepEqual(walk("docs").sort(),[...files,"sw.js"].sort());
 const picksObj = runInNewContext(read("picks.js")+"\ncesPicks");
-assert(picksObj.timeSensitive.length > 0 && picksObj.mustSee.length > 0);
-for (const b of picksObj.mustSee) assert(files.includes(b.img), "Missing image in sw.js: " + b.img);
+assert(picksObj.timeSensitive.length > 0 && picksObj.mustSee.length === 11 && picksObj.worthALook.length === 8);
+for (const b of [...picksObj.mustSee, ...picksObj.worthALook]) {
+  assert(files.includes(b.img), "Missing image in sw.js: " + b.img);
+  assert(b.zh && Array.isArray(b.bullets) && b.bullets.length >= 2, "Invalid booth card: " + b.id);
+}
+for (const t of picksObj.timeSensitive) assert(t.logo && t.zh && t.action, "Invalid timeSensitive item: " + t.id);
+assert(!/[\u4e00-\u9fff]/.test(read("atlas.js")), "Unexpected CJK in atlas.js");
 const hash=createHash("sha256");
 for(const file of files)hash.update(file).update(/\.(png|jpe?g|webp)$/i.test(file)?readFileSync("docs/"+file):read(file));
 const updated=worker.replace(/const revision = "[^"]+";/,'const revision = "'+hash.digest("hex").slice(0,16)+'";');

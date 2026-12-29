@@ -399,7 +399,7 @@ const areas = {
     labels: [
       [78, 281, "PARADISE RD", -90],
       [306, 288, "CENTRAL HALL", 0],
-      [204, 66, "LVCC · 拉斯維加斯會展中心", 0],
+      [204, 66, "LVCC CAMPUS", 0],
     ],
     paths: [
       ["rail", "M125 0 V218 L105 257 L90 520"],
@@ -532,8 +532,8 @@ const areas = {
       ],
     ],
     extras: {
-      "Eureka Park": "Level 1 · 初創展區",
-      "Halls A–D": "Level 2 · 展覽廳",
+      "Eureka Park": "Level 1 · Startup Zone",
+      "Halls A–D": "Level 2 · Exhibit Halls",
       Venetian: "Resort → Expo",
       "Tech Express": "6–8 Jan · 07:30–18:30 · Every 10 min",
     },
@@ -620,9 +620,9 @@ const areas = {
       ],
     ],
     extras: {
-      Bellagio: "Sky Bridge · 天橋",
-      Vdara: "Sky Bridge · 天橋",
-      Cosmopolitan: "Sky Bridge · 天橋",
+      Bellagio: "Sky Bridge · Indoor walkway",
+      Vdara: "Sky Bridge · Indoor walkway",
+      Cosmopolitan: "Sky Bridge · Indoor walkway",
       "ARIA West": "West · Levels 1–3",
       "ARIA East": "Bus 7 · ARIA Tour Bus Area",
       "Park MGM": "C Space · South",
@@ -1029,7 +1029,7 @@ function buildAtlas(root) {
     if (key === "lax")
       legend.append(element("strong", "Santa Monica · Uber back by 12:30 PT"));
     if (area.outlines)
-      legend.append(element("span", "Campus · 示意範圍", "boundary"));
+      legend.append(element("span", "Campus · Schematic boundary", "boundary"));
     for (const [x, y, t, a] of area.labels)
       svg(
         "text",
