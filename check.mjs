@@ -77,7 +77,8 @@ for (const b of [...picksObj.mustSee, ...picksObj.worthALook, ...picksObj.direct
 }
 for (const b of [...picksObj.mustSee, ...picksObj.worthALook]) {
   assert(files.includes(b.img), "Missing image in sw.js: " + b.img);
-  assert(b.zh && Array.isArray(b.bullets) && b.bullets.length >= 2, "Invalid booth card: " + b.id);
+  assert(b.zh && Array.isArray(b.bullets) && b.bullets.length === 3, "Invalid booth card: " + b.id);
+  assert(b.bullets[0].startsWith("See: ") && b.bullets[1].startsWith("Diff: ") && b.bullets[2].startsWith("Ask: "), "Bullets must be See/Diff/Ask: " + b.id);
   assert(b.url && b.url.startsWith("https://"), "Missing official URL: " + b.id);
 }
 for (const d of picksObj.directory) {

@@ -1218,7 +1218,13 @@ function renderPicks(root) {
       const zh = element("div", b.zh, "zhTakeaway");
 
       const ul = element("ul", undefined, "boothBullets");
-      for (const pt of b.bullets) ul.append(element("li", pt));
+      for (const pt of b.bullets) {
+        const li = element("li");
+        const m = pt.match(/^(See|Diff|Ask):\s*(.*)$/);
+        if (m) li.append(element("b", m[1] + ": "), document.createTextNode(m[2]));
+        else li.textContent = pt;
+        ul.append(li);
+      }
 
       content.append(titleRow, tagsRow, zh, ul);
 
