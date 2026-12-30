@@ -1,18 +1,12 @@
 const prefix = "vegas27-" + self.registration.scope;
-const revision = "2c06935238749bc4";
+const revision = "f70e23381e592c97";
 const version = prefix + "-" + revision;
 const files = [
-  "index.html",
   "app.js",
-  "atlas.js",
-  "times.js",
   "art.js",
-  "itinerary.js",
-  "picks.js",
-  "style.css",
+  "atlas.js",
   "icon-192.png",
   "icon-512.png",
-  "manifest.webmanifest",
   "img/agibot.jpg",
   "img/agilex.jpg",
   "img/agility.jpg",
@@ -40,6 +34,7 @@ const files = [
   "img/robotis.jpg",
   "img/sharpa.jpg",
   "img/switchbot.jpg",
+  "img/triage_logos.webp",
   "img/unitree.jpg",
   "img/wanaichef.jpg",
   "img/wirobotics.jpg",
@@ -47,6 +42,13 @@ const files = [
   "img/xela.jpg",
   "img/xynova.jpg",
   "img/yimu.jpg",
+  "index.html",
+  "itinerary.js",
+  "manifest.webmanifest",
+  "picks.js",
+  "style.css",
+  "times.js",
+  "triage.html"
 ];
 self.oninstall = (e) =>
   e.waitUntil(
