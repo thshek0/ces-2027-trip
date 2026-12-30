@@ -656,14 +656,36 @@ function info(root) {
   section("saved", "");
   drawSaved();
 }
-let picksSubTab = "booths",
+let picksSubTab = "picker",
   picksTier = 1,
   picksFilter = "All",
   picksQuery = "",
   tsDayFilter = "All",
   floorHall = "LVCC North Hall",
   floorFilter = "All",
-  selectedFloorBoothId = "pick-franka";
+  selectedFloorBoothId = "pick-franka",
+  vpDom = "ALL",
+  vpHall = "ALL",
+  vpOnly = "ALL",
+  vpQuery = "";
+const triageStorageKey = "ces-2027-triage:v1";
+function defaultTriageState() {
+  const s = {};
+  for (const it of typeof triageCatalog !== "undefined" ? triageCatalog.items : []) {
+    if (it.def) s[it.id] = it.def;
+  }
+  return s;
+}
+let triagePicks = defaultTriageState();
+try {
+  const prevTriage = localStorage.getItem(triageStorageKey);
+  if (prevTriage) triagePicks = JSON.parse(prevTriage);
+} catch {}
+function saveTriage() {
+  try {
+    localStorage.setItem(triageStorageKey, JSON.stringify(triagePicks));
+  } catch {}
+}
 function boothFloorInfo(b) {
   const meta = cesPicks.hallMeta?.[b.zone] || {};
   const ov = cesPicks.boothFloorOverrides?.[b.id] || {};
@@ -911,7 +933,10 @@ function renderPicks(root) {
     0,
   );
   const subTabs = element("div", undefined, "subTabs");
+  const vpCount =
+    typeof triageCatalog !== "undefined" ? triageCatalog.items.length : 0;
   for (const [key, label, count] of [
+    ["picker", "🏷️ Picker", String(vpCount)],
     ["booths", "⭐ Booths", String(allBooths.length)],
     ["floor", "🗺️ Floor", String((cesPicks.halls || []).length)],
     ["calendar", "📅 Calendar", "3d"],
@@ -929,6 +954,276 @@ function renderPicks(root) {
     subTabs.append(b);
   }
   root.append(subTabs);
+
+  if (picksSubTab === "picker" && typeof triageCatalog !== "undefined") {
+    const { items, domains, halls, tileW, tileH, cols, rows } = triageCatalog;
+    const hallIdx = Object.fromEntries(halls.map((h, i) => [h.id, i]));
+    const boothNum = (b) => {
+      const m = String(b).match(/\d+/);
+      return m ? Number(m[0]) : 999999;
+    };
+    const sec = element("section", undefined, "picksSection");
+
+    let mustCnt = 0,
+      niceCnt = 0;
+    for (const it of items) {
+      if (triagePicks[it.id] === "must") mustCnt++;
+      else if (triagePicks[it.id] === "nice") niceCnt++;
+    }
+
+    const topBar = element("div", undefined, "vpBar");
+    const stats = element("div", undefined, "vpStats");
+    const bMust = element("button", "🔴 Must-See (" + mustCnt + ")", "vpPill must");
+    bMust.setAttribute("aria-pressed", String(vpOnly === "must"));
+    bMust.onclick = () => {
+      vpOnly = vpOnly === "must" ? "ALL" : "must";
+      rerender();
+    };
+    const bNice = element("button", "🔵 Nice (" + niceCnt + ")", "vpPill nice");
+    bNice.setAttribute("aria-pressed", String(vpOnly === "nice"));
+    bNice.onclick = () => {
+      vpOnly = vpOnly === "nice" ? "ALL" : "nice";
+      rerender();
+    };
+    const bCopy = element("button", "📋 Copy My Picks", "vpPill copy");
+    bCopy.onclick = async () => {
+      const sortFn = (a, b) =>
+        (hallIdx[a.hall] - hallIdx[b.hall]) ||
+        (boothNum(a.booth) - boothNum(b.booth));
+      const must = items.filter((x) => triagePicks[x.id] === "must").sort(sortFn);
+      const nice = items.filter((x) => triagePicks[x.id] === "nice").sort(sortFn);
+      const fmt = (arr) =>
+        arr
+          .map(
+            (x) =>
+              "- [" +
+              x.hall +
+              " " +
+              (/^\d/.test(x.booth) ? "#" + x.booth : x.booth) +
+              "] " +
+              x.name,
+          )
+          .join("\n");
+      const out = [
+        "CES 2027 Selected Booths (" +
+          must.length +
+          " Must-See, " +
+          nice.length +
+          " Nice-to-Have):",
+        "",
+        "🔴 MUST-SEE (" + must.length + "):",
+        must.length ? fmt(must) : "(none)",
+        "",
+        "🔵 NICE-TO-HAVE (" + nice.length + "):",
+        nice.length ? fmt(nice) : "(none)",
+      ].join("\n");
+      try {
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(out);
+          bCopy.textContent = "Copied " + (must.length + nice.length) + " ✓";
+          setTimeout(() => (bCopy.textContent = "📋 Copy My Picks"), 1800);
+        } else {
+          prompt("Copy your selected list:", out);
+        }
+      } catch {
+        prompt("Copy your selected list:", out);
+      }
+    };
+    const bReset = element("button", "Reset", "vpPill ghost");
+    bReset.onclick = () => {
+      if (!confirm("Reset picks back to your original highlighted marks?")) return;
+      triagePicks = defaultTriageState();
+      saveTriage();
+      rerender();
+    };
+    stats.append(bMust, bNice, bCopy, bReset);
+    topBar.append(stats);
+    sec.append(topBar);
+
+    const hint = element(
+      "p",
+      "Tap any logo card to cycle: Unmarked → 🔴 Must-See → 🔵 Nice → Clear. Click Copy My Picks when ready to lock the walking path.",
+      "tierNote",
+    );
+    sec.append(hint);
+
+    // Domain chips
+    const domBar = element("div", undefined, "chipBar");
+    domBar.style.marginBottom = "8px";
+    for (const [id, lbl] of [
+      ["ALL", "All (" + items.length + ")"],
+      ...domains.map((d) => [
+        d.id,
+        d.id +
+          " " +
+          d.short +
+          " (" +
+          items.filter((x) => x.dom === d.id).length +
+          ")",
+      ]),
+    ]) {
+      const chip = element("button", lbl, "chip");
+      chip.setAttribute("aria-pressed", String(vpDom === id));
+      chip.onclick = () => {
+        vpDom = id;
+        rerender();
+      };
+      domBar.append(chip);
+    }
+    sec.append(domBar);
+
+    // Hall select + search
+    const fRow = element("div", undefined, "vpFilterRow");
+    const hSel = element("select", undefined, "vpHallSel");
+    hSel.setAttribute("aria-label", "Filter by Hall");
+    const allOpt = element("option", "All Halls");
+    allOpt.value = "ALL";
+    hSel.append(allOpt);
+    for (const h of halls) {
+      const o = element("option", h.zh + " · " + h.id);
+      o.value = h.id;
+      hSel.append(o);
+    }
+    hSel.value = vpHall;
+    hSel.onchange = () => {
+      vpHall = hSel.value;
+      rerender();
+    };
+    const qIn = element("input", undefined, "vpSearch");
+    qIn.type = "search";
+    qIn.placeholder = "Search company, Chinese name, or booth #…";
+    qIn.value = vpQuery;
+    qIn.oninput = () => {
+      vpQuery = qIn.value;
+      drawGrid();
+    };
+    fRow.append(hSel, qIn);
+    sec.append(fRow);
+
+    const gridHost = element("div");
+    sec.append(gridHost);
+    root.append(sec);
+
+    function drawGrid() {
+      gridHost.replaceChildren();
+      const q = vpQuery.trim().toLowerCase();
+      const doms = vpDom === "ALL" ? domains : domains.filter((d) => d.id === vpDom);
+      let shown = 0;
+      for (const dom of doms) {
+        const list = items.filter((it) => {
+          if (it.dom !== dom.id) return false;
+          if (vpHall !== "ALL" && it.hall !== vpHall) return false;
+          if (vpOnly === "must" && triagePicks[it.id] !== "must") return false;
+          if (vpOnly === "nice" && triagePicks[it.id] !== "nice") return false;
+          if (q) {
+            const hay = (
+              it.name +
+              " " +
+              it.desc +
+              " " +
+              it.booth +
+              " " +
+              it.hall +
+              " " +
+              (it.sub || "")
+            ).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        if (!list.length) continue;
+        shown += list.length;
+
+        const dSec = element("div", undefined, "vpDomSec");
+        const dHead = element("div", undefined, "vpDomHead");
+        dHead.style.background = dom.color;
+        dHead.append(
+          element("h3", dom.title),
+          element("span", list.length + " exhibitors"),
+        );
+        dSec.append(dHead);
+
+        const grid = element("div", undefined, "vpGrid");
+        for (const hall of halls) {
+          const hItems = list
+            .filter((x) => x.hall === hall.id)
+            .sort(
+              (a, b) =>
+                boothNum(a.booth) - boothNum(b.booth) ||
+                a.name.localeCompare(b.name),
+            );
+          if (!hItems.length) continue;
+
+          const ht = element("div", undefined, "vpHallTile");
+          ht.style.background = hall.color;
+          const hTop = element("div");
+          hTop.append(
+            element("div", hall.zh, "zh"),
+            element("div", hall.id, "en"),
+          );
+          ht.append(hTop, element("div", hItems.length + " 家", "cnt"));
+          grid.append(ht);
+
+          for (const it of hItems) {
+            const st = triagePicks[it.id] || "";
+            const card = element("article", undefined, "vpCard" + (st ? " " + st : ""));
+            card.onclick = (e) => {
+              if (e.target.closest("a")) return;
+              const next = st === "" ? "must" : st === "must" ? "nice" : "";
+              if (next) triagePicks[it.id] = next;
+              else delete triagePicks[it.id];
+              saveTriage();
+              rerender();
+            };
+
+            const logoBox = element("div", undefined, "vpLogoBox");
+            if (it.sp) {
+              const sp = element("div", undefined, "vpSprite");
+              sp.style.backgroundSize = cols * tileW + "px " + rows * tileH + "px";
+              sp.style.backgroundPosition =
+                -it.sp[0] * tileW + "px " + -it.sp[1] * tileH + "px";
+              logoBox.append(sp);
+            } else {
+              const wm = element("div", it.name.split(" (")[0], "vpWordmark");
+              const cn = (it.name.match(/\(([^)]+)\)/) || [])[1] || "";
+              if (cn) wm.append(element("small", cn));
+              logoBox.append(wm);
+            }
+
+            const foot = element("div", undefined, "vpFoot");
+            const bText = /^\d/.test(it.booth) ? "#" + it.booth : it.booth;
+            if (it.url) {
+              const a = link(bText + " ↗", it.url);
+              a.className = "vpBooth";
+              a.title = "Open official CES floorplan";
+              foot.append(a);
+            } else {
+              foot.append(element("span", bText, "vpBooth"));
+            }
+            if (st === "must") foot.append(element("span", "🔴 Must", "vpBadge must"));
+            else if (st === "nice")
+              foot.append(element("span", "🔵 Nice", "vpBadge nice"));
+            else if (it.t1) foot.append(element("span", "⭐ T1", "vpBadge t1"));
+
+            card.append(
+              logoBox,
+              element("div", it.name, "vpName"),
+              element("div", it.desc, "vpDesc"),
+              foot,
+            );
+            grid.append(card);
+          }
+        }
+        dSec.append(grid);
+        gridHost.append(dSec);
+      }
+      if (!shown) {
+        gridHost.append(element("p", "No matching exhibitors.", "tierNote"));
+      }
+    }
+    drawGrid();
+    return;
+  }
 
   if (picksSubTab === "floor") {
     const floorSec = element("section", undefined, "picksSection");
@@ -1693,7 +1988,9 @@ function renderPicks(root) {
 let lastDay;
 function display() {
   const key = location.hash.slice(1);
-  if (key === "ces-floor" || key.startsWith("ces-floor-")) {
+  if (key === "ces-picker") {
+    picksSubTab = "picker";
+  } else if (key === "ces-floor" || key.startsWith("ces-floor-")) {
     picksSubTab = "floor";
     const hk = key.slice("ces-floor-".length);
     const match = Object.entries(cesPicks.hallMeta || {}).find(
@@ -1714,6 +2011,7 @@ function display() {
   const view =
     key === "ces" ||
     key === "picks" ||
+    key === "ces-picker" ||
     key === "ces-floor" ||
     key.startsWith("ces-floor-")
       ? "ces"

@@ -1,5 +1,5 @@
 const prefix = "vegas27-" + self.registration.scope;
-const revision = "f70e23381e592c97";
+const revision = "cc6fee0db9a818e8";
 const version = prefix + "-" + revision;
 const files = [
   "app.js",
@@ -48,6 +48,7 @@ const files = [
   "picks.js",
   "style.css",
   "times.js",
+  "triage-data.js",
   "triage.html"
 ];
 self.oninstall = (e) =>
