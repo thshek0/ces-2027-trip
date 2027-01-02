@@ -216,20 +216,7 @@ const itinerary = {
           ],
         },
         {
-          time: "Lunch",
-          title: "Break · 午餐",
-          note: "Unhurried lunch at LVCC Grand Lobby (Honey Salt / Prima Stampa) or Ace's in South Hall. Save morning photos and tendon/actuator notes.",
-          icon: "food",
-          map: "Las Vegas Convention Center South Hall",
-          action: "Grand Lobby or South Hall · Save notes",
-          id: "stop-10",
-          points: [
-            "Grab quick lunch at Grand Lobby Honey Salt or Ace's",
-            "Log WIRobotics & actuator specs alongside demo photos",
-          ],
-        },
-        {
-          time: "13:00",
+          time: "12:30",
           title: "41364 · Vaxor-motor + 35702 · Ti5robot (S2 L1)",
           note: "Colleague hardware checklist! At 41364 Vaxor-motor (蘇州指尖智擎, X16/X20 hand micro-motors): check if the new generation includes an integrated controller & clean docs. Then ride escalator down to South Hall 2 L1 #35702 Ti5robot: strong paper specs—verify real backlash, smoothness, heat & build quality.",
           status: "Core · Hardware Verification",
@@ -408,22 +395,9 @@ const itinerary = {
           ],
         },
         {
-          time: "Lunch",
-          title: "Break · 午餐",
-          note: "Fast lunch at Westgate Food Court / Loco Bueno Tacos (short walk from North Hall) or LVCC Grand Lobby. Log Agility camera & PNDbotics hardware answers.",
-          icon: "food",
-          map: "Westgate Las Vegas Resort and Casino",
-          action: "Westgate or Grand Lobby · Save notes",
-          id: "stop-17",
-          points: [
-            "Grab fast lunch at Westgate Food Court or Grand Lobby",
-            "Log Agility camera/cert & PNDbotics gear answers",
-          ],
-        },
-        {
-          time: "12:30",
+          time: "11:55",
           title: "11522 · NEURA + 12123 · Sharpa (T1 Buy Eval)",
-          note: "Hit 11235 Elephant (if missed AM) → 11522 NEURA (compare turnkey cell vs. open research SDK) → 12123 Sharpa (Team T1 purchase eval: quotes, HK lead time, gel wear, wrist flange, 180 Hz ROS 2). Same-aisle pass-by: 11935 ROBOTIS, 12135 Daimon (HKUST), 12138 LingYu teleop.",
+          note: "Head straight back to North Hall after the 11:40 talk (grab food flexibly whenever you want): hit 11235 Elephant (if missed AM) → 11522 NEURA (compare turnkey cell vs. open research SDK) → 12123 Sharpa (Team T1 purchase eval: quotes, HK lead time, gel wear, wrist flange, 180 Hz ROS 2). Same-aisle pass-by: 11935 ROBOTIS, 12135 Daimon (HKUST), 12138 LingYu teleop.",
           status: "Must-See · Purchase Eval T1",
           icon: "robot",
           map: "Las Vegas Convention Center North Hall",
@@ -435,7 +409,7 @@ const itinerary = {
           ],
         },
         {
-          time: "13:20",
+          time: "13:15",
           title: "12931 · PaXini (T1 Buy Eval) + Sensor Row",
           note: "Team T1 purchase eval at 12931 PaXini (Hall 6D tactile: metal/magnetic drift, quote, HK ROS 2 SDK). Same-aisle sweep: 12516 Galbot, 12634 XELA (vs. PaXini), 12918 Xynova (hands + palm/wrist camera), 13139 Apex Sensing (team pick), 13208 ZeroErr, 13306 Pudu & L2 N233 RoboSense (Active Camera).",
           status: "Must-See · Purchase Eval & Sensors",
@@ -581,7 +555,7 @@ const itinerary = {
         {
           time: "11:00",
           title: "Startup Stage · What Gets Funded in 2027?",
-          note: "Venetian Expo Hall G, Level 1, Startup Stage (11:00–11:40). Free with CES pass! Global investors + NVIDIA share what hardware/AI startups get funded in 2027. Grab fast lunch at Via Via Food Hall (11:40–12:20), then depart Venetian by 12:20 for LVCC (~25m).",
+          note: "Venetian Expo Hall G, Level 1, Startup Stage (11:00–11:40). Free with CES pass! Global investors + NVIDIA share what hardware/AI startups get funded in 2027. Finish any Hall G stops after, then depart Venetian by 12:20 for LVCC (~25m).",
           status: "Fixed Time · Free w/ badge",
           link: {
             label: "CES session",
@@ -589,12 +563,12 @@ const itinerary = {
           },
           icon: "clock",
           map: "The Venetian Expo Las Vegas",
-          action: "Hall G Startup Stage → Via Via lunch → LVCC 12:20",
+          action: "Hall G Startup Stage → Depart Venetian by 12:20",
           id: "ces-funded-talk",
-          leg: "Via Via lunch (11:40) + Tech Express/Uber → LVCC West (~25m)",
+          leg: "Tech Express / Uber → LVCC West (~25m)",
           points: [
             "Attend Startup Stage talk in Hall G L1 (11:00–11:40)",
-            "Eat fast at Via Via & depart Venetian by 12:20",
+            "Wrap up Hall G & depart Venetian by 12:20 for LVCC",
           ],
         },
         {
