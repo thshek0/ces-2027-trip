@@ -1,5 +1,5 @@
 const prefix = "vegas27-" + self.registration.scope;
-const revision = "cc6fee0db9a818e8";
+const revision = "5ef8bb4bea3ad1bb";
 const version = prefix + "-" + revision;
 const files = [
   "app.js",
@@ -46,6 +46,7 @@ const files = [
   "itinerary.js",
   "manifest.webmanifest",
   "picks.js",
+  "study-guide.pdf",
   "style.css",
   "times.js",
   "triage-data.js",

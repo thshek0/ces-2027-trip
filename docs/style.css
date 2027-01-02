@@ -1022,6 +1022,22 @@ main > details > summary:after {
 .copyStarred:hover {
   background: #e6f4ee;
 }
+.studyPdfBtn {
+  display: inline-flex;
+  align-items: center;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1.5px solid #93c5fd;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.studyPdfBtn:hover {
+  background: #dbeafe;
+}
 .sharePicks {
   background: var(--ink);
   color: #fff;

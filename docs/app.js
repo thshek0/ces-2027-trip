@@ -656,7 +656,7 @@ function info(root) {
   section("saved", "");
   drawSaved();
 }
-let picksSubTab = "picker",
+let picksSubTab = "booths",
   picksTier = 1,
   picksFilter = "All",
   picksQuery = "",
@@ -911,6 +911,10 @@ function renderPicks(root) {
       prompt("Copy starred shortlist", text);
     }
   };
+  const studyPdfBtn = element("a", "📘 Study PDF ↗", "studyPdfBtn");
+  studyPdfBtn.href = "study-guide.pdf";
+  studyPdfBtn.target = "_blank";
+  studyPdfBtn.rel = "noopener";
   const sharePicksBtn = element("button", "Share Link ↗", "sharePicks");
   sharePicksBtn.onclick = () =>
     shareLink(
@@ -918,7 +922,7 @@ function renderPicks(root) {
       shareUrlFor("ces"),
       "CES 2027 · Visual Must-See Guide (HKQAI / Hestia)",
     );
-  actionsBox.append(copyStarBtn, sharePicksBtn);
+  actionsBox.append(studyPdfBtn, copyStarBtn, sharePicksBtn);
   headRow.append(titleBox, actionsBox);
   hero.append(headRow);
   root.append(hero);
@@ -1620,7 +1624,7 @@ function renderPicks(root) {
     boothSec.append(tierBar);
 
     const tierHints = {
-      0: "Team T0 Must-Hit (" + tier0.length + ") — non-negotiable stops: WIRobotics full tendon-driven ALLEX-02 & CUHK/HKSTP ExoTechHK.",
+      0: "Sole Team T0 Must-Hit (" + tier0.length + ") — non-negotiable stop: #40708 WIRobotics full tendon-driven ALLEX-02.",
       1: "T0 pinned on top + Tier 1 Core (" + tier1.length + " · ~25–35m each) — Sharpa & PaXini purchase evals + HKQAI lab & Hestia kitchen anchors.",
       2: "Strong backups (" + tier2.length + " · ~10–15m each) — PNDbotics, Daimon (HKUST), XELA, Linkerbot, AgileX, RobotEra, Dexmal, LimX & more.",
       3: "Complete robotics & exo sweep (" + tier3.length + " · ~5m walk-by) — every verified humanoid, dexterous hand, cobot, actuator & exoskeleton booth.",
